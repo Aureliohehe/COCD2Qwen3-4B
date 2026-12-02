@@ -1,0 +1,116 @@
+W1202 19:23:36.318000 14483 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1202 19:23:36.319000 14483 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1202 19:23:36.319000 14483 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+USDT:2026-12-02 19:23:41 14483:14483 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:23:41 14483:14483 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-02 19:23:41 14483:14483 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:23:41 14483:14483 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-02 19:23:41 14483:14483 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:23:41 14483:14483 SyncActivityProfilerHandler.cpp:46] profiler_stop
+RESULT M=1 K=2560 N=6144 [((128, 128, 256), 50.899), ((64, 128, 128), 51.404), ((128, 64, 128), 53.653)]
+USDT:2026-12-02 19:23:41 14483:14483 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:23:41 14483:14483 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-02 19:23:41 14483:14483 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:23:41 14483:14483 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-02 19:23:41 14483:14483 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:23:41 14483:14483 SyncActivityProfilerHandler.cpp:46] profiler_stop
+RESULT M=2 K=2560 N=6144 [((128, 128, 256), 49.779), ((64, 128, 128), 50.503), ((128, 64, 128), 51.772)]
+USDT:2026-12-02 19:23:42 14483:14483 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:23:42 14483:14483 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-02 19:23:42 14483:14483 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:23:42 14483:14483 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-02 19:23:42 14483:14483 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:23:42 14483:14483 SyncActivityProfilerHandler.cpp:46] profiler_stop
+RESULT M=4 K=2560 N=6144 [((128, 128, 256), 49.889), ((64, 128, 128), 50.641), ((128, 64, 128), 51.829)]
+USDT:2026-12-02 19:23:42 14483:14483 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:23:42 14483:14483 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-02 19:23:42 14483:14483 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:23:42 14483:14483 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-02 19:23:42 14483:14483 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:23:42 14483:14483 SyncActivityProfilerHandler.cpp:46] profiler_stop
+RESULT M=8 K=2560 N=6144 [((128, 128, 256), 50.428), ((64, 128, 128), 50.692), ((128, 64, 128), 52.033)]
+USDT:2026-12-02 19:23:43 14483:14483 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:23:43 14483:14483 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-02 19:23:43 14483:14483 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:23:43 14483:14483 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-02 19:23:43 14483:14483 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:23:43 14483:14483 SyncActivityProfilerHandler.cpp:46] profiler_stop
+RESULT M=1 K=2560 N=19456 [((128, 128, 256), 149.251), ((64, 128, 128), 151.52), ((128, 64, 128), 154.611)]
+USDT:2026-12-02 19:23:44 14483:14483 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:23:44 14483:14483 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-02 19:23:44 14483:14483 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:23:44 14483:14483 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-02 19:23:44 14483:14483 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:23:44 14483:14483 SyncActivityProfilerHandler.cpp:46] profiler_stop
+RESULT M=2 K=2560 N=19456 [((128, 128, 256), 149.361), ((64, 128, 128), 151.746), ((128, 64, 128), 154.773)]
+USDT:2026-12-02 19:23:44 14483:14483 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:23:44 14483:14483 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-02 19:23:44 14483:14483 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:23:44 14483:14483 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-02 19:23:44 14483:14483 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:23:44 14483:14483 SyncActivityProfilerHandler.cpp:46] profiler_stop
+RESULT M=4 K=2560 N=19456 [((128, 128, 256), 149.668), ((64, 128, 128), 151.827), ((128, 64, 128), 155.065)]
+USDT:2026-12-02 19:23:45 14483:14483 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:23:45 14483:14483 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-02 19:23:45 14483:14483 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:23:45 14483:14483 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-02 19:23:45 14483:14483 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:23:45 14483:14483 SyncActivityProfilerHandler.cpp:46] profiler_stop
+RESULT M=8 K=2560 N=19456 [((128, 128, 256), 150.322), ((64, 128, 128), 152.155), ((128, 64, 128), 155.138)]
+USDT:2026-12-02 19:23:46 14483:14483 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:23:46 14483:14483 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-02 19:23:46 14483:14483 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:23:46 14483:14483 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-02 19:23:46 14483:14483 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:23:46 14483:14483 SyncActivityProfilerHandler.cpp:46] profiler_stop
+RESULT M=1 K=4096 N=2560 [((128, 128, 256), 35.398), ((64, 128, 128), 36.27), ((128, 64, 128), 38.335)]
+USDT:2026-12-02 19:23:46 14483:14483 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:23:46 14483:14483 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-02 19:23:46 14483:14483 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:23:46 14483:14483 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-02 19:23:46 14483:14483 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:23:46 14483:14483 SyncActivityProfilerHandler.cpp:46] profiler_stop
+RESULT M=2 K=4096 N=2560 [((128, 128, 256), 35.437), ((64, 128, 128), 36.192), ((128, 64, 128), 38.337)]
+USDT:2026-12-02 19:23:47 14483:14483 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:23:47 14483:14483 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-02 19:23:47 14483:14483 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:23:47 14483:14483 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-02 19:23:47 14483:14483 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:23:47 14483:14483 SyncActivityProfilerHandler.cpp:46] profiler_stop
+RESULT M=4 K=4096 N=2560 [((128, 128, 256), 35.474), ((64, 128, 128), 36.275), ((128, 64, 128), 38.362)]
+USDT:2026-12-02 19:23:47 14483:14483 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:23:47 14483:14483 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-02 19:23:47 14483:14483 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:23:47 14483:14483 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-02 19:23:47 14483:14483 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:23:47 14483:14483 SyncActivityProfilerHandler.cpp:46] profiler_stop
+RESULT M=8 K=4096 N=2560 [((128, 128, 256), 36.128), ((64, 128, 128), 36.997), ((128, 64, 128), 38.679)]
+USDT:2026-12-02 19:23:48 14483:14483 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:23:48 14483:14483 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-02 19:23:48 14483:14483 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:23:48 14483:14483 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-02 19:23:48 14483:14483 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:23:48 14483:14483 SyncActivityProfilerHandler.cpp:46] profiler_stop
+RESULT M=1 K=9728 N=2560 [((128, 128, 256), 77.138), ((64, 128, 128), 78.947), ((128, 64, 128), 78.706)]
+USDT:2026-12-02 19:23:48 14483:14483 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:23:48 14483:14483 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-02 19:23:48 14483:14483 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:23:48 14483:14483 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-02 19:23:48 14483:14483 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:23:48 14483:14483 SyncActivityProfilerHandler.cpp:46] profiler_stop
+RESULT M=2 K=9728 N=2560 [((128, 128, 256), 77.385), ((64, 128, 128), 78.96), ((128, 64, 128), 78.93)]
+USDT:2026-12-02 19:23:49 14483:14483 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:23:49 14483:14483 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-02 19:23:49 14483:14483 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:23:49 14483:14483 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-02 19:23:49 14483:14483 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:23:49 14483:14483 SyncActivityProfilerHandler.cpp:46] profiler_stop
+RESULT M=4 K=9728 N=2560 [((128, 128, 256), 77.436), ((64, 128, 128), 79.072), ((128, 64, 128), 79.547)]
+USDT:2026-12-02 19:23:49 14483:14483 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:23:49 14483:14483 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-02 19:23:49 14483:14483 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:23:49 14483:14483 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-02 19:23:49 14483:14483 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:23:49 14483:14483 SyncActivityProfilerHandler.cpp:46] profiler_stop
+RESULT M=8 K=9728 N=2560 [((128, 128, 256), 77.752), ((64, 128, 128), 79.488), ((128, 64, 128), 80.029)]

@@ -1,0 +1,130 @@
+[
+  {
+    "m": 1,
+    "k": 2560,
+    "n": 6144,
+    "bits": 4,
+    "group": 128,
+    "zero_point": true,
+    "selected_k_n_threads": [
+      128,
+      128,
+      256
+    ],
+    "stages": 4,
+    "sms": 24,
+    "count": 144
+  },
+  {
+    "m": 1,
+    "k": 2560,
+    "n": 19456,
+    "bits": 4,
+    "group": 128,
+    "zero_point": true,
+    "selected_k_n_threads": [
+      128,
+      128,
+      256
+    ],
+    "stages": 4,
+    "sms": 24,
+    "count": 144
+  },
+  {
+    "m": 1,
+    "k": 4096,
+    "n": 2560,
+    "bits": 4,
+    "group": 128,
+    "zero_point": true,
+    "selected_k_n_threads": [
+      128,
+      128,
+      256
+    ],
+    "stages": 4,
+    "sms": 24,
+    "count": 144
+  },
+  {
+    "m": 1,
+    "k": 9728,
+    "n": 2560,
+    "bits": 4,
+    "group": 128,
+    "zero_point": true,
+    "selected_k_n_threads": [
+      128,
+      128,
+      256
+    ],
+    "stages": 4,
+    "sms": 24,
+    "count": 144
+  },
+  {
+    "m": 2,
+    "k": 2560,
+    "n": 6144,
+    "bits": 4,
+    "group": 128,
+    "zero_point": true,
+    "selected_k_n_threads": [
+      128,
+      128,
+      256
+    ],
+    "stages": 4,
+    "sms": 24,
+    "count": 144
+  },
+  {
+    "m": 2,
+    "k": 2560,
+    "n": 19456,
+    "bits": 4,
+    "group": 128,
+    "zero_point": true,
+    "selected_k_n_threads": [
+      128,
+      128,
+      256
+    ],
+    "stages": 4,
+    "sms": 24,
+    "count": 144
+  },
+  {
+    "m": 2,
+    "k": 4096,
+    "n": 2560,
+    "bits": 4,
+    "group": 128,
+    "zero_point": true,
+    "selected_k_n_threads": [
+      128,
+      128,
+      256
+    ],
+    "stages": 4,
+    "sms": 24,
+    "count": 144
+  },
+  {
+    "m": 2,
+    "k": 9728,
+    "n": 2560,
+    "bits": 4,
+    "group": 128,
+    "zero_point": true,
+    "selected_k_n_threads": [
+      128,
+      128,
+      256
+    ],
+    "stages": 4,
+    "sms": 24,
+    "count": 144
+  }
+]

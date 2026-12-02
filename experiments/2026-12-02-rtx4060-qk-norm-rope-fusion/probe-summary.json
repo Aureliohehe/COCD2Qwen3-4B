@@ -1,0 +1,33 @@
+{
+  "off": {
+    "pattern_matches_per_compile": [],
+    "fused_kernel_launches": 0,
+    "fused_kernel_names": [],
+    "fused_kernel_total_us": 0,
+    "standalone_rotary_kernel_launches": 1152,
+    "standalone_rotary_kernel_total_us": 5975.495,
+    "standalone_qk_norm_kernel_launches": 1152,
+    "standalone_qk_norm_kernel_total_us": 5407.4,
+    "qk_norm_rope_path_total_us": 11382.895,
+    "all_kernel_total_us": 946331.203
+  },
+  "on": {
+    "pattern_matches_per_compile": [
+      1,
+      1,
+      0
+    ],
+    "fused_kernel_launches": 1152,
+    "fused_kernel_names": [
+      "void tensorrt_llm::kernels::fusedQKNormRopeKernel"
+    ],
+    "fused_kernel_total_us": 6538.047,
+    "standalone_rotary_kernel_launches": 0,
+    "standalone_rotary_kernel_total_us": 0,
+    "standalone_qk_norm_kernel_launches": 0,
+    "standalone_qk_norm_kernel_total_us": 0,
+    "qk_norm_rope_path_total_us": 6538.047,
+    "all_kernel_total_us": 858247.276
+  },
+  "probe_greedy_tokens_equal": true
+}

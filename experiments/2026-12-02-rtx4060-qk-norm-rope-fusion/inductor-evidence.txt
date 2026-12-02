@@ -1,0 +1,34 @@
+Disabled fusion, vLLM 0.34.0 generated Inductor excerpts.
+
+First-layer graph (Q/K buffers produced by triton_red_fused_1).
+            buf6 = empty_strided_cuda((s72, 32, 128), (4096, 128, 1), torch.float16)
+            buf7 = empty_strided_cuda((s72, 8, 128), (1024, 128, 1), torch.float16)
+            # Unsorted Source Nodes: [], Original ATen: []
+            triton_red_fused_1_xnumel_0 = 32*s72
+            triton_red_fused_1_xnumel_1 = 8*s72
+            raw_stream0 = get_raw_stream(0)
+            triton_red_fused_1.run(buf3, arg7_1, arg8_1, buf6, buf7, triton_red_fused_1_xnumel_0, triton_red_fused_1_xnumel_1, stream=raw_stream0)
+            del arg7_1
+            del arg8_1
+            assert_size_stride_grouped((arg9_1, arg11_1), ((s80, ), (40960, 128)), ((1, ), (128, 1)), 'input')
+            arg9_1 = copy_if_misaligned(arg9_1)
+            arg11_1 = copy_if_misaligned(arg11_1)
+            # Topologically Sorted Source Nodes: [split, view, rms_norm_default_1, view_1, view_2, rms_norm_default_2, view_3], Original ATen: [aten.split_with_sizes, aten.view, vllm_ir.rms_norm]
+            torch.ops._C.rotary_embedding.default(positions=arg9_1, query=reinterpret_tensor(buf6, (s72, 4096), (4096, 1), 0), key=reinterpret_tensor(buf7, (s72, 1024), (1024, 1), 0), head_size=128, cos_sin_cache=arg11_1, is_neox=True, rope_dim_offset=0, inverse=False)
+            del arg11_1
+
+Repeated-layer graph (Q/K buffers produced by triton_red_fused_3).
+            buf13 = empty_strided_cuda((s72, 8, 128), (1024, 128, 1), torch.float16)
+            # Unsorted Source Nodes: [], Original ATen: []
+            triton_red_fused_3_xnumel_0 = 32*s72
+            triton_red_fused_3_xnumel_1 = 8*s72
+            raw_stream0 = get_raw_stream(0)
+            triton_red_fused_3.run(buf9, arg17_1, arg18_1, buf11, buf13, triton_red_fused_3_xnumel_0, triton_red_fused_3_xnumel_1, stream=raw_stream0)
+            del arg17_1
+            del arg18_1
+            assert_size_stride_grouped((arg19_1, arg21_1), ((s80, ), (40960, 128)), ((1, ), (128, 1)), 'input')
+            arg19_1 = copy_if_misaligned(arg19_1)
+            arg21_1 = copy_if_misaligned(arg21_1)
+            # Topologically Sorted Source Nodes: [split, view_1, rms_norm_default, view_2, view_3, rms_norm_default_1, view_4], Original ATen: [aten.split_with_sizes, aten.view, vllm_ir.rms_norm]
+            torch.ops._C.rotary_embedding.default(positions=arg19_1, query=reinterpret_tensor(buf11, (s72, 4096), (4096, 1), 0), key=reinterpret_tensor(buf13, (s72, 1024), (1024, 1), 0), head_size=128, cos_sin_cache=arg21_1, is_neox=True, rope_dim_offset=0, inverse=False)
+            del arg19_1
