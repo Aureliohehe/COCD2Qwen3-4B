@@ -1,0 +1,87 @@
+{
+ "trace": "trace/b2_k2048.rank0.trace.json.gz",
+ "replays": 3,
+ "span_us": 12984.82,
+ "busy_us": 12829.55,
+ "pre_forward_us": 466.03,
+ "activities": 543,
+ "kernels": [
+  {
+   "name": "marlin::Marlin",
+   "us": 9103.92,
+   "pct": 70.73,
+   "calls": 144,
+   "example": "void marlin::Marlin<1125899906910725l, 1125899906843648l, 1125899906910725l, 1125899906910725l, 256, 1, 8, 8, true, 4, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int, int, int, int, int*, bool, bool, bool, int)"
+  },
+  {
+   "name": "flash::flash_fwd_splitkv_kernel",
+   "us": 2978.58,
+   "pct": 23.14,
+   "calls": 36,
+   "example": "void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::half_t, Flash_kernel_traits<128, 64, 128, 4, cutlass::half_t> >, false, false, false, false, true, false, true, false>(flash::Flash_fwd_params)"
+  },
+  {
+   "name": "vllm::rotary_embedding_kernel",
+   "us": 145.44,
+   "pct": 1.13,
+   "calls": 36,
+   "example": "void vllm::rotary_embedding_kernel<c10::Half, c10::Half, true>(long const*, c10::Half*, c10::Half*, c10::Half const*, int, long, long, long, int, int, int, long, bool)"
+  },
+  {
+   "name": "vllm::fused_add_rms_norm_kernel",
+   "us": 137.81,
+   "pct": 1.07,
+   "calls": 72,
+   "example": "std::enable_if<(((8)>(0)))&&vllm::_typeConvert<c10::Half>::exists, void>::type vllm::fused_add_rms_norm_kernel<c10::Half, 8, true>(c10::Half*, long, c10::Half*, c10::Half const*, float, int, int, long)"
+  },
+  {
+   "name": "at::native::elementwise_kernel",
+   "us": 118.15,
+   "pct": 0.92,
+   "calls": 72,
+   "example": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#10}::operator()() const::{lambda(c10::Half)#1}>(at::TensorIteratorBase&, at::native::direct_copy_kernel_cuda(at::Te"
+  },
+  {
+   "name": "vllm::rms_norm_kernel",
+   "us": 115.68,
+   "pct": 0.9,
+   "calls": 73,
+   "example": "void vllm::rms_norm_kernel<c10::Half, 8, 2, true>(c10::Half*, c10::Half const*, long, long, long, long, long, c10::Half const*, long, float, int, int)"
+  },
+  {
+   "name": "flash::flash_fwd_splitkv_combine_kernel",
+   "us": 112.64,
+   "pct": 0.88,
+   "calls": 36,
+   "example": "void flash::flash_fwd_splitkv_combine_kernel<Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::half_t, Flash_kernel_traits<128, 64, 128, 4, cutlass::half_t> >, 4, 2, true>(flash::Flash_fwd_params)"
+  },
+  {
+   "name": "vllm::act_and_mul_kernel",
+   "us": 92.79,
+   "pct": 0.72,
+   "calls": 36,
+   "example": "void vllm::act_and_mul_kernel<c10::Half, __half2, &(c10::Half vllm::silu_kernel<c10::Half>(c10::Half const&, float)), &(__half2 vllm::packed_silu_kernel<__half2>(__half2 const&, float)), true, true, false, false>(c10::Half*, c10::Half const*, int, float, float, float)"
+  },
+  {
+   "name": "vllm::reshape_and_cache_flash_kernel",
+   "us": 62.25,
+   "pct": 0.48,
+   "calls": 36,
+   "example": "void vllm::reshape_and_cache_flash_kernel<unsigned short, unsigned short, (vllm::Fp8KVCacheDataType)0>(unsigned short const*, unsigned short const*, unsigned short*, unsigned short*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)"
+  },
+  {
+   "name": "namespace)::indexSelectSmallIndex",
+   "us": 2.01,
+   "pct": 0.02,
+   "calls": 1,
+   "example": "void at::native::(anonymous namespace)::indexSelectSmallIndex<c10::Half, long, unsigned int, 2, 2, -2>(at::cuda::detail::TensorInfo<c10::Half, unsigned int>, at::cuda::detail::TensorInfo<c10::Half const, unsigned int>, at::cuda::detail::TensorInfo<long const, unsigned int>, int, int, unsigned int, l"
+  },
+  {
+   "name": "at::native::unrolled_elementwise_kernel",
+   "us": 1.28,
+   "pct": 0.01,
+   "calls": 1,
+   "example": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#4}::operator()() const::{lambda(long)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned in"
+  }
+ ]
+}

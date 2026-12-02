@@ -1,0 +1,87 @@
+{
+ "trace": "trace/b1_k2048.rank0.trace.json.gz",
+ "replays": 3,
+ "span_us": 12860.71,
+ "busy_us": 12822.96,
+ "pre_forward_us": 205.14,
+ "activities": 507,
+ "kernels": [
+  {
+   "name": "marlin::Marlin",
+   "us": 10718.94,
+   "pct": 81.66,
+   "calls": 144,
+   "example": "void marlin::Marlin<1125899906910725l, 1125899906843648l, 1125899906910725l, 1125899906910725l, 256, 1, 8, 8, true, 4, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int, int, int, int, int*, bool, bool, bool, int)"
+  },
+  {
+   "name": "flash::flash_fwd_splitkv_kernel",
+   "us": 1573.91,
+   "pct": 11.99,
+   "calls": 36,
+   "example": "void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::half_t, Flash_kernel_traits<128, 64, 128, 4, cutlass::half_t> >, false, false, false, false, true, false, true, false>(flash::Flash_fwd_params)"
+  },
+  {
+   "name": "vllm::fused_add_rms_norm_kernel",
+   "us": 288.73,
+   "pct": 2.2,
+   "calls": 72,
+   "example": "std::enable_if<(((8)>(0)))&&vllm::_typeConvert<c10::Half>::exists, void>::type vllm::fused_add_rms_norm_kernel<c10::Half, 8, true>(c10::Half*, long, c10::Half*, c10::Half const*, float, int, int, long)"
+  },
+  {
+   "name": "flash::flash_fwd_splitkv_combine_kernel",
+   "us": 133.37,
+   "pct": 1.02,
+   "calls": 36,
+   "example": "void flash::flash_fwd_splitkv_combine_kernel<Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::half_t, Flash_kernel_traits<128, 64, 128, 4, cutlass::half_t> >, 4, 3, true>(flash::Flash_fwd_params)"
+  },
+  {
+   "name": "vllm::rms_norm_kernel",
+   "us": 118.41,
+   "pct": 0.9,
+   "calls": 73,
+   "example": "void vllm::rms_norm_kernel<c10::Half, 8, 2, true>(c10::Half*, c10::Half const*, long, long, long, long, long, c10::Half const*, long, float, int, int)"
+  },
+  {
+   "name": "vllm::act_and_mul_kernel",
+   "us": 97.63,
+   "pct": 0.74,
+   "calls": 36,
+   "example": "void vllm::act_and_mul_kernel<c10::Half, __half2, &(c10::Half vllm::silu_kernel<c10::Half>(c10::Half const&, float)), &(__half2 vllm::packed_silu_kernel<__half2>(__half2 const&, float)), true, true, false, false>(c10::Half*, c10::Half const*, int, float, float, float)"
+  },
+  {
+   "name": "vllm::rotary_embedding_kernel",
+   "us": 93.52,
+   "pct": 0.71,
+   "calls": 36,
+   "example": "void vllm::rotary_embedding_kernel<c10::Half, c10::Half, true>(long const*, c10::Half*, c10::Half*, c10::Half const*, int, long, long, long, int, int, int, long, bool)"
+  },
+  {
+   "name": "vllm::reshape_and_cache_flash_kernel",
+   "us": 66.49,
+   "pct": 0.51,
+   "calls": 36,
+   "example": "void vllm::reshape_and_cache_flash_kernel<unsigned short, unsigned short, (vllm::Fp8KVCacheDataType)0>(unsigned short const*, unsigned short const*, unsigned short*, unsigned short*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)"
+  },
+  {
+   "name": "Memcpy DtoD (Device -> Device)",
+   "us": 32.87,
+   "pct": 0.25,
+   "calls": 36,
+   "example": "Memcpy DtoD (Device -> Device)"
+  },
+  {
+   "name": "namespace)::indexSelectSmallIndex",
+   "us": 1.7,
+   "pct": 0.01,
+   "calls": 1,
+   "example": "void at::native::(anonymous namespace)::indexSelectSmallIndex<c10::Half, long, unsigned int, 2, 2, -2>(at::cuda::detail::TensorInfo<c10::Half, unsigned int>, at::cuda::detail::TensorInfo<c10::Half const, unsigned int>, at::cuda::detail::TensorInfo<long const, unsigned int>, int, int, unsigned int, l"
+  },
+  {
+   "name": "at::native::unrolled_elementwise_kernel",
+   "us": 1.39,
+   "pct": 0.01,
+   "calls": 1,
+   "example": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#4}::operator()() const::{lambda(long)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned in"
+  }
+ ]
+}

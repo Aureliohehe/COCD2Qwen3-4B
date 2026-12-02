@@ -5,3 +5,4 @@
 ## 实验记录
 
 - [2026-12-02 · RTX 4060 上的 Qwen3-4B-AWQ 推理基线与 CUDA profiling](experiments/2026-12-02-rtx4060-qwen3-4b-awq/README.md)
+- [2026-12-02 · RTX 4060 上的 FlashAttention 2 decode 上下文长度扫描](experiments/2026-12-02-rtx4060-attention-decode/README.md)
