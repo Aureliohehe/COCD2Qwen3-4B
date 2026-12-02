@@ -1,0 +1,30 @@
+{
+  "1": {
+    "annotation_count": 32,
+    "all_gpu_kernel_us": 676234.8739999944,
+    "lm_head_gpu_kernel_us": 116490.155,
+    "lm_head_pct_of_gpu_kernel_time": 17.22628623261464,
+    "kernels": [
+      {
+        "name": "std::enable_if<!(false), void>::type internal::gemvx::kernel<int, int, __half, __half, __half, float, false, true, true, false, 6, false, cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half>, float> >(cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half>, float>)",
+        "count": 32,
+        "total_us": 116490.155,
+        "median_us": 3577.171
+      }
+    ]
+  },
+  "2": {
+    "annotation_count": 32,
+    "all_gpu_kernel_us": 907685.6190000061,
+    "lm_head_gpu_kernel_us": 113002.376,
+    "lm_head_pct_of_gpu_kernel_time": 12.44950604422865,
+    "kernels": [
+      {
+        "name": "void cutlass::Kernel2<cutlass_80_wmma_tensorop_f16_s161616gemm_f16_16x16_128x1_tn_align8>(cutlass_80_wmma_tensorop_f16_s161616gemm_f16_16x16_128x1_tn_align8::Params)",
+        "count": 32,
+        "total_us": 113002.376,
+        "median_us": 3546.112
+      }
+    ]
+  }
+}

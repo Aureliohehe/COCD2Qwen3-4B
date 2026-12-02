@@ -1,0 +1,11 @@
+USDT:2026-12-02 19:40:40 19906:19906 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:40:40 19906:19906 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-02 19:40:40 19906:19906 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:40:40 19906:19906 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-02 19:40:40 19906:19906 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:40:40 19906:19906 SyncActivityProfilerHandler.cpp:46] profiler_stop
+ROUND 1 {'read': 8610.16, '1': 3516.0, '2': 3404.19}
+ROUND 2 {'read': 3553.84, '1': 3566.98, '2': 3420.24}
+ROUND 3 {'read': 3554.36, '1': 3564.3, '2': 3603.18}
+ROUND 4 {'read': 3541.03, '1': 3322.04, '2': 3622.76}
+ROUND 5 {'read': 3605.03, '1': 3510.85, '2': 3571.91}

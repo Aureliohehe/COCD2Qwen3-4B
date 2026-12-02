@@ -1,0 +1,17 @@
+[
+  {
+    "method": "compute_logits",
+    "input_shape": [
+      1,
+      2560
+    ],
+    "input_dtype": "torch.float16",
+    "weight_shape": [
+      151936,
+      2560
+    ],
+    "weight_dtype": "torch.float16",
+    "quant_method": "UnquantizedEmbeddingMethod",
+    "calls": 32
+  }
+]

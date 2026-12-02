@@ -1,0 +1,10 @@
+run,scope,kernel,median_us,effective_weight_read_GB_s,whole_trace_gpu_kernel_pct,fraction_of_read_baseline
+cupti_initial,read_only,Triton read_weight_words,3554.36,218.86,,1.0000
+cupti_initial,batch_1,cuBLAS GEMV,3516.00,221.25,17.23,1.0109
+cupti_initial,batch_2,CUTLASS GEMM,3571.91,217.79,12.45,0.9951
+cupti_repeat,read_only,Triton read_weight_words,3548.12,219.25,,1.0000
+cupti_repeat,batch_1,cuBLAS GEMV,3533.39,220.16,17.23,1.0042
+cupti_repeat,batch_2,CUTLASS GEMM,3553.38,218.92,12.45,0.9985
+kineto_confirmation,read_only,Triton read_weight_words,3616.66,215.09,,1.0000
+kineto_confirmation,batch_1,cuBLAS GEMV,3471.55,224.08,17.23,1.0418
+kineto_confirmation,batch_2,CUTLASS GEMM,3571.20,217.83,12.45,1.0127

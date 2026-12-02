@@ -1,0 +1,57 @@
+USDT:2026-12-02 19:42:25 20529:20529 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:42:25 20529:20529 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-02 19:42:25 20529:20529 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:42:25 20529:20529 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-02 19:42:25 20529:20529 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:42:25 20529:20529 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-02 19:42:25 20529:20529 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:42:25 20529:20529 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-02 19:42:25 20529:20529 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:42:25 20529:20529 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-02 19:42:25 20529:20529 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:42:25 20529:20529 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-02 19:42:25 20529:20529 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:42:25 20529:20529 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-02 19:42:25 20529:20529 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:42:25 20529:20529 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-02 19:42:25 20529:20529 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:42:25 20529:20529 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-02 19:42:26 20529:20529 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:42:26 20529:20529 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-02 19:42:26 20529:20529 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:42:26 20529:20529 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-02 19:42:26 20529:20529 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:42:26 20529:20529 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-02 19:42:26 20529:20529 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:42:26 20529:20529 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-02 19:42:26 20529:20529 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:42:26 20529:20529 SyncActivityProfilerHandler.cpp:46] profiler_stop
+ROUND 1 {'read': 3616.66, '1': 3337.43, '2': 3571.28}
+USDT:2026-12-02 19:42:26 20529:20529 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:42:26 20529:20529 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-02 19:42:26 20529:20529 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:42:26 20529:20529 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-02 19:42:26 20529:20529 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:42:26 20529:20529 SyncActivityProfilerHandler.cpp:46] profiler_stop
+ROUND 2 {'read': 3637.99, '1': 3565.83, '2': 3404.98}
+USDT:2026-12-02 19:42:26 20529:20529 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:42:26 20529:20529 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-02 19:42:26 20529:20529 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:42:26 20529:20529 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-02 19:42:26 20529:20529 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:42:26 20529:20529 SyncActivityProfilerHandler.cpp:46] profiler_stop
+ROUND 3 {'read': 3638.63, '1': 3471.55, '2': 3571.2}
+USDT:2026-12-02 19:42:26 20529:20529 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:42:26 20529:20529 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-02 19:42:26 20529:20529 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:42:26 20529:20529 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-02 19:42:26 20529:20529 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:42:27 20529:20529 SyncActivityProfilerHandler.cpp:46] profiler_stop
+ROUND 4 {'read': 3593.78, '1': 3533.93, '2': 3584.25}
+USDT:2026-12-02 19:42:27 20529:20529 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:42:27 20529:20529 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-02 19:42:27 20529:20529 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:42:27 20529:20529 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-02 19:42:27 20529:20529 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 19:42:27 20529:20529 SyncActivityProfilerHandler.cpp:46] profiler_stop
+ROUND 5 {'read': 3581.13, '1': 3446.62, '2': 3563.55}
