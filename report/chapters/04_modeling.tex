@@ -1,0 +1,44 @@
+\chapter{性能建模与优化方案设计}
+\label{chap:modeling}
+
+\section{原始 Kernel 算法与实现}
+\todo{给出上游仓库、提交 SHA、文件和函数，列出输入输出、Shape、Dtype、内存布局及 batch 含义。用伪代码追踪访存、计算、同步与写回。}
+
+\section{计算复杂度与访存分析}
+\todo{逐项推导一次调用的操作数和读写字节数。说明操作数是否包含 FMA、反量化或数据转换。区分张量逻辑字节数、缓存层级实测流量与 DRAM 流量。}
+
+\section{Roofline 性能建模}
+以相同工作量和内存层级口径建立 Roofline 模型\cite{roofline}。
+\begin{align}
+ I &= \frac{N_{\mathrm{ops}}}{D_{\mathrm{memory}}}, \\
+ P_{\mathrm{attainable}} &\leq \min\bigl(P_{\mathrm{peak}}, B_{\mathrm{peak}} I\bigr).
+ \label{eq:roofline}
+\end{align}
+其中 $I$ 的单位为 ops/byte，$P_{\mathrm{peak}}$ 是对应运算类型和执行单元的计算上限，$B_{\mathrm{peak}}$ 是所选存储层级的带宽上限。实测点的纵坐标为 $N_{\mathrm{ops}}/T$。
+
+\todo{用目标设备对应的计算上限、带宽和性能计数器求出图~\ref{fig:roofline}中的拐点与测点，注明理论峰值或实测上限的来源。}
+\IfFileExists{figures/roofline.pdf}
+  {\reportfigure{roofline}{目标算子的 Roofline 性能模型}{fig:roofline}{}}
+  {\input{figures/roofline-concept}}
+
+\section{优化方案与理论收益}
+用简化的耗时模型归纳优化影响的开销项。
+\begin{equation}
+ T_{\mathrm{kernel}} \approx
+ T_{\mathrm{launch}}
+ + \max(T_{\mathrm{compute}},T_{\mathrm{memory}})
+ + T_{\mathrm{sync}}.
+ \label{eq:kernel-time}
+\end{equation}
+式~\eqref{eq:kernel-time}假设计算与访存高度重叠，且显式启动和同步开销可分离。计时若只覆盖设备执行区间，应单独估计主机启动开销。
+
+若其他工作耗时保持不变，可用 Amdahl 定律估计端到端收益\cite{amdahl}。
+\begin{equation}
+ S_{\mathrm{overall}} = \frac{1}{(1-p) + p/S_{\mathrm{kernel}}}.
+ \label{eq:amdahl}
+\end{equation}
+$p$ 表示匹配相同负载的基线端到端关键路径中，可由目标算子优化的时间比例。
+\todo{给出 $p$ 的估算方法、单算子预测加速比及端到端上限。第\ref{chap:evaluation}章对照实测并解释偏差。}
+
+\section{设计权衡}
+\todo{列出保留的候选方案，对照内存合并、寄存器压力、占用率、同步频率、启动次数与兼容性。写下在哪类 Shape 或 Dtype 上预计获益或退化。}

@@ -1,0 +1,16 @@
+% 来源为归档实验 latency.json / summary.txt，数值保留一位小数。
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[report plot,height=4.8cm,ybar,ymin=0,ymax=140,
+      bar width=14pt,xtick={1,2},xmin=.5,xmax=2.5,
+      xlabel={Batch Size},ylabel={输出吞吐（token/s）},
+      ymajorgrids,legend pos=north west]
+      \addplot[draw=PlotBlue,fill=PlotBlue!65] coordinates {(1,64.7) (2,108.4)};
+      \addplot[draw=PlotGreen,fill=PlotGreen!65] coordinates {(1,62.1) (2,113.3)};
+      \legend{无 Top-K/Top-P 截断,启用 Top-K/Top-P}
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Qwen3-4B-AWQ 离线推理的输出吞吐，初步基线~\cite{baselinearchive}}
+  \label{fig:baseline-throughput}
+\end{figure}

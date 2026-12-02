@@ -1,0 +1,80 @@
+\chapter{实验结果与性能评估}
+\label{chap:evaluation}
+
+\section{实验设计与评价指标}
+\begin{table}[htbp]
+  \centering\small
+  \caption{研究问题与实验设计}\label{tab:research-questions}
+  \begin{tabularx}{\linewidth}{@{}lX@{}}
+    \toprule
+    研究问题 & 实验及主要证据 \\
+    \midrule
+    RQ1 优化后是否正确 & 数值误差、边界条件、框架回归测试 \\
+    RQ2 优化后是否更快 & 同一输入和计时口径下的 Kernel 耗时与加速比 \\
+    RQ3 为什么更快 & 逐项消融和匹配条件下的硬件计数器 \\
+    RQ4 整体推理是否受益 & 同一到达模式下的吞吐、延迟与显存 \\
+    RQ5 优化在哪些条件下适用 & 不同 Shape、Batch、Dtype 和布局，含回退及退化场景 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+\todo{固定版本、负载、精度和 CUDA Graph 条件，记录设备功耗与温度。写明预热、独立重复次数、计时边界、统计量及误差条的含义。}
+
+\section{数值正确性验证}
+\todo{指定高精度参考或上游参考，说明参考选择、随机种子、边界输入和误差阈值。对随机算子验证语义或分布，记录所用种子及检验方法。}
+\begin{table}[htbp]
+  \centering\small
+  \caption{数值正确性记录}\label{tab:correctness}
+  \begin{tabularx}{\linewidth}{@{}Xlllc@{}}
+    \toprule
+    用例 & Dtype & 最大绝对误差 & 最大相对误差 & 判定 \\
+    \midrule
+    常用 Shape & \pending & \pending & \pending & \pending \\
+    尾块或不规则 Shape & \pending & \pending & \pending & \pending \\
+    特殊值、极端输入或回退路径 & \pending & \pending & \pending & \pending \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Kernel Microbenchmark}
+在相同 Shape、Dtype、设备和输入下对比原始与优化实现。对延迟使用 $T_{\mathrm{base}}/T_{\mathrm{opt}}$，对吞吐使用 $Q_{\mathrm{opt}}/Q_{\mathrm{base}}$。比值大于 1 表示改善。
+\reportfigure{kernel-latency}{不同负载下的 Kernel 执行时间}{fig:kernel-latency}{并列绘制基线与优化版，标明统计量、时间单位和误差条。}
+\reportfigure{shape-speedup}{不同 Shape 的 Kernel 加速比}{fig:shape-speedup}{以加速比 1 为中点，标出退化、未测和回退的配置。}
+\todo{说明计时工具、是否包含启动开销、选择该组 Shape 的依据，报告典型、最差及回退场景。}
+
+\section{消融实验}
+\todo{记录每一行所启用的优化及其前置条件。若多项优化相互依赖，说明实验顺序，并在可行时补充单项开关对照。}
+\begin{table}[htbp]
+  \centering\small
+  \caption{优化项消融记录}\label{tab:ablation}
+  \begin{tabularx}{\linewidth}{@{}Xccc@{}}
+    \toprule
+    已启用的优化 & 耗时（$\mu$s） & 相对基线加速 & 相对前一行加速 \\
+    \midrule
+    上游基线 & \pending & \pending & \pending \\
+    启用优化项 1 & \pending & \pending & \pending \\
+    追加优化项 2（如适用） & \pending & \pending & \pending \\
+    完整方案 & \pending & \pending & \pending \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{硬件性能计数器分析}
+将 Nsight Compute 的采样配置、具体指标名、单位和聚合方式一并保留\cite{nsightcompute}。
+\begin{table}[htbp]
+  \centering\small
+  \caption{硬件指标对照}\label{tab:counters}
+  \input{tables/counters}
+\end{table}
+\todo{解释指标如何支持第\ref{chap:modeling}章的机制假设。区分独立计时结果和 profiler 采样结果，注明存在 replay 或采集限制的指标。}
+
+\section{端到端推理性能评估}
+\begin{table}[htbp]
+  \centering\small
+  \caption{端到端性能对照}\label{tab:end-to-end}
+  \input{tables/end-to-end}
+\end{table}
+TTFT 为从请求发出至收到首个输出 token 的延迟。TPOT 为首 token 后平均输出每个 token 的时间，按请求计算时分母为输出 token 数减一，记录单 token 请求处理方式及聚合口径。
+\todo{记录输入和输出长度、并发、请求到达模式、采样参数及显存计量口径。对照式~\eqref{eq:amdahl}与同一工作负载的观测结果，讨论算子分派率、执行重叠和其他变化。}
+
+\section{实验局限性与讨论}
+\todo{记录覆盖与未覆盖的硬件、后端、Shape 和 Dtype。检查笔记本功耗、温度、时钟波动、合成输入和 profiler 对结论的影响。保留无收益、退化和失败结果，分别记录已验证原因和仍需检验的假设。}

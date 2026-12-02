@@ -1,0 +1,16 @@
+\chapter{实验复现指南}
+\label{app:reproduction}
+
+基线脚本与复跑步骤见实验归档\cite{baselinearchive}。从仓库根目录运行以下命令可对已归档数据重做汇总。
+\begin{lstlisting}[language=bash]
+cd experiments/2026-12-02-rtx4060-qwen3-4b-awq
+TZ=Asia/Shanghai python3 summarize.py
+\end{lstlisting}
+
+\begin{enumerate}
+  \item \todo{填写 OS、驱动、CUDA Toolkit、Python 环境、vLLM SHA、模型快照和依赖锁定方式。}
+  \item \todo{填写构建基线与优化版的命令、启用条件和设备兼容性。}
+  \item \todo{填写正确性、microbenchmark、消融、Nsight Systems、Nsight Compute 和端到端实验的命令。}
+  \item \todo{填写种子、工作负载、预热、采样频率、输出目录以及预期产物。}
+  \item \todo{填写原始数据到汇总表和插图的生成步骤，注明采集失败或环境漂移的判断依据。}
+\end{enumerate}

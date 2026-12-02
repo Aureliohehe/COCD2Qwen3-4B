@@ -1,0 +1,25 @@
+\chapter{完整实验数据}
+\label{app:data}
+
+初步基线归档目录为 \path{experiments/2026-12-02-rtx4060-qwen3-4b-awq/}，包含逐次延迟 \path{latency.json}、GPU 采样 \path{gpu.csv}、日志、\path{summary.txt} 与原始 \path{trace/}。后续为每组实验填写版本、配置、原始数据路径及绘图入口。
+
+隔离的 decode 长度扫描见 \path{experiments/2026-12-02-rtx4060-attention-decode/}，其中 \path{summary.csv} 包含首轮与复测记录。
+
+\begin{table}[htbp]
+  \centering\small
+  \caption{归档的离线推理基线}\label{tab:archived-baseline}
+  \begin{tabularx}{\linewidth}{@{}Xcccccc@{}}
+    \toprule
+    采样配置 & Batch & 平均 (s) & P50 (s) & P95 (s) & token/s & 显存 (MiB) \\
+    \midrule
+    无 Top-K/Top-P 截断 & 1 & 1.977 & 1.974 & 2.007 & 64.7 & 6160 \\
+    无 Top-K/Top-P 截断 & 2 & 2.362 & 2.323 & 2.634 & 108.4 & 6644 \\
+    启用 Top-K/Top-P & 1 & 2.060 & 2.059 & 2.123 & 62.1 & 6435 \\
+    启用 Top-K/Top-P & 2 & 2.260 & 2.257 & 2.340 & 113.3 & 6410 \\
+    \bottomrule
+  \end{tabularx}
+  \par\smallskip
+  \begin{minipage}{\linewidth}\small
+    数据来自初步基线归档\cite{baselinearchive}。延迟按批次统计。显存为计时窗口内每 500 ms 采样的整卡峰值，含其他 GPU 进程。两组配置温度参数分别为 1.0 和 0.6，后者使用 Top-K 20、Top-P 0.95。
+  \end{minipage}
+\end{table}

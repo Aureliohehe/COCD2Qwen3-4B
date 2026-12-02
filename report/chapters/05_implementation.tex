@@ -1,0 +1,29 @@
+\chapter{高性能 Kernel 实现}
+
+\section{整体实现方案}
+\todo{画出原方案和优化方案的调用路径，简要说明修改的边界、保留的接口及新增分派条件。}
+
+\section{线程组织与任务划分}
+\todo{给出 grid、block、warp 与输出 Tile 的映射，各级并行粒度、尾块的掩码或边界判断，以及归约和同步范围。}
+
+\section{访存与指令级优化}
+\todo{每项实际采用的优化按下列顺序展开，并在第\ref{chap:evaluation}章给出验证证据。}
+\begin{description}
+  \item[Problem] 原实现在哪类输入上产生额外访存、同步或启动开销。
+  \item[Analysis] 用体系结构、指令或计数器解释开销来源。
+  \item[Design] 说明数据布局、并行映射和优化触发条件。
+  \item[Implementation] 展示核心伪代码及对应源文件，标出输入约束和边界。
+  \item[Trade-off] 分析寄存器、共享内存、占用率、兼容性及回退成本。
+\end{description}
+可结合实际证据选取向量化访存、warp shuffle、算子融合或按 Shape 分派。
+
+\section{优化版本与框架集成}
+\todo{记录提交与实现版本，描述算子注册、dispatch、编译和测试入口。用伪代码展示走优化路径及回退路径的条件。}
+\begin{lstlisting}[caption={分派和回退的伪代码模板},label={lst:dispatch}]
+if supported(shape, dtype, layout, device):
+    return optimized_kernel(input)
+return baseline_kernel(input)
+\end{lstlisting}
+
+\section{正确性与兼容性设计}
+\todo{定义对齐、连续性、步长、精度和设备约束，说明边界 Shape、非连续布局与不满足约束的输入应走的路径。检查多 stream、CUDA Graph 和框架已有测试入口。}

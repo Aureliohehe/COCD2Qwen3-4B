@@ -1,0 +1,34 @@
+\chapter{技术背景与体系结构}
+
+\section{大语言模型推理计算流程}
+\todo{以一次请求为例划分 prefill 和 decode，标注 KV Cache 的写入及复用、采样的位置和各阶段张量形状随负载的变化。}
+
+\section{vLLM 推理框架架构}
+vLLM 的 PagedAttention 工作介绍了面向推理服务的 KV Cache 管理机制\cite{pagedattention}。
+\todo{基于实验版本的调用链解释 Engine、Scheduler、Model Runner 到 CUDA/Triton Kernel 的分派，并标出与目标算子相关的配置及调用条件。}
+
+\section{AWQ 量化推理原理}
+AWQ 是一种利用激活信息的低比特权重量化方法\cite{awq}。
+\todo{记录实验模型的权重格式、分组大小、激活和累加类型。根据所选算子说明量化权重读取、反量化和计算的关系。}
+
+\section{Ada Lovelace GPU 微体系结构}
+实验设备采用 Ada Lovelace 架构，Compute Capability 为 8.9。体系结构参数参见 NVIDIA 调优指南\cite{ada}。
+\todo{按目标算子说明 SM、warp 调度、执行单元及资源约束，写明涉及的计算指令、数据类型和设备参数来源。}
+
+\section{CUDA 并行计算与存储层次}
+\begin{figure}[htbp]
+  \centering
+  \setlength{\fboxsep}{6pt}
+  \begin{tabular}{@{}c@{}}
+    \fbox{SM 执行资源（warp 调度器、执行单元）} \\
+    $\updownarrow$ \\
+    \fbox{SM 内部存储（寄存器、共享内存、L1 Cache）} \\
+    $\updownarrow$ \\
+    \fbox{片上共享 L2 Cache} \\
+    $\updownarrow$ \\
+    \fbox{设备显存（DRAM）}
+  \end{tabular}
+  \caption{GPU 执行资源与存储层次的逻辑示意}
+  \label{fig:memory-hierarchy}
+\end{figure}
+\todo{结合图~\ref{fig:memory-hierarchy}说明目标算子的数据路径，指出合并访存、数据复用、同步或寄存器分配对性能的影响。箭头概括层次关系，具体访问路径由指令和缓存策略决定。}

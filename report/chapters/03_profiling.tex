@@ -1,0 +1,33 @@
+\chapter{基线测试与性能瓶颈分析}
+\label{chap:profiling}
+
+\section{实验软硬件环境}
+表~\ref{tab:environment}记录初步归档~\cite{baselinearchive}。正式对照需要保留基线、优化版及测试脚本各自的 Git Commit SHA，并记录复跑环境中实际生效的后端。
+
+\begin{table}[htbp]
+  \centering\small
+  \caption{初步基线实验环境}\label{tab:environment}
+  \input{tables/environment}
+\end{table}
+
+\section{基线建立与测试方法}
+调用 \texttt{LLM.generate}，使用种子为 0 的合成 token 输入，输入长度为 512，每个请求固定生成 128 个 token 并忽略 EOS。每组预热 5 次，独立计时 20 次。计时期间关闭 profiler，保留 CUDA Graph，禁用前缀缓存。
+\todo{定稿时补充测试命令、计时起止点、并发与调度设置、温度和功耗控制，并说明覆盖的负载范围。}
+
+\section{端到端推理性能分析}
+图~\ref{fig:baseline-throughput}给出离线批次的输出吞吐。吞吐等于每批输出 token 总数除以该组平均批次延迟。表~\ref{tab:archived-baseline}给出相同条件下的延迟和显存采样。两组采样配置按顺序运行，采样策略的独立影响需要受控对照实验。
+
+\input{figures/baseline-throughput}
+
+\section{Kernel 级性能剖析}
+独立采集开启 Top-K/Top-P 的短 trace，每种 Batch 各执行一批 32-token 生成。图~\ref{fig:baseline-kernels}以 GPU Kernel 持续时间之和为分母，可能累计互相重叠的计时区间。
+
+\todo{基于图~\ref{fig:timeline}分析各阶段的关键路径，再用 Nsight Compute 验证目标算子的资源瓶颈。}
+
+\input{figures/baseline-kernels}
+\reportfigure{nsight-timeline}{目标工作负载的 Nsight Systems GPU 时间线}{fig:timeline}{在时间线上标出阶段边界、热点 Kernel、执行间隙与 CPU 调用。}
+
+\section{优化对象选择}
+候选筛选可结合独立的 KV 长度扫描，归档见 \path{experiments/2026-12-02-rtx4060-attention-decode/}。扫描使用逐 Shape 的 GPU forward 计时，绕过请求调度与采样。引用扫描结果时填写相应工作负载及计时范围。
+
+\todo{按调用频率、累计耗时、端到端关键路径占比、理论上限、覆盖范围及上游需求比较候选算子。明确最终选择、证据和仍需验证的假设。}

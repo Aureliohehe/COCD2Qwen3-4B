@@ -1,0 +1,17 @@
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+项目 & 配置 \\
+\midrule
+GPU & NVIDIA GeForce RTX 4060 Laptop GPU，8188 MiB \\
+GPU 架构 & Ada Lovelace，Compute Capability 8.9（SM89） \\
+CPU / RAM / 操作系统 & 待补档 \\
+NVIDIA Driver & 616.56 \\
+CUDA Toolkit & 待补档，PyTorch 构建标识为 \texttt{cu132} \\
+Python / PyTorch / Triton & 3.12.14 / 2.14.0+cu132 / 3.8.0 \\
+vLLM & 0.34.0，基线 Git Commit SHA 待补档 \\
+模型 & \texttt{Qwen/Qwen3-4B-AWQ} \\
+模型快照 & \texttt{74d4bd2bd4bff9cafc9345221320bffb08b406a3} \\
+后端日志 & AutoAWQ 选择 Marlin，Attention 选择 FlashAttention 2 \\
+Profiling 工具 & vLLM 内置 PyTorch CUDA profiler；Nsight Systems / Compute 待补 \\
+\bottomrule
+\end{tabularx}

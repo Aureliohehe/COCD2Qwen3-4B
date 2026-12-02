@@ -1,0 +1,19 @@
+% 来源为归档实验 summary.txt。其他类别按已展示占比补足至 100%。
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[report plot,height=4.8cm,ybar stacked,ymin=0,ymax=100,
+      bar width=24pt,xtick={1,2},xmin=.55,xmax=2.45,
+      xlabel={Batch Size},ylabel={累计 Kernel 耗时占比（\%）},
+      ymajorgrids,legend columns=2,
+      legend style={at={(.5,1.04)},anchor=south}]
+      \addplot[draw=none,fill=PlotBlue] coordinates {(1,72.2) (2,74.0)};
+      \addplot[draw=none,fill=PlotGreen] coordinates {(1,4.5) (2,6.9)};
+      \addplot[draw=none,fill=black] coordinates {(1,.67) (2,.57)};
+      \addplot[draw=none,fill=gray!32] coordinates {(1,22.63) (2,18.53)};
+      \legend{Marlin GEMM,FlashAttention split-KV 主核,Top-K/Top-P Kernel,其他 Kernel}
+    \end{axis}
+  \end{tikzpicture}
+  \caption{开启 Top-K/Top-P 时的累计 GPU Kernel 耗时占比，初步基线~\cite{baselinearchive}}
+  \label{fig:baseline-kernels}
+\end{figure}

@@ -1,0 +1,75 @@
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\IfFontExistsTF{Consolas}{\setmonofont{Consolas}}{%
+  \IfFontExistsTF{JetBrains Mono}{\setmonofont{JetBrains Mono}}{\setmonofont{Latin Modern Mono}}}
+\IfFontExistsTF{SimSun}{%
+  \setCJKmainfont[AutoFakeBold=2,AutoFakeSlant=.2]{SimSun}
+  \setCJKmonofont{SimSun}
+}{%
+  \IfFontExistsTF{Source Han Serif SC}{%
+    \setCJKmainfont{Source Han Serif SC}
+    \setCJKmonofont{Source Han Serif SC}
+  }{}
+}
+
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{setspace}
+\setstretch{1.30}
+\setlength{\parindent}{2em}
+\ctexset{
+  contentsname={目\quad 录},
+  bibname={参考文献},
+  chapter={number=\arabic{chapter},format=\centering\Large\bfseries,
+           beforeskip=18pt,afterskip=18pt},
+  section={format=\large\bfseries,beforeskip=12pt,afterskip=6pt}
+}
+\setcounter{tocdepth}{1}
+\renewcommand{\thefigure}{\thechapter-\arabic{figure}}
+\renewcommand{\thetable}{\thechapter-\arabic{table}}
+
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf,labelsep=quad}
+\renewcommand{\topfraction}{.85}
+\renewcommand{\floatpagefraction}{.80}
+\usepackage{xcolor}
+\definecolor{PlotBlue}{HTML}{405F72}
+\definecolor{PlotGreen}{HTML}{61756D}
+\definecolor{PlotGray}{HTML}{646464}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16,
+  report plot/.style={width=.87\linewidth,height=6cm,
+    tick label style={font=\small},label style={font=\small},
+    legend style={draw=none,font=\small},axis lines*=left,
+    grid style={gray!25}}}
+\usepackage{listings}
+\lstset{basicstyle=\small\ttfamily,breaklines=true,columns=fullflexible,
+        keepspaces=true,showstringspaces=false,frame=single}
+\usepackage[numbers,sort&compress]{gbt7714}
+\makeatletter
+% 旧版 gbt7714 自动为顺序编码制选择 gbt7714-unsrt。
+\@ifpackagelater{gbt7714}{2020/01/01}{\bibliographystyle{gbt7714-numerical}}{}
+\makeatother
+\renewcommand{\bibsection}{%
+  \chapter*{\bibname}%
+  \addcontentsline{toc}{chapter}{\bibname}}
+\usepackage{xurl}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\graphicspath{{figures/}}
+
+\newcommand{\todo}[1]{\textcolor{PlotGray}{\textbf{待填写}\enspace #1}}
+\newcommand{\pending}{\textemdash}
+% 有成图时读取 PDF；否则保留同一图号和交叉引用。
+\newcommand{\reportfigure}[4]{%
+  \begin{figure}[htbp]
+    \centering
+    \IfFileExists{figures/#1.pdf}
+      {\includegraphics[width=.86\linewidth,height=.45\textheight,keepaspectratio]{figures/#1.pdf}}
+      {\fbox{\begin{minipage}[c][3.1cm][c]{.82\linewidth}
+        \centering\small\textcolor{PlotGray}{#4}\par
+        \texttt{\detokenize{#1}.pdf}
+      \end{minipage}}}
+    \caption{#2}\label{#3}
+  \end{figure}}

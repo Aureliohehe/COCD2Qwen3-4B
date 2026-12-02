@@ -1,0 +1,15 @@
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{loglogaxis}[report plot,xmin=.08,xmax=12,ymin=.08,ymax=1.7,
+      xlabel={归一化运算强度（$I/(P_{\mathrm{peak}}/B_{\mathrm{peak}})$）},
+      ylabel={归一化性能（$P/P_{\mathrm{peak}}$）},
+      xtick={.1,1,10},xticklabels={$0.1$,$1$,$10$},
+      ytick={.1,1},yticklabels={$0.1$,$1$},grid=major]
+      \addplot[PlotBlue,very thick] coordinates {(.1,.1) (1,1) (10,1)};
+      \addplot[PlotGray,only marks,mark=*] coordinates {(1,1)};
+    \end{loglogaxis}
+  \end{tikzpicture}
+  \caption{归一化 Roofline 模型示意，无实测数据点}
+  \label{fig:roofline}
+\end{figure}

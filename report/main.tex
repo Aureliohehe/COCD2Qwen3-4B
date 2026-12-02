@@ -1,0 +1,44 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,oneside,12pt,fontset=fandol]{ctexrep}
+\input{preamble}
+
+% 集中修改封面信息。仓库地址较长时建议用 \url{...}。
+\newcommand{\ReportTitle}{面向 Ada Lovelace 架构的 vLLM 推理算子性能优化与建模分析}
+\newcommand{\ReportTitleEN}{Performance Optimization and Architectural Analysis of vLLM Inference Kernels on Ada Lovelace GPUs}
+\newcommand{\StudentName}{待填写}
+\newcommand{\StudentID}{待填写}
+\newcommand{\StudentClass}{待填写}
+\newcommand{\Advisor}{待填写}
+\newcommand{\CoreRepo}{待填写}
+\newcommand{\DocsRepo}{\url{https://github.com/Aureliohehe/-}}
+\newcommand{\SubmissionDate}{待填写}
+
+\begin{document}
+\pagenumbering{gobble}
+\input{cover}
+\clearpage
+\pagenumbering{Roman}
+\input{abstract}
+\clearpage
+\tableofcontents
+\clearpage
+
+\pagenumbering{arabic}
+\input{chapters/01_introduction}
+\input{chapters/02_background}
+\input{chapters/03_profiling}
+\input{chapters/04_modeling}
+\input{chapters/05_implementation}
+\input{chapters/06_evaluation}
+\input{chapters/07_contribution}
+\input{chapters/08_conclusion}
+
+\bibliography{references}
+
+\appendix
+\ctexset{chapter/name={附录\space,},chapter/number=\Alph{chapter}}
+\input{appendix/A_reproduction}
+\input{appendix/B_data}
+\input{appendix/C_code}
+\input{appendix/D_licenses}
+\end{document}
