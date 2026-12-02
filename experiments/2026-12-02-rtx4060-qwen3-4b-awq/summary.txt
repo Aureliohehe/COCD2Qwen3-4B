@@ -1,0 +1,36 @@
+baseline 1 1.9774 1.9740 2.0066 64.7312 memory=6160 MiB (79 samples)
+baseline 2 2.3622 2.3229 2.6341 108.3715 memory=6644 MiB (94 samples)
+topk_topp 1 2.0602 2.0586 2.1233 62.1304 memory=6435 MiB (82 samples)
+topk_topp 2 2.2600 2.2567 2.3404 113.2758 memory=6410 MiB (90 samples)
+sampled_b1_rank0.1796200921161206897.pt.trace.json.gz total kernel ms 605.219 launches 15645
+  1   282.670 ms  46.71%  4464  void marlin::Marlin<1125899906910725l, 1125899906843648l, 1125899906910725l, 1125899906910725l, 256, 1, 8, 8, true, 4, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*
+  2   154.150 ms  25.47%   144  void marlin::Marlin<1125899906910725l, 1125899906843648l, 1125899906910725l, 1125899906910725l, 256, 4, 16, 4, false, 4, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 cons
+  3   110.178 ms  18.20%    32  std::enable_if<!(false), void>::type internal::gemvx::kernel<int, int, __half, __half, __half, float, false, true, true, false, 6, false, cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__half const>, cublasGemvTe
+  4    21.101 ms   3.49%  1116  void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::half_t, Flash_kernel_traits<128, 64, 128, 4, cutlass::half_t> >, false, false, false, false, true, false, true, false>(
+  5     6.242 ms   1.03%    36  void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::half_t, Flash_kernel_traits<128, 64, 128, 4, cutlass::half_t> >, true, false, false, false, true, false, false, false>(
+  6     4.731 ms   0.78%  1152  triton_poi_fused_marlin_gemm_mul_silu_slice_1
+  7     4.565 ms   0.75%  1116  void flash::flash_fwd_splitkv_combine_kernel<Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::half_t, Flash_kernel_traits<128, 64, 128, 4, cutlass::half_t> >, 4, 3, true>(flash::Flash_fwd_params)
+  8     4.077 ms   0.67%    32  _topk_topp_kernel
+  9     3.410 ms   0.56%  1120  triton_red_fused_fused_add_rms_norm_marlin_gemm_2
+ 10     3.097 ms   0.51%  1120  triton_per_fused_add_cat_index_select_mul_rms_norm_split_split_with_sizes_sub_unsqueeze_view_3
+ 11     2.949 ms   0.49%  1152  triton_red_fused_fused_add_rms_norm_marlin_gemm_0
+ 12     2.662 ms   0.44%  1152  void vllm::reshape_and_cache_flash_kernel<unsigned short, unsigned short, (vllm::Fp8KVCacheDataType)0>(unsigned short const*, unsigned short const*, unsigned short*, unsigned short*, long const*, long, long, long, long, 
+ 17     0.152 ms   0.03%    32  _gumbel_sample_kernel
+ 30     0.054 ms   0.01%    32  _get_num_sampled_and_rejected_kernel
+ 31     0.050 ms   0.01%    32  _combine_sampled_and_draft_tokens_kernel
+sampled_b2_rank0.1796200922807109857.pt.trace.json.gz total kernel ms 898.504 launches 17292
+  1   356.124 ms  39.64%   288  void marlin::Marlin<1125899906910725l, 1125899906843648l, 1125899906910725l, 1125899906910725l, 256, 4, 16, 4, false, 4, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 cons
+  2   309.010 ms  34.39%  4608  void marlin::Marlin<1125899906910725l, 1125899906843648l, 1125899906910725l, 1125899906910725l, 256, 1, 8, 8, true, 4, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*
+  3   112.833 ms  12.56%    31  void cutlass::Kernel2<cutlass_80_wmma_tensorop_f16_s161616gemm_f16_16x16_128x1_tn_align8>(cutlass_80_wmma_tensorop_f16_s161616gemm_f16_16x16_128x1_tn_align8::Params)
+  4    47.180 ms   5.25%  1116  void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::half_t, Flash_kernel_traits<128, 64, 128, 4, cutlass::half_t> >, false, false, false, false, true, false, true, false>(
+  5    14.347 ms   1.60%    72  void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::half_t, Flash_kernel_traits<128, 64, 128, 4, cutlass::half_t> >, true, false, false, false, true, false, false, false>(
+  6     9.772 ms   1.09%  1188  triton_poi_fused_marlin_gemm_mul_silu_slice_1
+  7     7.872 ms   0.88%     2  std::enable_if<!(false), void>::type internal::gemvx::kernel<int, int, __half, __half, __half, float, false, true, true, false, 6, false, cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__half const>, cublasGemvTe
+  8     5.796 ms   0.65%  2160  void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#10}::operator()() const::{lambda(c1
+  9     5.480 ms   0.61%  1080  void flash::flash_fwd_splitkv_combine_kernel<Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::half_t, Flash_kernel_traits<128, 64, 128, 4, cutlass::half_t> >, 4, 2, true>(flash::Flash_fwd_params)
+ 10     5.162 ms   0.57%    33  _topk_topp_kernel
+ 11     5.043 ms   0.56%  1155  triton_red_fused_fused_add_rms_norm_marlin_gemm_2
+ 12     4.533 ms   0.50%  1155  triton_per_fused_add_cat_index_select_mul_rms_norm_split_split_with_sizes_sub_unsqueeze_view_3
+ 17     0.334 ms   0.04%    33  _gumbel_sample_kernel
+ 33     0.071 ms   0.01%    33  _get_num_sampled_and_rejected_kernel
+ 34     0.069 ms   0.01%    33  _combine_sampled_and_draft_tokens_kernel

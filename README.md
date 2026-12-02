@@ -1,0 +1,7 @@
+# Qwen3-4B 课程项目资料
+
+这里归档课程项目的文档、参考资料、演示文稿、讨论记录、数据来源和实验日志。
+
+## 实验记录
+
+- [2026-12-02 · RTX 4060 上的 Qwen3-4B-AWQ 推理基线与 CUDA profiling](experiments/2026-12-02-rtx4060-qwen3-4b-awq/README.md)
