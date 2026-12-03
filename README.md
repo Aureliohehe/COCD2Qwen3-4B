@@ -12,3 +12,4 @@
 - [2026-12-02 · RTX 4060 上 Qwen3-4B-AWQ 的 LM head 归因与显存带宽](experiments/2026-12-02-rtx4060-lm-head-bandwidth/README.md)
 - [2026-12-02 · RTX 4060 上的 prefill、混合批次与 Marlin 尾块对照](experiments/2026-12-02-rtx4060-prefill-mixed/README.md)
 - [2026-12-03 · RTX 4060 上 Qwen3-4B-AWQ 长 prefill 的 Marlin 与反量化对照](experiments/2026-12-03-rtx4060-awq-prefill/README.md)
+- [2026-12-03 · RTX 4060 上 Qwen3-4B-AWQ 的 INT8 LM head](experiments/2026-12-03-rtx4060-lm-head-int8/README.md)
