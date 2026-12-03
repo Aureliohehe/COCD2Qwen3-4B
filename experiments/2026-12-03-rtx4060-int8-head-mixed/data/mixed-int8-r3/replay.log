@@ -1,0 +1,6 @@
+round=3 rate=6 mode=int8-8 long_p95=14255ms short_goodput=0.00 kv=100% preemptions=3
+round=3 rate=6 mode=int8-12 long_p95=14503ms short_goodput=0.00 kv=100% preemptions=3
+round=3 rate=4 mode=int8-8 long_p95=4794ms short_goodput=0.00 kv=99% preemptions=0
+round=3 rate=4 mode=int8-12 long_p95=5257ms short_goodput=0.00 kv=99% preemptions=0
+round=3 rate=8 mode=int8-8 long_p95=17847ms short_goodput=0.00 kv=99% preemptions=1
+round=3 rate=8 mode=int8-12 long_p95=17580ms short_goodput=0.00 kv=99% preemptions=1

@@ -1,0 +1,4 @@
+round=1 rate=2 mode=fp16 long_p95=881ms short_goodput=0.28 kv=35% preemptions=0
+round=1 rate=4 mode=fp16 long_p95=7154ms short_goodput=0.00 kv=100% preemptions=1
+round=1 rate=6 mode=fp16 long_p95=11867ms short_goodput=0.00 kv=94% preemptions=0
+round=1 rate=8 mode=fp16 long_p95=19097ms short_goodput=0.00 kv=100% preemptions=2

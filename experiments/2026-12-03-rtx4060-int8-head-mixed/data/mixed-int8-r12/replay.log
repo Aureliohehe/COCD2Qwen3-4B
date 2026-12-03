@@ -1,0 +1,14 @@
+round=1 rate=2 mode=int8-8 long_p95=914ms short_goodput=0.28 kv=44% preemptions=0
+round=1 rate=2 mode=int8-12 long_p95=902ms short_goodput=0.28 kv=44% preemptions=0
+round=1 rate=4 mode=int8-8 long_p95=7073ms short_goodput=0.00 kv=100% preemptions=3
+round=1 rate=4 mode=int8-12 long_p95=6821ms short_goodput=0.00 kv=100% preemptions=3
+round=1 rate=6 mode=int8-8 long_p95=12701ms short_goodput=0.00 kv=100% preemptions=1
+round=1 rate=6 mode=int8-12 long_p95=12213ms short_goodput=0.00 kv=100% preemptions=1
+round=1 rate=8 mode=int8-8 long_p95=17348ms short_goodput=0.00 kv=99% preemptions=0
+round=1 rate=8 mode=int8-12 long_p95=17066ms short_goodput=0.00 kv=99% preemptions=0
+round=2 rate=8 mode=int8-12 long_p95=20951ms short_goodput=0.00 kv=100% preemptions=3
+round=2 rate=8 mode=int8-8 long_p95=21616ms short_goodput=0.00 kv=100% preemptions=3
+round=2 rate=6 mode=int8-12 long_p95=12216ms short_goodput=0.00 kv=99% preemptions=1
+round=2 rate=6 mode=int8-8 long_p95=12488ms short_goodput=0.00 kv=100% preemptions=1
+round=2 rate=4 mode=int8-12 long_p95=4952ms short_goodput=0.00 kv=98% preemptions=0
+round=2 rate=4 mode=int8-8 long_p95=5076ms short_goodput=0.00 kv=98% preemptions=0
