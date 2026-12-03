@@ -1,0 +1,6 @@
+{'workload': 'short', 'offer_rps': 4, 'goodput_rps': 3.732449080231805, 'ttft_p95_ms': 88.10013600032107, 'queue_mean_ms': 0.010821708353129603, 'preemptions': 0}
+{'workload': 'short', 'offer_rps': 12, 'goodput_rps': 9.924951863213145, 'ttft_p95_ms': 341.44772099989495, 'queue_mean_ms': 39.70347498612783, 'preemptions': 0}
+{'workload': 'short', 'offer_rps': 22, 'goodput_rps': 1.417672814066085, 'ttft_p95_ms': 3545.635987999958, 'queue_mean_ms': 1498.200976977235, 'preemptions': 0}
+{'workload': 'mixed', 'offer_rps': 1.5, 'goodput_rps': 1.2869018135213484, 'ttft_p95_ms': 871.2061569995058, 'queue_mean_ms': 0.01375211134776085, 'preemptions': 0}
+{'workload': 'mixed', 'offer_rps': 4, 'goodput_rps': 0.8096011714050104, 'ttft_p95_ms': 3307.118523999634, 'queue_mean_ms': 785.507969916542, 'preemptions': 0}
+{'workload': 'mixed', 'offer_rps': 8, 'goodput_rps': 0.08479360382004704, 'ttft_p95_ms': 15691.035736999766, 'queue_mean_ms': 6290.516947750045, 'preemptions': 3}

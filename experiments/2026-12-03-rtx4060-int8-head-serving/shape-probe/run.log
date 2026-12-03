@@ -1,0 +1,7 @@
+W1203 16:36:41.454000 10428 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1203 16:36:41.454000 10428 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1203 16:36:41.455000 10428 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+8 {'fp16': 3.5225989999999996, 'int8': 1.7372865000000002}
+9 {'fp16': 3.7378745, 'int8': 1.7497235}
+12 {'fp16': 4.6091145000000004, 'int8': 1.8607075}
