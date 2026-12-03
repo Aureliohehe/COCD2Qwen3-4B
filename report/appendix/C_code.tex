@@ -1,11 +1,18 @@
-\chapter{核心代码与 PR 链接}
+\chapter{核心代码与来源链接}
 \label{app:code}
 
 \begin{itemize}
-  \item 核心仓库\quad \CoreRepo
+  \item vLLM 上游仓库\quad \url{https://github.com/vllm-project/vllm}
+  \item 参考 fork\quad \CoreRepo
+  \item 源码参考快照\quad \nolinkurl{c98998bb4eaf8f9f6f5f056b9c5a2effe5a3eef2}
   \item 资料仓库\quad \DocsRepo
-  \item 基线脚本\quad \path{experiments/2026-12-02-rtx4060-qwen3-4b-awq/run.py}
-  \item 汇总脚本\quad \path{experiments/2026-12-02-rtx4060-qwen3-4b-awq/summarize.py}
-  \item \todo{填写基线和优化版的固定提交链接、核心 Kernel、调用入口及测试文件。}
-  \item \todo{填写上游 Issue、PR、CI 日志及合并提交的链接。}
+  \item 模型入口\quad \path{vllm/model_executor/models/qwen3.py}
+  \item 输出投影分派\quad \path{vllm/model_executor/layers/logits_processor.py}
+  \item Marlin 接入\quad \path{vllm/model_executor/layers/quantization/utils/marlin_utils.py}
+  \item 课程实验入口\quad \path{experiments/reproduce-lm-head.sh}
+  \item 共享权重查表\quad \path{experiments/2026-12-03-rtx4060-shared-int8-head/packed_lookup.py}
+  \item 共享打包查表 kernel\quad \path{experiments/2026-12-03-rtx4060-shared-int8-head/packed_lookup.py}
+  \item 权重构造与模型对照\quad \path{experiments/2026-12-03-rtx4060-lm-head-int8/packed_head.py} 和 \path{model_ab.py}
+  \item 门槛与计数\quad \path{experiments/2026-12-03-rtx4060-int8-head-rows12/threshold_worker.py}
+  \item 在线回放\quad \path{experiments/2026-12-03-rtx4060-int8-head-serving/replay.py}
 \end{itemize}

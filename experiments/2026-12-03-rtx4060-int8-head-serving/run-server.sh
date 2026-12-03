@@ -15,7 +15,7 @@ export PYTHONPATH="$src:$src/../2026-12-03-rtx4060-lm-head-int8${PYTHONPATH:+:$P
 export VLLM_CACHE_ROOT="$out/../cache/vllm" TORCHINDUCTOR_CACHE_DIR="$out/../cache/inductor"
 args=()
 if [[ "$budget" == equal-kv ]]; then
-  args+=(--kv-cache-memory-bytes 1321205760)
+  args+=(--kv-cache-memory-bytes "${HEAD_KV_CACHE_BYTES:-1321205760}")
 fi
 cd "$out"
 exec uv run --no-project --python "$venv/bin/python" "$venv/bin/vllm" serve "$model" \

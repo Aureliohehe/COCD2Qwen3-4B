@@ -1,30 +1,13 @@
-\chapter{开源贡献与工程实践}
+\chapter{工程实现与复现实践}
 
-\section{上游 Issue 与需求分析}
-\todo{记录 Issue 链接与复现条件，说明维护者确认的问题、受影响的版本、方案边界和验证标准。}
+\section{实验工程组织}
 
-\section{代码贡献与 Pull Request}
-\begin{table}[htbp]
-  \centering\small
-  \caption{上游贡献记录}\label{tab:upstream}
-  \begin{tabularx}{\linewidth}{@{}lX@{}}
-    \toprule
-    项目 & 记录 \\
-    \midrule
-    上游仓库 & \url{https://github.com/vllm-project/vllm} \\
-    Issue / Pull Request & 待确定 / 待提交 \\
-    Base Commit / 优化提交 & 待补档 \\
-    Modified Files & 待统计 \\
-    Correctness Tests / CI Status & 待执行 \\
-    Review Status / 截止日期 & 待记录 \\
-    Merge Commit & 合并后填写 \\
-    \bottomrule
-  \end{tabularx}
-\end{table}
-\todo{记录代码修改范围、测试覆盖、修改前后的 Benchmark 和上游提交链接。}
+项目在固定的 vLLM 版本和模型快照上保留原始实验。优化由资料仓库里的量化适配、worker 分派和回放客户端组成。加载时构造 INT8 权重，显式记录权重和 scale 所用空间。服务实验每轮校验输入回放、输出 token 数、实际投影行数和服务端计数。汇总文件由归档数据重新生成，避免将单次运行结果写成不可查验的手工统计。
 
-\section{社区 Review 与迭代}
-\todo{按时间记录 Reviewer 的问题、响应、对应修改提交、复测结果及未决事项。附讨论链接并写明状态的核对日期。}
+\section{上游工作与项目范围}
 
-\section{测试与可复现性}
-\todo{给出本地测试、CI、编译选项与复跑入口。附录~\ref{app:reproduction}保留环境配置和命令，附录~\ref{app:code}索引核心源码与提交记录。}
+vLLM 已有针对绑权 LM head 的在线量化工作。已有实现和在审提案覆盖若干 FP8、INT4 与 ROCm INT8 路径，具体平台和加载约束见各自的讨论。相关记录包括绑权 FP8 提案\url{https://github.com/vllm-project/vllm/pull/71305}、绑权 INT4 支持\url{https://github.com/vllm-project/vllm/pull/62708}和 ROCm INT8 提案\url{https://github.com/vllm-project/vllm/pull/63402}。本项目交付 CUDA W8A16 输出投影的实验原型、与 Qwen3-4B-AWQ 绑定权重的本地验证及负载边界数据。课程提交以本地工程和复现产物为依据。
+
+\section{提交与验证记录}
+
+vLLM 源码参考快照为 \texttt{c98998bb4e}，运行使用 vLLM 0.34.0 的本地部署包。资料仓库分别提交了冷缓存归因、量化与模型对照、在线门槛对照。附录~\ref{app:reproduction} 给出复跑入口，附录~\ref{app:code} 列出核心脚本和对应基准。验证包括 FP32 抽样参考、固定任务子集、本地 HTTP 回放的输出长度与路径计数、脚本静态检查以及报告编译。该实验原型的上游 CI 和代码合并超出本报告的交付范围。

@@ -1,34 +1,17 @@
 \chapter{技术背景与体系结构}
 
-\section{大语言模型推理计算流程}
-\todo{以一次请求为例划分 prefill 和 decode，标注 KV Cache 的写入及复用、采样的位置和各阶段张量形状随负载的变化。}
+\section{Prefill 与 decode}
 
-\section{vLLM 推理框架架构}
-vLLM 的 PagedAttention 工作介绍了面向推理服务的 KV Cache 管理机制\cite{pagedattention}。
-\todo{基于实验版本的调用链解释 Engine、Scheduler、Model Runner 到 CUDA/Triton Kernel 的分派，并标出与目标算子相关的配置及调用条件。}
+一次自回归请求先处理提示词并写入各层的 key 和 value，再逐步生成输出。Decode 中新 token 的注意力会读取已保存的历史 KV。每个需要采样的位置可以用 $K$ 维隐藏状态表示。输出投影把它映射到 $N$ 个词表 logits，采样器据此选择下一 token。小批次时，一次权重读取服务于较少的隐藏状态行。
 
-\section{AWQ 量化推理原理}
-AWQ 是一种利用激活信息的低比特权重量化方法\cite{awq}。
-\todo{记录实验模型的权重格式、分组大小、激活和累加类型。根据所选算子说明量化权重读取、反量化和计算的关系。}
+\section{vLLM 批处理与 KV Cache}
 
-\section{Ada Lovelace GPU 微体系结构}
-实验设备采用 Ada Lovelace 架构，Compute Capability 为 8.9。体系结构参数参见 NVIDIA 调优指南\cite{ada}。
-\todo{按目标算子说明 SM、warp 调度、执行单元及资源约束，写明涉及的计算指令、数据类型和设备参数来源。}
+vLLM 的 PagedAttention 工作介绍了 KV Cache 分块管理机制\cite{pagedattention}。本实验中的请求经离线入口或 HTTP 入口进入引擎。调度器选择本步的 prefill 和 decode token，Model Runner 执行 backbone 和采样前输出投影。连续批处理会使投影行数随请求到达和完成变化。KV 容量约束并发请求的历史状态。空间不足时，部分请求可能等待或发生抢占，客户端由此观察到较大的首 token 或逐 token 延迟。
 
-\section{CUDA 并行计算与存储层次}
-\begin{figure}[htbp]
-  \centering
-  \setlength{\fboxsep}{6pt}
-  \begin{tabular}{@{}c@{}}
-    \fbox{SM 执行资源（warp 调度器、执行单元）} \\
-    $\updownarrow$ \\
-    \fbox{SM 内部存储（寄存器、共享内存、L1 Cache）} \\
-    $\updownarrow$ \\
-    \fbox{片上共享 L2 Cache} \\
-    $\updownarrow$ \\
-    \fbox{设备显存（DRAM）}
-  \end{tabular}
-  \caption{GPU 执行资源与存储层次的逻辑示意}
-  \label{fig:memory-hierarchy}
-\end{figure}
-\todo{结合图~\ref{fig:memory-hierarchy}说明目标算子的数据路径，指出合并访存、数据复用、同步或寄存器分配对性能的影响。箭头概括层次关系，具体访问路径由指令和缓存策略决定。}
+\section{AWQ backbone 与共享输出权重}
+
+AWQ 利用激活信息设计低比特权重量化\cite{awq}。实验的模型 checkpoint 为 INT4 AWQ，组大小 128，主要线性层由 vLLM 的 AutoAWQ 路径调度到 Marlin。词嵌入与输出投影共享一份权重，在本次部署中使用 FP16。课程原型仅从该权重派生一个 INT8 输出副本，backbone 和输入查表沿用 checkpoint 的部署配置。INT8 输出权重采用组 128 量化，激活保持 FP16。
+
+\section{Ada Lovelace 的测量口径}
+
+设备为 RTX 4060 Laptop GPU，Compute Capability 8.9。Ada Lovelace 的 SM、片上缓存与访问路径参见 NVIDIA 调优指南\cite{ada}。同一个 kernel 使用寄存器、共享内存、L1/L2 缓存和设备显存。单步输出投影的 FP16 权重约为 742 MiB。在冷 L2 的对照中，以权重的逻辑字节数除以 GPU 执行时间记作有效读带宽。该口径适合比较同尺寸的权重读取与投影测量。硬件 DRAM byte counter 和执行单元占用率属于不同的测量指标。

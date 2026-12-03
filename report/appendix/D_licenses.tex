@@ -1,18 +1,18 @@
-\chapter{第三方数据、代码与许可声明}
+\chapter{第三方资产与许可}
 
-\todo{按实际使用范围核对版本、来源链接、许可证标识、版权声明与再分发条件。记录代码或图表的修改情况及声明在项目中的位置。}
+实验使用 vLLM 部署包与模型快照，在本地生成输出和 profiler 数据。课程仓库保留用于复现的脚本、日志和统计图。
 
 \begin{table}[htbp]
   \centering\small
-  \caption{第三方资产与许可记录}\label{tab:licenses}
+  \caption{第三方资产与使用范围}
   \begin{tabularx}{\linewidth}{@{}lXXX@{}}
     \toprule
-    对象 & 版本或来源 & 许可证与声明位置 & 使用范围 \\
+    对象 & 来源 & 许可证或声明 & 使用范围 \\
     \midrule
-    vLLM 源码 & \pending & \pending & \pending \\
-    模型和 tokenizer & \pending & \pending & \pending \\
-    第三方数据或图表 & \pending & \pending & \pending \\
-    第三方 Kernel 代码（如有） & \pending & \pending & \pending \\
+    vLLM & vLLM 0.34.0，源码参考 \texttt{c98998bb4e} & Apache 2.0，项目 LICENSE & 引擎、投影和 Marlin 接口 \\
+    模型与 tokenizer & Qwen/Qwen3-4B-AWQ，本地固定快照 & Apache 2.0，模型快照 LICENSE & 权重和分词器在本地加载 \\
+    ARC-Challenge & AI2，固定 test 四选一子集 & CC BY-SA 4.0，数据卡 & 复跑时下载，随项目归档题目 ID 与预测 \\
     \bottomrule
   \end{tabularx}
 \end{table}
+数据卡与修订版本见 \url{https://huggingface.co/datasets/allenai/ai2_arc/tree/210d026faf9955653af8916fad021475a3f00453}。

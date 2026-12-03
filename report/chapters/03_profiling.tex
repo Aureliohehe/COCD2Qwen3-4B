@@ -2,7 +2,7 @@
 \label{chap:profiling}
 
 \section{实验软硬件环境}
-表~\ref{tab:environment}记录初步归档~\cite{baselinearchive}。正式对照需要保留基线、优化版及测试脚本各自的 Git Commit SHA，并记录复跑环境中实际生效的后端。
+表~\ref{tab:environment}记录初步归档和复测环境\cite{baselinearchive}。模型快照、部署包版本和源码参考快照分别记录。
 
 \begin{table}[htbp]
   \centering\small
@@ -12,7 +12,7 @@
 
 \section{基线建立与测试方法}
 调用 \texttt{LLM.generate}，使用种子为 0 的合成 token 输入，输入长度为 512，每个请求固定生成 128 个 token 并忽略 EOS。每组预热 5 次，独立计时 20 次。计时期间关闭 profiler，保留 CUDA Graph，禁用前缀缓存。
-\todo{定稿时补充测试命令、计时起止点、并发与调度设置、温度和功耗控制，并说明覆盖的负载范围。}
+计时覆盖每批 \texttt{LLM.generate} 调用的壁钟时间。批量为 1 或 2，\texttt{max\_model\_len} 为 4096，显存配额为 0.65。复跑方式与原始 trace 见附录~\ref{app:reproduction}。整卡 GPU 指标每 500~ms 采样一次。部分实验另保留 SM 时钟和温度，设备运行于笔记本默认电源与时钟策略。
 
 \section{端到端推理性能分析}
 图~\ref{fig:baseline-throughput}给出离线批次的输出吞吐。吞吐等于每批输出 token 总数除以该组平均批次延迟。表~\ref{tab:archived-baseline}给出相同条件下的延迟和显存采样。两组采样配置按顺序运行，采样策略的独立影响需要受控对照实验。
@@ -22,14 +22,15 @@
 \section{Kernel 级性能剖析}
 独立采集开启 Top-K/Top-P 的短 trace，每种 Batch 各执行一批 32-token 生成。图~\ref{fig:baseline-kernels}以 GPU Kernel 持续时间之和为分母，可能累计互相重叠的计时区间。
 
-\todo{基于图~\ref{fig:timeline}分析各阶段的关键路径，再用 Nsight Compute 验证目标算子的资源瓶颈。}
+以 CUDA launch correlation ID 对齐 \texttt{compute\_logits} 的 CPU 区间和 GPU kernel。对 32 个输出 token，batch 1 与 2 都各观察到 32 次输出投影。Batch 1 的 cuBLAS GEMV 单次中位数为 3.577~ms，占累计 GPU kernel 时间的 17.23\%；batch 2 的 CUTLASS GEMM 为 3.546~ms 和 12.45\%。同尺寸 FP16 权重的冷缓存只读对照约为 3.55~ms。详细归因和有效带宽口径见第~\ref{chap:modeling}~章。
 
 \input{figures/baseline-kernels}
-\reportfigure{nsight-timeline}{目标工作负载的 Nsight Systems GPU 时间线}{fig:timeline}{在时间线上标出阶段边界、热点 Kernel、执行间隙与 CPU 调用。}
 
 \section{优化对象选择}
-小批次 decode 上，FlashAttention~2 与 Triton Attention 的逐形状配对结果随轮次变号。QK Norm + RoPE 融合减少了局部 GPU 时间，但整批延迟的变化也随轮次变号。Marlin 的默认配置在四组真实投影的 16 个小批次形状中均取得最低中位数。LM head 两条路径的有效读取带宽与冷缓存只读对照相近。这些结果将后续测量集中在 prefill 的 Marlin 分派边界。
+小批次 decode 上，FlashAttention~2 与 Triton Attention 的逐形状配对结果随轮次变号。QK Norm + RoPE 融合减少了局部 GPU 时间，整批延迟的变化随轮次变号。Marlin 的默认配置在四组真实投影的 16 个小批次形状中均取得最低中位数。随后分别调查 prefill 的 Marlin 分派边界与 LM head 的读取开销。
 
 在 \texttt{LLM.generate} 的单输出 token 实验中，输入由 64 增至 65 token 时延迟中位数由 35.39 增至 42.55~ms，输入由 128 增至 129 token 时由 60.04 增至 66.82~ms。两处边界的 Marlin launch 均由 144 次增至 288 次。交替顺序的独立 GPU forward 复测覆盖纯 prefill 及与一条 decode 请求混合的场景，两个批次类型均观察到额外的尾块 launch。混合批次在 128/129 边界的步时差低于各形状的组间波动。
 
 算子对照将激活行数补至下一个 64 的倍数，并比较默认分派、预填充与计入输入拷贝的填充。CUPTI 复跑中，计入拷贝的填充在八个形状上慢 22.2\%--60.3\%，全部通过与默认输出的数值检查。填充策略未进入端到端实现。原始样本、数值日志及复跑脚本见 \path{experiments/2026-12-02-rtx4060-prefill-mixed/}。
+
+在 512、2048、3584 token 的另一组长 prefill 实验中，对比同一份 AWQ 权重的 Marlin 与反量化加 FP16 矩阵乘。Marlin 在两层、四种投影的 24 个形状中均取得最低中位数。已有 LM head 归因和冷缓存读取对照则表明，减少输出投影的权重字节具有较直接的收益空间。因此下文选择 LM head 作为实现目标。

@@ -1,44 +1,59 @@
 \chapter{性能建模与优化方案设计}
 \label{chap:modeling}
 
-\section{原始 Kernel 算法与实现}
-\todo{给出上游仓库、提交 SHA、文件和函数，列出输入输出、Shape、Dtype、内存布局及 batch 含义。用伪代码追踪访存、计算、同步与写回。}
+\section{输出投影的计算与数据布局}
 
-\section{计算复杂度与访存分析}
-\todo{逐项推导一次调用的操作数和读写字节数。说明操作数是否包含 FMA、反量化或数据转换。区分张量逻辑字节数、缓存层级实测流量与 DRAM 流量。}
+Qwen3-4B-AWQ 的输出投影计算 $Y=XW^\mathsf{T}$。$X\in\mathbb{R}^{M\times K}$ 是模型最后一层送入采样的隐藏状态，$W\in\mathbb{R}^{N\times K}$ 是共享词嵌入权重，$Y\in\mathbb{R}^{M\times N}$ 是词表 logits。本模型 $K=2560$、$N=151936$。$M$ 为一次投影输入的隐藏状态行数。在固定批量的单步 decode 中，$M$ 等于本步生成 token 的请求数。在连续批处理时，$M$ 随每轮调度变化。基线的权重和激活使用 FP16。trace 将 batch 1 归因到 cuBLAS GEMV，将 batch 2 归因到 CUTLASS GEMM。模型及框架入口见附录~\ref{app:code}。
 
-\section{Roofline 性能建模}
-以相同工作量和内存层级口径建立 Roofline 模型\cite{roofline}。
-\begin{align}
- I &= \frac{N_{\mathrm{ops}}}{D_{\mathrm{memory}}}, \\
- P_{\mathrm{attainable}} &\leq \min\bigl(P_{\mathrm{peak}}, B_{\mathrm{peak}} I\bigr).
- \label{eq:roofline}
-\end{align}
-其中 $I$ 的单位为 ops/byte，$P_{\mathrm{peak}}$ 是对应运算类型和执行单元的计算上限，$B_{\mathrm{peak}}$ 是所选存储层级的带宽上限。实测点的纵坐标为 $N_{\mathrm{ops}}/T$。
+\section{工作量与最低权重流量}
 
-\todo{用目标设备对应的计算上限、带宽和性能计数器求出图~\ref{fig:roofline}中的拐点与测点，注明理论峰值或实测上限的来源。}
-\IfFileExists{figures/roofline.pdf}
-  {\reportfigure{roofline}{目标算子的 Roofline 性能模型}{fig:roofline}{}}
-  {\input{figures/roofline-concept}}
+按每次乘加计两次浮点运算，一次输出投影的矩阵乘具有 $2MKN$ 次运算。以 $M=1$ 为例，矩阵乘工作量约为 0.778 GFLOP。逻辑流量至少包含一遍权重读取、一遍激活读取和一次 logits 写回。基线的 $W$ 有 388,956,160 个元素，读取字节为 $2KN=777{,}912{,}320$。对应一次输出的 $2N=303{,}872$ 字节和一次激活的 $2K=5{,}120$ 字节，权重占据流量量级。
 
-\section{优化方案与理论收益}
-用简化的耗时模型归纳优化影响的开销项。
+对称 INT8 在每个输出通道沿 $K$ 方向每 128 个值共用一个 FP16 scale。权重与 scale 的逻辑容量合计为
 \begin{equation}
- T_{\mathrm{kernel}} \approx
- T_{\mathrm{launch}}
- + \max(T_{\mathrm{compute}},T_{\mathrm{memory}})
- + T_{\mathrm{sync}}.
- \label{eq:kernel-time}
+ D_{\mathrm{W8}} = NK + 2N\frac{K}{128}
+                 = 395{,}033{,}600\ \mathrm{bytes}
+                 \simeq 376.7\ \mathrm{MiB}.
+ \label{eq:weight-traffic}
 \end{equation}
-式~\eqref{eq:kernel-time}假设计算与访存高度重叠，且显式启动和同步开销可分离。计时若只覆盖设备执行区间，应单独估计主机启动开销。
+该式按每个权重和 scale 读取一次计算，未计入打包布局引起的重复读取、临时缓冲、对齐、反量化指令和实际 DRAM 事务。基线对应的计算强度约为 $M$ FLOP/byte，INT8 组 128 约为 $1.97M$ FLOP/byte。估算将矩阵乘作为共有工作量。
 
-若其他工作耗时保持不变，可用 Amdahl 定律估计端到端收益\cite{amdahl}。
+\section{带宽界限与实测点}
+
+Roofline 模型将可达性能写为式~\eqref{eq:roofline}\cite{roofline}。
 \begin{equation}
- S_{\mathrm{overall}} = \frac{1}{(1-p) + p/S_{\mathrm{kernel}}}.
+ I = \frac{N_{\mathrm{ops}}}{D_{\mathrm{memory}}},\qquad
+ P \leq \min(P_{\mathrm{peak}},BI).
+ \label{eq:roofline}
+\end{equation}
+本实验在同一 GPU 上用冷 L2 的 Triton 向量读取和分块校验和建立经验带宽对照。两次 CUPTI 对照分别为 218.9 和 219.2~GB/s。按 218.9~GB/s 估算，FP16 和 INT8 读完整权重与 scale 的时间分别约为 3.55 和 1.80~ms，理想权重流量比约为 1.97。第~\ref{chap:profiling}~章中同条件 FP16 投影约 3.5~ms，接近只读对照。这个斜率由相同权重的逻辑字节数除以 GPU 时间得到。它用于比较有效读带宽，未测量实际 DRAM 流量或设备峰值算力，因此报告使用带宽支线与对应实测点，不给未测的计算拐点赋值。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[report plot,xlabel={逻辑计算强度（FLOP/byte）},
+      ylabel={有效性能（GFLOP/s）},xmin=0,xmax=4.3,ymin=0,ymax=960,
+      legend pos=north west]
+      \addplot+[mark=none,PlotGray,dashed,domain=0:4.3] {218.9*x};
+      \addlegendentry{只读带宽对照}
+      \addplot+[only marks,mark=*,PlotBlue] coordinates {(1,221.2) (2,435.6)};
+      \addlegendentry{FP16 冷缓存投影}
+    \end{axis}
+  \end{tikzpicture}
+  \caption{小批次输出投影与冷缓存有效读带宽对照。两点分别对应 $M=1,2$。}
+  \label{fig:roofline}
+\end{figure}
+
+\section{从局部加速到请求延迟}
+
+在其他组件耗时固定的近似下，设目标组件耗时占比为 $p$，其加速比为 $S_{\mathrm{head}}$。Amdahl 公式给出总体加速比\cite{amdahl}。
+\begin{equation}
+ S_{\mathrm{overall}} =
+ \frac{1}{(1-p)+p/S_{\mathrm{head}}}.
  \label{eq:amdahl}
 \end{equation}
-$p$ 表示匹配相同负载的基线端到端关键路径中，可由目标算子优化的时间比例。
-\todo{给出 $p$ 的估算方法、单算子预测加速比及端到端上限。第\ref{chap:evaluation}章对照实测并解释偏差。}
+取 batch 1 trace 的累计 GPU kernel 时间占比 $p=0.1723$ 作量级代理，代入独立实验中 $S_{\mathrm{head}}=4.641/2.056$，估计总时间减少约 9.6\%。batch 2 取 $p=0.1245$、$S_{\mathrm{head}}=5.351/1.868$，估计约 8.1\%。GPU kernel 累计时间和请求关键路径采用不同测量口径，两个输入来自独立实验，预测只用于说明收益量级。实际请求还包含预填充、调度、采样与流式返回。
 
-\section{设计权衡}
-\todo{列出保留的候选方案，对照内存合并、寄存器压力、占用率、同步频率、启动次数与兼容性。写下在哪类 Shape 或 Dtype 上预计获益或退化。}
+\section{显存权衡与设计选择}
+
+独立副本方案同时驻留原 FP16 输入嵌入与式~\eqref{eq:weight-traffic} 的 376.7~MiB 输出权重。共享方案以新查表 kernel 读取同一打包布局，常驻字节由 $D_{\mathrm{W8}}$ 与 2,176 字节逆置换表组成。与独立副本相比，它回收一份 741.9~MiB 的 FP16 权重，代价是输入嵌入也采用 INT8 权重以及查表时增加的解码开销。以 36 层、8 个 KV 头、头维度 128、FP16 K/V 估算，每 token 的逻辑 KV 字节数为 $2\times36\times8\times128\times2=147{,}456$。KV 实际分配还受块粒度、临时缓冲和启动 profiling 影响。第~\ref{chap:evaluation}~章以服务实测 token 容量为准。

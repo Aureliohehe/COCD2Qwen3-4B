@@ -1,0 +1,15 @@
+5:.version 8.8
+6:.target sm_89
+7:.address_size 64
+11:.visible .entry _lookup_marlin(
+12:	.param .u64 .ptr .global .align 1 _lookup_marlin_param_0,
+13:	.param .u64 .ptr .global .align 1 _lookup_marlin_param_1,
+501:	@%p1 ld.global.b32 { %r1 }, [ %rd11 + 0 ];
+507:	@%p1 ld.global.b32 { %r2 }, [ %rd12 + 0 ];
+513:	@%p1 ld.global.b32 { %r3 }, [ %rd13 + 0 ];
+1439:	mul.f16x2 	%r33, %r225, %r537;
+1440:	mul.f16x2 	%r34, %r226, %r538;
+1441:	mul.f16x2 	%r35, %r227, %r539;
+1459:	@%p1 st.global.v4.b32 [ %rd48 + 0 ], { %r33, %r34, %r35, %r36 };
+1463:	@%p1 st.global.v4.b32 [ %rd49 + 0 ], { %r37, %r38, %r39, %r40 };
+1467:	@%p2 st.global.v4.b32 [ %rd50 + 0 ], { %r41, %r42, %r43, %r44 };

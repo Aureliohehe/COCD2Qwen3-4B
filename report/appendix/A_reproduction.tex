@@ -1,16 +1,17 @@
 \chapter{实验复现指南}
 \label{app:reproduction}
 
-基线脚本与复跑步骤见实验归档\cite{baselinearchive}。从仓库根目录运行以下命令可对已归档数据重做汇总。
+下列命令从资料仓库根目录执行。\texttt{summary} 读取归档数据并独立生成汇总，无需启动 GPU 引擎。其他子命令各自串行启动所需的本地进程，在指定目录写入日志、原始数据和汇总。以 \texttt{VLLM\_BENCH\_ENV} 和 \texttt{VLLM\_BENCH\_MODEL} 指定已有虚拟环境与本地快照。实验默认环境为 \path{/root/.venvs/vllm}。本地服务使用环回地址和 8127 端口。
+
 \begin{lstlisting}[language=bash]
-cd experiments/2026-12-02-rtx4060-qwen3-4b-awq
-TZ=Asia/Shanghai python3 summarize.py
+bash experiments/reproduce-lm-head.sh summary /tmp/lm-head-summary
+bash experiments/reproduce-lm-head.sh kernel /tmp/lm-head-kernel
+bash experiments/reproduce-lm-head.sh model /tmp/lm-head-model
+bash experiments/reproduce-lm-head.sh threshold /tmp/lm-head-threshold
+bash experiments/reproduce-lm-head.sh mixed /tmp/lm-head-mixed
+bash experiments/reproduce-lm-head.sh kv /tmp/lm-head-kv
+bash experiments/reproduce-lm-head.sh shared /tmp/lm-head-shared
+make -C report
 \end{lstlisting}
 
-\begin{enumerate}
-  \item \todo{填写 OS、驱动、CUDA Toolkit、Python 环境、vLLM SHA、模型快照和依赖锁定方式。}
-  \item \todo{填写构建基线与优化版的命令、启用条件和设备兼容性。}
-  \item \todo{填写正确性、microbenchmark、消融、Nsight Systems、Nsight Compute 和端到端实验的命令。}
-  \item \todo{填写种子、工作负载、预热、采样频率、输出目录以及预期产物。}
-  \item \todo{填写原始数据到汇总表和插图的生成步骤，注明采集失败或环境漂移的判断依据。}
-\end{enumerate}
+算子复跑需要 CUDA 13 系列运行库和 CUPTI Python 13.2，脚本可把 CUPTI 安装到实验目录。模型质量复跑从 ARC 数据仓库下载固定修订的 parquet 文件，并核验哈希。其余 GPU 脚本默认离线读取模型缓存。基线离线采集的完整命令、权重快照和 token 种子见基线归档\cite{baselinearchive}，\texttt{summary} 子命令按归档时区重新分析其时间戳。服务实验的逐轮 P95、命中比例和抢占数可从附录~\ref{app:data} 的原始数据重算。

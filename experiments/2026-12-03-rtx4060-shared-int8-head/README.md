@@ -1,0 +1,52 @@
+# 让输入嵌入与 LM head 共用一份 Marlin INT8 权重
+
+前一版在绑定的 FP16 embedding 旁增加了一份 Marlin INT8 head。共享版用自实现的 Triton kernel 直接从 Marlin 的打包矩阵查词表，输出投影继续调用 Marlin W8A16。模型只保留打包 INT8、组 128 的 FP16 scale 和两张小型逆置换表。加载阶段先构造这些缓冲，再清除 embedding 与 LM head 上指向原 FP16 权重的引用。范围为单卡、TP=1、所测 Qwen3-4B-AWQ 快照。
+
+## 两种共享布局的对照
+
+行优先 INT8 可以直接读取词嵌入。本实验先写了相应的 Triton GEMV，将反量化和归约合在一个 kernel。batch 1 的中位数为 2.43 ms，FP16 为 3.55 ms；batch 4 时行优先 GEMV 为 4.89 ms，FP16 为 3.90 ms。它的投影在目标批量增长后失去收益，因此选择保留 Marlin 的打包布局，改写词嵌入查表。
+
+新 kernel 在 GPU 内从逻辑坐标找到打包的 32 位字，移位并截取目标 INT8 码，从同一份 scale 缓冲取对应的组 scale，直接写出请求 token 的 FP16 向量。两张逆置换表共 2,176 字节。查表产生的临时输出与请求中的 token 数成比例，投影也继续使用同一打包权重。生成的 PTX 中可见设备加载、位运算和成对 FP16 乘法（`mul.f16x2`）。
+
+采用真实权重检查了 4,352 个词表行，包含头尾各 128 行、随机行和有偏移的 token 视图；对量化后的行优先参考逐元素一致。与原 FP16 embedding 的抽样最大绝对误差为 0.000766。单 token 查表从 2.70 增到 4.26 µs；1024 token 从 51.87 增到 300.86 µs。CPU 上的索引准备、模型加载和 JIT 均在计时外。该取舍使整个 FP16 词表副本得以释放。 [核函数数据](data/results.json) · [查表数据](data/lookup.json)
+
+## 整模型结果
+
+RTX 4060 Laptop GPU、vLLM 0.34.0、固定模型快照 `74d4bd2bd4bff9cafc9345221320bffb08b406a3`，同一显存预算 0.64，最大上下文 1024，最多 8 个并行序列。使用 torch.compile 和 CUDA Graph。每种方案独立启动一次，预热后测 batch 1 和 8，各六次，每个请求生成 48 token。
+
+| 实现 | 输入/输出权重驻留 | 模型加载显存 | 可用 KV token | Batch 1 ITL P50 | Batch 8 ITL P50 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 原 FP16 共享 | 741.9 MiB | 2.50 GiB | 12,288 | 17.17 ms | 17.41 ms |
+| FP16 输入 + INT8 输出副本 | 1118.6 MiB | 2.87 GiB | 9,728 | 15.06 ms | 15.60 ms |
+| 共享 Marlin INT8 | 376.7 MiB | 2.15 GiB | 17,408 | 15.03 ms | 15.54 ms |
+
+共享版较双份方案减少 741.9 MiB 的词表权重驻留。单独的 KV 容量来自引擎动态分配，包含启动 profiling 和分配器影响。三种方案在固定 ARC-Challenge 子集都答对 109/128；共享版与 FP16 有一个选择不同，两次均答错。同一测试仅验证该有限质量样本。 [模型日志和逐请求输出](data/model/)
+
+## 固定显存混合负载
+
+在独立 INT8 输出副本与共享版之间重放三组相同的 6 请求/秒到达序列。两者均使用 0.64 GPU 显存预算、2,048 最大上下文及最多 12 个并行请求；旧版门槛固定为 12。两组的实际 INT8 投影占比均为 100%。
+
+| 轮次 | 长请求 P95 TTFT（秒） | 输出吞吐（token/s） | 抢占次数 |
+| ---: | ---: | ---: | ---: |
+| 1 | 13.28 → 10.83 | 101.8 → 111.3 | 0 → 0 |
+| 2 | 13.33 → 10.81 | 102.1 → 111.5 | 0 → 0 |
+| 3 | 13.85 → 10.79 | 99.6 → 113.9 | 3 → 0 |
+
+三轮长请求 P95 TTFT 降低 18.4%–22.1%，输出吞吐提高 9.3%–14.3%。固定显存预算下，KV 容量从 9,728 增至 17,408 token。两种方案在该过载点的短请求达标吞吐均为零。两个方案按进程序列先后测量，数字只覆盖当前硬件与回放。 [对照汇总](data/summary.json) · [服务端原始记录](data/serving/) · [生成 PTX 摘要](data/codegen.txt)
+
+## 复跑
+
+用 [前一轮实验](../2026-12-03-rtx4060-lm-head-int8/README.md) 生成 `capture/hidden.safetensors`、`arc-sample.json` 与 CUPTI 绑定，然后从本目录运行。下面的 `head_out` 指前一轮实验输出。
+
+```bash
+out=$(mktemp -d /tmp/qwen3-shared-head.XXXXXX)
+venv=${VLLM_BENCH_ENV:-/root/.venvs/vllm}
+export CUPTI_BINDINGS="$head_out/cupti-bindings"
+bash run-kernels.sh "$out" "$head_out/capture/hidden.safetensors"
+for mode in shared fp16 separate; do
+  bash run-model.sh "$out/model/$mode" "$mode" "$head_out/arc-sample.json"
+done
+bash run-serving.sh "$out/serving"
+uv run --no-project --python "$venv/bin/python" "$venv/bin/python" \
+  summarize.py "$out" > "$out/summary.json"
+```

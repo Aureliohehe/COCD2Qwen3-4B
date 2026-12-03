@@ -12,9 +12,13 @@ export HEAD_EXPERIMENT_GATE="$out/gate.bin" HEAD_EXPERIMENT_COUNTS="$out/heads.b
 export PYTHONPATH="$src:$src/../2026-12-03-rtx4060-int8-head-serving:$src/../2026-12-03-rtx4060-lm-head-int8${PYTHONPATH:+:$PYTHONPATH}"
 export VLLM_CACHE_ROOT="${HEAD_VLLM_CACHE_ROOT:-$out/cache/vllm}"
 export TORCHINDUCTOR_CACHE_DIR="${HEAD_INDUCTOR_CACHE_DIR:-$out/cache/inductor}"
+args=()
+if [[ -n "${HEAD_KV_CACHE_BYTES:-}" ]]; then
+  args+=(--kv-cache-memory-bytes "$HEAD_KV_CACHE_BYTES")
+fi
 cd "$out"
 exec uv run --no-project --python "$venv/bin/python" "$venv/bin/vllm" serve "$model" \
   --served-model-name qwen3 --host 127.0.0.1 --port "$port" --max-model-len 2048 \
   --max-num-seqs 12 --max-num-batched-tokens 1024 --gpu-memory-utilization 0.64 \
   --no-enable-prefix-caching --attention-backend FLASH_ATTN \
-  --worker-cls threshold_worker.ThresholdWorker > server.log 2>&1
+  --worker-cls threshold_worker.ThresholdWorker "${args[@]}" > server.log 2>&1

@@ -1,80 +1,116 @@
 \chapter{实验结果与性能评估}
 \label{chap:evaluation}
 
-\section{实验设计与评价指标}
+\section{实验设计}
+
+三组实验分别回答算子能节省多少设备时间、节省的时间能否传到请求端、以及 KV 容量损失在重载时如何影响排队。算子组使用真实 decode 隐藏状态，在同一权重、同一形状下执行 FP16 和 INT8。下列基准保留相同的模型、采样配置和后端。在模型级配对中，每个进程预热后测三档批量，每档六次。服务级门槛实验使用同一个进程，在一段流量结束后交换门槛。混合负载实验分别记录长请求的 P95 TTFT 与短请求的达标吞吐。
+
+本文用 TTFT 表示客户端从请求发出到收到首 token 的时间，用 ITL 表示相邻输出 token 的接收间隔。输出吞吐是总输出 token 数除以请求回放到排空的时间。短请求达标条件为 TTFT 不超过 300~ms 且每请求平均 ITL 不超过 45~ms。达标吞吐是满足两项条件的请求数除以相同计时区间。逐次统计、采样时钟和复跑入口见附录~\ref{app:reproduction} 与~\ref{app:data}。
+
+\section{数值与模型输出验证}
+
+算子检查按输出列抽样，与独立反量化后计算的 FP32 logits 比较，使用绝对容差 0.025 和相对容差 0.002。两种 INT8 路径均通过该检查。在 690 个真实 decode token 位置中，组 128 的 INT8 top-1 与 FP16 一致 687 个，FP16 的 top-1 在 INT8 top-5 内有 690 个。各档平均绝对 logit 差为 0.0155--0.0169。组 128 在目标 batch 1 和 2 的测量中均快于逐通道 INT8，且平均绝对 logit 差较小，因此用于模型级原型。
+
+模型级质量检查使用 ARC-Challenge test 四选一的固定 128 题子集。FP16 和 INT8 各答对 109 题，选项逐题一致。输出受限于一个选项 token，结果仅覆盖该受控问答子集。线上回放检查输出 token 数和实际分派，适用于确认形状门槛在运行中生效。
+
+\section{算子计时与微架构证据}
+
+在冷 L2 条件下使用 CUPTI 记录 CUDA Graph 回放期间的 GPU 时间。每种形状交替测试五轮，每轮十六次回放。权重已量化打包，计时覆盖实际输出投影。表~\ref{tab:kernel-latency}给出轮次中位数的中位数。
+
 \begin{table}[htbp]
   \centering\small
-  \caption{研究问题与实验设计}\label{tab:research-questions}
-  \begin{tabularx}{\linewidth}{@{}lX@{}}
+  \caption{同一隐藏状态下的输出投影延迟}\label{tab:kernel-latency}
+  \begin{tabular}{rrrrr}
     \toprule
-    研究问题 & 实验及主要证据 \\
+    $M$ & FP16 (ms) & INT8 逐通道 (ms) & INT8 组 128 (ms) & 组 128 延迟降幅 \\
     \midrule
-    RQ1 优化后是否正确 & 数值误差、边界条件、框架回归测试 \\
-    RQ2 优化后是否更快 & 同一输入和计时口径下的 Kernel 耗时与加速比 \\
-    RQ3 为什么更快 & 逐项消融和匹配条件下的硬件计数器 \\
-    RQ4 整体推理是否受益 & 同一到达模式下的吞吐、延迟与显存 \\
-    RQ5 优化在哪些条件下适用 & 不同 Shape、Batch、Dtype 和布局，含回退及退化场景 \\
+    1 & 4.641 & 2.280 & 2.056 & 55.7\% \\
+    2 & 5.351 & 1.963 & 1.868 & 65.1\% \\
+    4 & 5.018 & 1.995 & 2.016 & 59.8\% \\
+    8 & 4.659 & 1.987 & 2.050 & 56.0\% \\
     \bottomrule
-  \end{tabularx}
+  \end{tabular}
 \end{table}
-\todo{固定版本、负载、精度和 CUDA Graph 条件，记录设备功耗与温度。写明预热、独立重复次数、计时边界、统计量及误差条的含义。}
 
-\section{数值正确性验证}
-\todo{指定高精度参考或上游参考，说明参考选择、随机种子、边界输入和误差阈值。对随机算子验证语义或分布，记录所用种子及检验方法。}
+$M=9$ 和 $M=12$ 的独立复测分别由 3.74 降至 1.75~ms、由 4.61 降至 1.86~ms。这两档的隐藏状态由先前捕获的 batch 8 与 batch 4 拼接得到。第~\ref{chap:modeling}~章的带宽支线解释了减少读权重字节带来的收益。只读对照与上述不同批次的计时来自不同实验轮次，受温度、时钟和 kernel 选择影响。报告以 CUPTI 与 Kineto 计时和逻辑权重字节数估算有效带宽。现有数据没有独立的 DRAM 事务、寄存器占用和 Tensor Core 利用率读数。
+
+\section{模型级吞吐与分派消融}
+
+两组短请求 A/B 交换了启动顺序。Batch 1 的 ITL 中位数先由 18.93 降至 16.55~ms，换序后由 18.99 降至 16.89~ms。跨 batch 1、2、8 的两组结果，输出吞吐提高 14.0\%--17.2\%，ITL 中位数降低 10.8\%--12.6\%。第~\ref{chap:modeling}~章的约一成模型估计与该收益处于相同量级。实际 ITL 同时包含其他 GPU 算子、主机调度与采样，无法按单个 trace 份额精确推导。
+
+在线短请求实验固定 KV 容量与服务进程，将 INT8 门槛从 8 提到 12。表~\ref{tab:threshold-ablation}对 12、16、22 请求/秒分别取三组配对的各组中位数。取 16 请求/秒为例，三对达标吞吐增量为 1.08--2.82 请求/秒。22 请求/秒的输出吞吐有可重复的提升，同时 P95 TTFT 仍超过 3 秒。
+
 \begin{table}[htbp]
   \centering\small
-  \caption{数值正确性记录}\label{tab:correctness}
-  \begin{tabularx}{\linewidth}{@{}Xlllc@{}}
+  \caption{在线短请求中 INT8 8 行与 12 行门槛的对照}\label{tab:threshold-ablation}
+  \begin{tabular}{rccc}
     \toprule
-    用例 & Dtype & 最大绝对误差 & 最大相对误差 & 判定 \\
+    到达率 & 达标请求/秒 & 输出 token/秒 & P95 TTFT (s) \\
     \midrule
-    常用 Shape & \pending & \pending & \pending & \pending \\
-    尾块或不规则 Shape & \pending & \pending & \pending & \pending \\
-    特殊值、极端输入或回退路径 & \pending & \pending & \pending & \pending \\
+    12 & $10.01\to10.37$ & $258.2\to259.8$ & $0.34\to0.29$ \\
+    16 & $4.71\to6.56$ & $301.0\to308.5$ & $1.31\to1.09$ \\
+    22 & $1.61\to1.68$ & $318.6\to333.1$ & $3.61\to3.24$ \\
     \bottomrule
-  \end{tabularx}
+  \end{tabular}
 \end{table}
 
-\section{Kernel Microbenchmark}
-在相同 Shape、Dtype、设备和输入下对比原始与优化实现。对延迟使用 $T_{\mathrm{base}}/T_{\mathrm{opt}}$，对吞吐使用 $Q_{\mathrm{opt}}/Q_{\mathrm{base}}$。比值大于 1 表示改善。
-\reportfigure{kernel-latency}{不同负载下的 Kernel 执行时间}{fig:kernel-latency}{并列绘制基线与优化版，标明统计量、时间单位和误差条。}
-\reportfigure{shape-speedup}{不同 Shape 的 Kernel 加速比}{fig:shape-speedup}{以加速比 1 为中点，标出退化、未测和回退的配置。}
-\todo{说明计时工具、是否包含启动开销、选择该组 Shape 的依据，报告典型、最差及回退场景。}
+\section{固定显存下的混合流量}
 
-\section{消融实验}
-\todo{记录每一行所启用的优化及其前置条件。若多项优化相互依赖，说明实验顺序，并在可行时补充单项开关对照。}
+服务回放最长上下文为 2048，允许最多 12 个并行序列，每步调度预算为 1024 token，关闭前缀缓存。三轮分别回放 4、6、8 请求/秒的八秒到达序列，约三分之一是 1250--1800 输入 token 的长请求，其余为 48--96 token 的短请求。固定显存配额 0.64 时，FP16 与 INT8 分别获得 14,848 和 11,776 KV token。图~\ref{fig:mixed-serving}按负载区分长短请求表现。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{../experiments/2026-12-03-rtx4060-int8-head-mixed/data/traffic.png}
+  \caption{固定显存预算下的混合流量。4--8 请求/秒各为三轮中位数，2 请求/秒为一次轻载对照。}
+  \label{fig:mixed-serving}
+\end{figure}
+
+6 请求/秒时，FP16 与 INT8 12 行的长请求 P95 TTFT 中位数为 11.87 与 12.22 秒。逐轮配对中，INT8 12 行相对 FP16 分别增加 0.35、0.27 和 2.78 秒，伴随 1、1 和 3 次抢占。FP16 三轮均未抢占。4 与 8 请求/秒的两组尾延迟排序会随种子反转。本实验 4--8 请求/秒下的短请求达标吞吐均为零，结果支持在 6 请求/秒的所测混合负载中优先使用 FP16 来保护长请求。负载点、显存和调度配置共同决定该结论的适用范围。
+
+\section{同一负载下的 KV 容量消融}
+
+针对 6 请求/秒的三组相同混合到达序列，将 KV 容量显式固定为已观测的两档。FP16 分别使用 14,848 与 11,776 token，INT8 12 行使用 11,776 token。每轮三个方案使用相同的请求到达时间、输入长度和输出长度。表~\ref{tab:kv-ablation} 保留三次配对，不用跨轮中位数替代配对差值。
+
 \begin{table}[htbp]
   \centering\small
-  \caption{优化项消融记录}\label{tab:ablation}
-  \begin{tabularx}{\linewidth}{@{}Xccc@{}}
+  \caption{6 请求/秒时的长请求 P95 TTFT 与抢占次数}\label{tab:kv-ablation}
+  \begin{tabular}{rccc}
     \toprule
-    已启用的优化 & 耗时（$\mu$s） & 相对基线加速 & 相对前一行加速 \\
+    轮次 & FP16，14,848 token & FP16，11,776 token & INT8，11,776 token \\
     \midrule
-    上游基线 & \pending & \pending & \pending \\
-    启用优化项 1 & \pending & \pending & \pending \\
-    追加优化项 2（如适用） & \pending & \pending & \pending \\
-    完整方案 & \pending & \pending & \pending \\
+    1 & 11.30 s / 0 & 12.37 s / 1 & 11.78 s / 1 \\
+    2 & 11.38 s / 0 & 12.51 s / 1 & 11.78 s / 1 \\
+    3 & 11.53 s / 0 & 13.87 s / 3 & 13.12 s / 3 \\
     \bottomrule
-  \end{tabularx}
+  \end{tabular}
 \end{table}
 
-\section{硬件性能计数器分析}
-将 Nsight Compute 的采样配置、具体指标名、单位和聚合方式一并保留\cite{nsightcompute}。
+只缩小 FP16 的 KV 容量使三轮长请求 P95 各增加 1.07、1.13 和 2.34 秒。固定小容量后，INT8 相对 FP16 分别追回 0.60、0.73 和 0.75 秒，抢占数逐轮一致。相比高容量 FP16，INT8 小容量仍慢 0.47、0.40 和 1.58 秒。相同布置下复现了容量代价与算子收益之间的拉扯。三个方案按进程连续测量，这些差值还包含调度与运行状态变动，并限定于本次工作负载和两个容量点。
+
+\section{共享权重的查表与整模型对照}
+
+第~\ref{sec:shared-packed}~节的 Triton lookup 从同一 Marlin INT8 数据读取输入嵌入。用词表头尾与随机 ID 共 4,352 行比较，结果与量化后的行优先参考逐元素一致，与原 FP16 词嵌入的最大绝对差为 0.000766。单 token 冷缓存 lookup 从 2.70 升至 4.26~$\mu$s，1024 token 从 51.87 升至 300.86~$\mu$s。整模型比较固定 0.64 显存预算、1024 最大上下文和 8 个并行序列，各方案单独启动，并在预热后对两档批量各计时六次。
+
 \begin{table}[htbp]
   \centering\small
-  \caption{硬件指标对照}\label{tab:counters}
-  \input{tables/counters}
+  \caption{三种词表权重方案的整模型对照}\label{tab:shared-head}
+  \begin{tabular}{lrrrr}
+    \toprule
+    方案 & 权重加载 (GiB) & KV token & Batch 1 ITL (ms) & Batch 8 ITL (ms) \\
+    \midrule
+    FP16 基线 & 2.50 & 12,288 & 17.17 & 17.41 \\
+    FP16 输入 + INT8 输出 & 2.87 & 9,728 & 15.06 & 15.60 \\
+    共享 Marlin INT8 & 2.15 & 17,408 & 15.03 & 15.54 \\
+    \bottomrule
+  \end{tabular}
 \end{table}
-\todo{解释指标如何支持第\ref{chap:modeling}章的机制假设。区分独立计时结果和 profiler 采样结果，注明存在 replay 或采集限制的指标。}
 
-\section{端到端推理性能评估}
-\begin{table}[htbp]
-  \centering\small
-  \caption{端到端性能对照}\label{tab:end-to-end}
-  \input{tables/end-to-end}
-\end{table}
-TTFT 为从请求发出至收到首个输出 token 的延迟。TPOT 为首 token 后平均输出每个 token 的时间，按请求计算时分母为输出 token 数减一，记录单 token 请求处理方式及聚合口径。
-\todo{记录输入和输出长度、并发、请求到达模式、采样参数及显存计量口径。对照式~\eqref{eq:amdahl}与同一工作负载的观测结果，讨论算子分派率、执行重叠和其他变化。}
+共享版在小批量保留了独立 INT8 head 的 decode 步时，并在该启动配置下提升了可分配 KV 容量。表~\ref{tab:shared-head} 的权重加载显存包含整模型的权重。实际 KV 数还受运行时分配器影响。三种方案均在 ARC-Challenge 子集答对 109/128。共享版与 FP16 有一个选项不同，两次均答错。这个结果覆盖所测固定题集，输入 embedding 量化仍涉及模型数值变化。
 
-\section{实验局限性与讨论}
-\todo{记录覆盖与未覆盖的硬件、后端、Shape 和 Dtype。检查笔记本功耗、温度、时钟波动、合成输入和 profiler 对结论的影响。保留无收益、退化和失败结果，分别记录已验证原因和仍需检验的假设。}
+\section{共享权重在混合流量下的验证}
+
+在同一 0.64 显存预算下，以独立 INT8 输出副本作为对照。两个方案均处理 6 请求/秒的三组配对序列，最长上下文 2048，最多 12 个并行请求，实际 INT8 投影占比均为 100\%。共享版的 KV 容量由 9,728 增到 17,408 token。三轮的长请求 P95 TTFT 分别从 13.28、13.33、13.85 秒降至 10.83、10.81、10.79 秒，输出吞吐分别从 101.8、102.1、99.6 升至 111.3、111.5、113.9 token/s。独立副本的抢占次数为 0、0、3，共享版三轮均为 0。两种方案在该过载点的短请求达标吞吐均为零。此结果覆盖本次固定负载、单卡与启动顺序，并保留了容量优化带来的数值变动和查表开销。
+
+\section{实验局限性}
+
+实验使用一张 RTX 4060 Laptop GPU 与一份 Qwen3-4B-AWQ checkpoint。服务实验用合成、固定长度分布的请求检查负载边界，不能替代持续线上监控。笔记本温度和时钟随负载变化，算子使用换序和重复，服务报告保留逐轮结果。KV 容量测量包含分配器和启动 profiling 行为，模型质量观察只覆盖小样本选择题。报告保留尾延迟反转和抢占记录，复跑入口可用于增加种子、延长到达序列或替换真实工作负载。

@@ -1,7 +1,7 @@
 \chapter{完整实验数据}
 \label{app:data}
 
-初步基线归档目录为 \path{experiments/2026-12-02-rtx4060-qwen3-4b-awq/}，包含逐次延迟 \path{latency.json}、GPU 采样 \path{gpu.csv}、日志、\path{summary.txt} 与原始 \path{trace/}。后续为每组实验填写版本、配置、原始数据路径及绘图入口。
+初步基线归档目录为 \path{experiments/2026-12-02-rtx4060-qwen3-4b-awq/}，包含逐次延迟 \path{latency.json}、GPU 采样 \path{gpu.csv}、日志、\path{summary.txt} 与原始 \path{trace/}。各实验目录内的 README 记录版本、配置、原始数据路径和复跑入口。
 
 隔离的 decode 长度扫描见 \path{experiments/2026-12-02-rtx4060-attention-decode/}，其中 \path{summary.csv} 包含首轮与复测记录。
 
@@ -23,3 +23,13 @@
     数据来自初步基线归档\cite{baselinearchive}。延迟按批次统计。显存为计时窗口内每 500 ms 采样的整卡峰值，含其他 GPU 进程。两组配置温度参数分别为 1.0 和 0.6，后者使用 Top-K 20、Top-P 0.95。
   \end{minipage}
 \end{table}
+
+\section{输出投影及客户端回放归档}
+\begin{itemize}
+  \item \path{experiments/2026-12-02-rtx4060-lm-head-bandwidth/} 保存归因、冷缓存读带宽对照及原始 trace。
+  \item \path{experiments/2026-12-03-rtx4060-lm-head-int8/} 保存算子计时、模型 A/B、固定任务子集预测和启动日志。
+  \item \path{experiments/2026-12-03-rtx4060-int8-head-rows12/} 保存门槛切换、实际分派率和在线短请求配对。
+  \item \path{experiments/2026-12-03-rtx4060-int8-head-mixed/} 保存固定显存下的长短混合请求、抢占、配对差值和曲线。
+  \item \path{experiments/2026-12-03-rtx4060-lm-head-kv-ablation/} 保存 6 请求/秒的同容量归因对照。
+\end{itemize}
+\noindent 共享打包权重、直接查表与整模型比较见 \path{experiments/2026-12-03-rtx4060-shared-int8-head/data/}。

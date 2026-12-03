@@ -1,29 +1,37 @@
-\chapter{高性能 Kernel 实现}
+\chapter{INT8 输出投影实现}
+\label{chap:implementation}
 
-\section{整体实现方案}
-\todo{画出原方案和优化方案的调用路径，简要说明修改的边界、保留的接口及新增分派条件。}
+\section{加载与运行路径}
 
-\section{线程组织与任务划分}
-\todo{给出 grid、block、warp 与输出 Tile 的映射，各级并行粒度、尾块的掩码或边界判断，以及归约和同步范围。}
+基线沿用 vLLM 的 Qwen3 模型装载流程。输入嵌入与输出投影引用同一 FP16 权重，最终 logits 由 \texttt{LogitsProcessor} 调用基线投影产生。实验原型在模型加载阶段从这份权重派生 INT8 输出副本，输入查表沿用原嵌入。Marlin W8A16 负责 INT8 权重的矩阵乘，激活和返回给采样器的 logits 维持 FP16。实现复用了 vLLM 的打包和内核入口。实验接入在资料仓库的 worker 与 Python 适配脚本中完成。
 
-\section{访存与指令级优化}
-\todo{每项实际采用的优化按下列顺序展开，并在第\ref{chap:evaluation}章给出验证证据。}
-\begin{description}
-  \item[Problem] 原实现在哪类输入上产生额外访存、同步或启动开销。
-  \item[Analysis] 用体系结构、指令或计数器解释开销来源。
-  \item[Design] 说明数据布局、并行映射和优化触发条件。
-  \item[Implementation] 展示核心伪代码及对应源文件，标出输入约束和边界。
-  \item[Trade-off] 分析寄存器、共享内存、占用率、兼容性及回退成本。
-\end{description}
-可结合实际证据选取向量化访存、warp shuffle、算子融合或按 Shape 分派。
+\section{对称量化与权重布局}
 
-\section{优化版本与框架集成}
-\todo{记录提交与实现版本，描述算子注册、dispatch、编译和测试入口。用伪代码展示走优化路径及回退路径的条件。}
-\begin{lstlisting}[caption={分派和回退的伪代码模板},label={lst:dispatch}]
-if supported(shape, dtype, layout, device):
-    return optimized_kernel(input)
-return baseline_kernel(input)
+把每个输出通道的 $K$ 个值分为长度为 128 的组。对一组权重 $w$，取 $s$ 为 FP16 表示的组内最大绝对值除以 127，并设最小正 scale。量化码计算为
+\begin{equation}
+ q = \operatorname{clip}\left(\operatorname{round}\left(w/s\right),-127,127\right).
+\end{equation}
+实现使用 $q+128$ 生成 \texttt{uint8b128} 偏置编码，并沿输入维把四个 8 bit 值打包进一个 32 bit 字。然后调用 \texttt{gptq\_marlin\_repack} 和既有 scale 重排逻辑。打包在加载时完成，分段读取词表权重，以限制加载期间的临时张量。Marlin 在分块矩阵乘中使用压缩权重和 scale，运行时由既有实现处理 tile、分块归约及写回。原型的改动点是权重表示和分派策略。
+
+\section{分派与实验控制}
+
+线上原型依据投影行数选择路径。初版的门槛为 8 行；独立算子补测确认 9 和 12 行仍有收益，随后在线固定同一进程与缓存容量比较 8 和 12。固定门槛由测量工具在一轮请求全部完成后切换。实验 worker 对 FP16 和 INT8 实际投影行数分别计数，用来验证命中比例并发现错误路径。
+
+\begin{lstlisting}[language=Python,caption={输出投影分派示意},label={lst:dispatch}]
+if packed_head is available and rows <= threshold and bias is None:
+    return marlin_w8a16(hidden_states, packed_head, scales)
+return baseline_projection(hidden_states, lm_head, bias)
 \end{lstlisting}
 
-\section{正确性与兼容性设计}
-\todo{定义对齐、连续性、步长、精度和设备约束，说明边界 Shape、非连续布局与不满足约束的输入应走的路径。检查多 stream、CUDA Graph 和框架已有测试入口。}
+\section{正确性与范围}
+
+原型固定为快照 \texttt{Qwen3-4B-AWQ}、输入维 2560、词表 151936、FP16 激活、单 GPU，覆盖独立算子中的 $M=1,2,4,8,9,12$ 和在线实验中对应的调度批次。采用相同隐藏状态比较 FP16 与 INT8 的 logits，并参考独立解包后的 FP32 计算。端到端验证同时检查预测结果、实际输出长度和路径计数。兼容性考察限于所测设备、checkpoint 与运行配置。权重重载、张量并行和多 GPU 部署需要另行验证。
+
+\section{共享打包权重与直接查表 kernel}
+\label{sec:shared-packed}
+
+为回收输入嵌入的 FP16 常驻空间，第二版将词嵌入和输出投影连接到同一个 Marlin INT8 缓冲区。原型先试验行优先 INT8 和自行实现的融合反量化 GEMV。该候选在 $M=1$ 较 FP16 快，但在 $M=4$ 的投影从 FP16 的 3.90~ms 增至 4.89~ms。最终采用 Marlin 的打包布局，并实现直接读取该布局的 Triton lookup kernel。
+
+词 ID $n$ 选定逻辑词表行，线程处理隐藏维 $k$。Marlin 把权重按 $16\times16$ 块组织并重排各组内的量化码。新 kernel 以逆置换表求出逻辑 $(n,k)$ 对应的打包位置，加载包含该码的 32 位字，移位和掩码取得 8 位偏置编码，再减去 128。第二张表把 $n$ 映射到组 scale 的列位置。kernel 乘 scale 并将请求的词嵌入向量写为 FP16。两张逆置换表合计 2,176 字节。临时输出大小随本次查询的词数增长。
+
+模型加载时构造共享打包权重，输入查表与输出投影关联同一模块。随后释放两端对原权重参数的引用。输出仍由已有的 Marlin W8A16 计算。第~\ref{chap:evaluation}~章分别比较算子正确性、权重驻留、整模型延迟与 KV 容量，覆盖共享 INT8 嵌入额外引入的量化误差。
