@@ -40,13 +40,17 @@ def main():
         bits = checkpoint.view(torch.int16).int() & 0xFFFF
         histogram += torch.bincount(((bits >> 7) & 255).flatten(), minlength=256)
         fp16 = checkpoint.half()
-        overflow += (fp16.bfloat16().view(torch.int16) != checkpoint.view(torch.int16)).sum()
+        overflow += (
+            fp16.bfloat16().view(torch.int16) != checkpoint.view(torch.int16)
+        ).sum()
 
         values = fp16.float().reshape(-1, k // GROUP, GROUP)
         scales = (values.abs().amax(dim=-1) / 127).clamp_min(2**-24).half()
         quantized = (values / scales.float().unsqueeze(-1)).round().clamp(-127, 127)
         # Match the current packed lookup's FP16 output before casting to BF16.
-        predicted = (quantized * scales.float().unsqueeze(-1)).flatten(1).half().bfloat16()
+        predicted = (
+            (quantized * scales.float().unsqueeze(-1)).flatten(1).half().bfloat16()
+        )
         pred_bits = predicted.view(torch.int16).int() & 0xFFFF
         negative_zero = bits == 0x8000
         negative_zeros += negative_zero.sum()

@@ -15,3 +15,5 @@ export TRITON_CACHE_DIR="$out/triton"
 run=(uv run --no-project --python "$venv/bin/python" "$venv/bin/python")
 "${run[@]}" "$src/benchmark.py" "$model" "$hidden" "$out/results.json" > "$out/bench.log" 2>&1
 "${run[@]}" "$src/check_lookup.py" "$model" "$out/lookup.json" > "$out/lookup.log" 2>&1
+"${run[@]}" "$src/lossless_probe.py" "$model" "$out/lossless.json"
+"${run[@]}" "$src/check_exact_lookup.py" "$model" "$out/exact-lookup.json" > "$out/exact-lookup.log" 2>&1

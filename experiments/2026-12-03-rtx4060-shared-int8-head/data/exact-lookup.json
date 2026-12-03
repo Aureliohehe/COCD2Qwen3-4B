@@ -1,0 +1,28 @@
+{
+  "exact_fp16_rows": 151936,
+  "exact_fp16_values": 388956160,
+  "exceptions": 20888064,
+  "resident_mib": 688.8326454162598,
+  "lookup_median_us": {
+    "1": {
+      "fp16": 2.784,
+      "shared_quantized": 4.271999999999999,
+      "shared_exact": 6.5435
+    },
+    "12": {
+      "fp16": 7.4405,
+      "shared_quantized": 10.640500000000001,
+      "shared_exact": 13.393
+    },
+    "128": {
+      "fp16": 6.895999999999999,
+      "shared_quantized": 47.5315,
+      "shared_exact": 61.7435
+    },
+    "1024": {
+      "fp16": 53.089,
+      "shared_quantized": 335.437,
+      "shared_exact": 375.354
+    }
+  }
+}

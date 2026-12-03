@@ -8,13 +8,13 @@ from statistics import median
 import torch
 from capture import PROMPTS
 from model_ab import evaluate, install_int8_head, timed_batch
-from packed_lookup import SharedPackedHead
-
 from vllm import LLM
 from vllm.model_executor.layers.vocab_parallel_embedding import (
     UnquantizedEmbeddingMethod,
 )
 from vllm.model_executor.models.qwen3 import Qwen3ForCausalLM
+
+from packed_lookup import SharedPackedHead
 
 
 class SharedEmbeddingMethod(UnquantizedEmbeddingMethod):
@@ -34,7 +34,13 @@ class SharedEmbeddingMethod(UnquantizedEmbeddingMethod):
         return logits if bias is None else logits + bias
 
 
-def install_shared():
+def install_shared(*, exact=False):
+    if exact:
+        from exact_lookup import ExactEmbeddingHead
+
+        head_type = ExactEmbeddingHead
+    else:
+        head_type = SharedPackedHead
     original_load = Qwen3ForCausalLM.load_weights
 
     @wraps(original_load)
@@ -44,7 +50,7 @@ def install_shared():
         embedding, lm_head = self.model.embed_tokens, self.lm_head
         assert embedding.weight is lm_head.weight
         assert embedding.tp_size == lm_head.tp_size == 1
-        packed = SharedPackedHead(embedding.weight)
+        packed = head_type(embedding.weight)
         embedding.shared_packed = packed
         embedding.quant_method = lm_head.quant_method = SharedEmbeddingMethod(packed)
         embedding.weight = lm_head.weight = None
@@ -59,11 +65,11 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("model")
     parser.add_argument("output", type=Path)
-    parser.add_argument("mode", choices=("fp16", "separate", "shared"))
+    parser.add_argument("mode", choices=("fp16", "separate", "shared", "exact"))
     parser.add_argument("--arc", type=Path, required=True)
     args = parser.parse_args()
-    if args.mode == "shared":
-        install_shared()
+    if args.mode in ("shared", "exact"):
+        install_shared(exact=args.mode == "exact")
     elif args.mode == "separate":
         install_int8_head()
     llm = LLM(

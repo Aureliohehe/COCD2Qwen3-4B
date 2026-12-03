@@ -1,0 +1,242 @@
+[
+  {
+    "workload": "english",
+    "batch": 1,
+    "baseline": {
+      "output_tok_s": 72.12720431403164,
+      "output_tok_s_range": [
+        71.6092970402556,
+        72.3669845256341
+      ],
+      "tpot_p50_ms": 13.365961357160973,
+      "ttft_p50_ms": 42.69814491271973,
+      "requests": 24,
+      "preemptions": 0,
+      "json_parseable": 0,
+      "acceptance_length": null,
+      "acceptance_rate": null,
+      "num_drafts": 0,
+      "num_draft_tokens": 0,
+      "num_accepted_tokens": 0
+    },
+    "eagle3": {
+      "output_tok_s": 107.24243930320189,
+      "output_tok_s_range": [
+        102.66354868405232,
+        107.9574225009977
+      ],
+      "tpot_p50_ms": 8.828964293657226,
+      "ttft_p50_ms": 34.29269790649414,
+      "requests": 24,
+      "preemptions": 0,
+      "json_parseable": 0,
+      "acceptance_length": 2.1617021276595745,
+      "acceptance_rate": 0.3872340425531915,
+      "num_drafts": 705,
+      "num_draft_tokens": 2115,
+      "num_accepted_tokens": 819
+    },
+    "throughput_ratio": 1.4868514636486323,
+    "identical_greedy_outputs": 24
+  },
+  {
+    "workload": "english",
+    "batch": 4,
+    "baseline": {
+      "output_tok_s": 280.2063412788165,
+      "output_tok_s_range": [
+        276.7678029333812,
+        280.8814616985912
+      ],
+      "tpot_p50_ms": 13.655724626987071,
+      "ttft_p50_ms": 53.06994915008545,
+      "requests": 24,
+      "preemptions": 0,
+      "json_parseable": 0,
+      "acceptance_length": null,
+      "acceptance_rate": null,
+      "num_drafts": 0,
+      "num_draft_tokens": 0,
+      "num_accepted_tokens": 0
+    },
+    "eagle3": {
+      "output_tok_s": 355.9121582827292,
+      "output_tok_s_range": [
+        351.9912883476807,
+        357.6183011451523
+      ],
+      "tpot_p50_ms": 9.641294984104452,
+      "ttft_p50_ms": 55.211544036865234,
+      "requests": 24,
+      "preemptions": 0,
+      "json_parseable": 0,
+      "acceptance_length": 2.1617021276595745,
+      "acceptance_rate": 0.3872340425531915,
+      "num_drafts": 705,
+      "num_draft_tokens": 2115,
+      "num_accepted_tokens": 819
+    },
+    "throughput_ratio": 1.270178814149614,
+    "identical_greedy_outputs": 24
+  },
+  {
+    "workload": "chinese",
+    "batch": 1,
+    "baseline": {
+      "output_tok_s": 71.31342419544322,
+      "output_tok_s_range": [
+        71.20621894355311,
+        71.40442379322961
+      ],
+      "tpot_p50_ms": 13.445936111147315,
+      "ttft_p50_ms": 48.731327056884766,
+      "requests": 24,
+      "preemptions": 0,
+      "json_parseable": 0,
+      "acceptance_length": null,
+      "acceptance_rate": null,
+      "num_drafts": 0,
+      "num_draft_tokens": 0,
+      "num_accepted_tokens": 0
+    },
+    "eagle3": {
+      "output_tok_s": 57.65103474184583,
+      "output_tok_s_range": [
+        57.35131881099528,
+        57.710130015003
+      ],
+      "tpot_p50_ms": 17.16197123015364,
+      "ttft_p50_ms": 50.47118663787842,
+      "requests": 24,
+      "preemptions": 0,
+      "json_parseable": 0,
+      "acceptance_length": 1.1571753986332574,
+      "acceptance_rate": 0.05239179954441914,
+      "num_drafts": 1317,
+      "num_draft_tokens": 3951,
+      "num_accepted_tokens": 207
+    },
+    "throughput_ratio": 0.8084177052534467,
+    "identical_greedy_outputs": 21
+  },
+  {
+    "workload": "chinese",
+    "batch": 4,
+    "baseline": {
+      "output_tok_s": 257.4233282050159,
+      "output_tok_s_range": [
+        255.67359405074006,
+        257.74822618767774
+      ],
+      "tpot_p50_ms": 13.88861205553454,
+      "ttft_p50_ms": 119.19069290161133,
+      "requests": 24,
+      "preemptions": 0,
+      "json_parseable": 0,
+      "acceptance_length": null,
+      "acceptance_rate": null,
+      "num_drafts": 0,
+      "num_draft_tokens": 0,
+      "num_accepted_tokens": 0
+    },
+    "eagle3": {
+      "output_tok_s": 190.0577554895061,
+      "output_tok_s_range": [
+        189.31773805214266,
+        191.21732821036457
+      ],
+      "tpot_p50_ms": 19.208088603172367,
+      "ttft_p50_ms": 118.36826801300049,
+      "requests": 24,
+      "preemptions": 0,
+      "json_parseable": 0,
+      "acceptance_length": 1.1496598639455782,
+      "acceptance_rate": 0.049886621315192746,
+      "num_drafts": 1323,
+      "num_draft_tokens": 3969,
+      "num_accepted_tokens": 198
+    },
+    "throughput_ratio": 0.7383082054558054,
+    "identical_greedy_outputs": 21
+  },
+  {
+    "workload": "json",
+    "batch": 1,
+    "baseline": {
+      "output_tok_s": 70.29527677290383,
+      "output_tok_s_range": [
+        68.31824001713493,
+        70.58409446231387
+      ],
+      "tpot_p50_ms": 13.460729787196737,
+      "ttft_p50_ms": 62.25693225860596,
+      "requests": 24,
+      "preemptions": 0,
+      "json_parseable": 24,
+      "acceptance_length": null,
+      "acceptance_rate": null,
+      "num_drafts": 0,
+      "num_draft_tokens": 0,
+      "num_accepted_tokens": 0
+    },
+    "eagle3": {
+      "output_tok_s": 78.7690212507689,
+      "output_tok_s_range": [
+        77.53782401563214,
+        78.85295241262698
+      ],
+      "tpot_p50_ms": 12.099014308793866,
+      "ttft_p50_ms": 64.87321853637695,
+      "requests": 24,
+      "preemptions": 0,
+      "json_parseable": 24,
+      "acceptance_length": 1.6534954407294833,
+      "acceptance_rate": 0.21783181357649442,
+      "num_drafts": 987,
+      "num_draft_tokens": 2961,
+      "num_accepted_tokens": 645
+    },
+    "throughput_ratio": 1.120545004826432,
+    "identical_greedy_outputs": 24
+  },
+  {
+    "workload": "json",
+    "batch": 4,
+    "baseline": {
+      "output_tok_s": 248.50461843347142,
+      "output_tok_s_range": [
+        246.3435132700887,
+        249.31637038780127
+      ],
+      "tpot_p50_ms": 14.191027926602654,
+      "ttft_p50_ms": 116.73867702484131,
+      "requests": 24,
+      "preemptions": 0,
+      "json_parseable": 24,
+      "acceptance_length": null,
+      "acceptance_rate": null,
+      "num_drafts": 0,
+      "num_draft_tokens": 0,
+      "num_accepted_tokens": 0
+    },
+    "eagle3": {
+      "output_tok_s": 250.65651872399803,
+      "output_tok_s_range": [
+        250.2686127499964,
+        250.68698071279184
+      ],
+      "tpot_p50_ms": 13.728047360286034,
+      "ttft_p50_ms": 124.48394298553467,
+      "requests": 24,
+      "preemptions": 0,
+      "json_parseable": 24,
+      "acceptance_length": 1.6534954407294833,
+      "acceptance_rate": 0.21783181357649442,
+      "num_drafts": 987,
+      "num_draft_tokens": 2961,
+      "num_accepted_tokens": 645
+    },
+    "throughput_ratio": 1.0086593975761569,
+    "identical_greedy_outputs": 24
+  }
+]

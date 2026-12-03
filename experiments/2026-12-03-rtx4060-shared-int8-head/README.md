@@ -34,6 +34,20 @@ RTX 4060 Laptop GPU、vLLM 0.34.0、固定模型快照 `74d4bd2bd4bff9cafc934522
 
 三轮长请求 P95 TTFT 降低 18.4%–22.1%，输出吞吐提高 9.3%–14.3%。固定显存预算下，KV 容量从 9,728 增至 17,408 token。两种方案在该过载点的短请求达标吞吐均为零。两个方案按进程序列先后测量，数字只覆盖当前硬件与回放。 [对照汇总](data/summary.json) · [服务端原始记录](data/serving/) · [生成 PTX 摘要](data/codegen.txt)
 
+## 保持原始 FP16 输入的对照
+
+共享 INT8 同时改变了输入词嵌入和输出投影。为了单独检验输入量化的代价，无损输入版保留同一套 Marlin INT8 输出，并为输入词表保存每元素 5 bit 残差和按行索引的例外值。构建时以 INT8 查表结果为预测值，编码原始 BF16 权重的差值。解码时还原并转换到 FP16。全部 151,936 行、388,956,160 个 FP16 元素逐位验证一致，Marlin 打包权重与 scale 也逐位一致。
+
+| 方案 | 输入/输出权重驻留（MiB） | 1 token 查表（µs） | 1024 token 查表（µs） |
+| --- | ---: | ---: | ---: |
+| FP16 输入 + INT8 输出副本 | 1118.61 | 2.78 | 53.09 |
+| 共享 Marlin INT8 | 376.74 | 4.27 | 335.44 |
+| 无损输入 + 共享 Marlin INT8 | 688.83 | 6.54 | 375.35 |
+
+无损复原保留了输入查表数值，词表比独立方案少驻留 429.78 MiB。代价是更慢的查表和加载时的压缩构建。输出仍使用 INT8。混合流量结果只对应省略残差的共享 INT8 版本。 [全表压缩扫描](data/lossless.json) · [数值校验与查表实测](data/exact-lookup.json)
+
+同一整模型配置下，无损输入版的权重加载显存为 2.45 GiB，KV 容量为 15,360 token。相对独立 INT8 输出副本，batch 1 的 ITL P50 从 15.06 变为 15.10 ms，batch 8 从 15.60 变为 15.59 ms。固定提示的贪心输出序列和 ARC-Challenge 全部 128 个选项均与独立副本一致。整模型数据来自各版本一次启动，微小步时差异只作为本次观测。 [整模型数据](data/model/exact/)
+
 ## 复跑
 
 用 [前一轮实验](../2026-12-03-rtx4060-lm-head-int8/README.md) 生成 `capture/hidden.safetensors`、`arc-sample.json` 与 CUPTI 绑定，然后从本目录运行。下面的 `head_out` 指前一轮实验输出。
@@ -43,7 +57,7 @@ out=$(mktemp -d /tmp/qwen3-shared-head.XXXXXX)
 venv=${VLLM_BENCH_ENV:-/root/.venvs/vllm}
 export CUPTI_BINDINGS="$head_out/cupti-bindings"
 bash run-kernels.sh "$out" "$head_out/capture/hidden.safetensors"
-for mode in shared fp16 separate; do
+for mode in shared fp16 separate exact; do
   bash run-model.sh "$out/model/$mode" "$mode" "$head_out/arc-sample.json"
 done
 bash run-serving.sh "$out/serving"
