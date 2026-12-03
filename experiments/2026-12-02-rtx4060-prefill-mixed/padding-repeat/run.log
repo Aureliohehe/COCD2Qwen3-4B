@@ -1,0 +1,20 @@
+W1203 15:39:48.444000 2464 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1203 15:39:48.444000 2464 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1203 15:39:48.445000 2464 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+MAX_ABS 65 2560 6144 0.001953125 0.0009765625
+PADDING 65 2560 6144 {'default': 119.143, 'pre_padded': 190.92100000000002, 'padded_with_copy': 149.83050000000003}
+MAX_ABS 129 2560 6144 0.001953125 0.0009765625
+PADDING 129 2560 6144 {'default': 163.612, 'pre_padded': 215.365, 'padded_with_copy': 223.697}
+MAX_ABS 65 2560 19456 0.001953125 0.001953125
+PADDING 65 2560 19456 {'default': 342.1205, 'pre_padded': 500.73800000000006, 'padded_with_copy': 492.6365}
+MAX_ABS 129 2560 19456 0.001953125 0.001953125
+PADDING 129 2560 19456 {'default': 584.616, 'pre_padded': 796.2135000000001, 'padded_with_copy': 801.573}
+MAX_ABS 65 4096 2560 0.001953125 0.001953125
+PADDING 65 4096 2560 {'default': 77.37800000000001, 'pre_padded': 109.0435, 'padded_with_copy': 112.021}
+MAX_ABS 129 4096 2560 0.001953125 0.001953125
+PADDING 129 4096 2560 {'default': 123.895, 'pre_padded': 145.899, 'padded_with_copy': 151.387}
+MAX_ABS 65 9728 2560 0.001953125 0.001953125
+PADDING 65 9728 2560 {'default': 152.86599999999999, 'pre_padded': 237.332, 'padded_with_copy': 245.098}
+MAX_ABS 129 9728 2560 0.001953125 0.001953125
+PADDING 129 9728 2560 {'default': 272.9805, 'pre_padded': 343.5505, 'padded_with_copy': 369.9225}

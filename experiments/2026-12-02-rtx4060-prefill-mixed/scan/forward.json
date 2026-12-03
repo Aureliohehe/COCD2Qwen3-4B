@@ -1,0 +1,3952 @@
+[
+  {
+    "case": "p63",
+    "requests": [
+      {
+        "query_len": 63,
+        "kv_len": 63,
+        "num_draft_tokens": 0,
+        "chunked": false
+      }
+    ],
+    "median_us": 28274.689453125,
+    "ranks": [
+      {
+        "num_tokens": 63,
+        "kv_blocks": 2,
+        "routing": "real",
+        "num_local_tokens": 63,
+        "num_tokens_after_padding": 63,
+        "batch_order": [
+          "bench-0"
+        ],
+        "timing_scope": "target_only",
+        "eager_repeat": {
+          "max_abs": 0.0,
+          "relative_rms": 0.0
+        },
+        "graph_vs_eager": {
+          "max_abs": 0.0,
+          "relative_rms": 0.0
+        },
+        "graph_deterministic": true,
+        "finite": true,
+        "state_reset_bytes": 9437184,
+        "latency_us": {
+          "timer": "graph_events",
+          "median": 28274.689453125,
+          "sample_spread_pct": 12.331589698791504,
+          "mean": 28165.40625,
+          "std": 1254.3797607421875,
+          "min": 25581.568359375,
+          "p90": 29718.529296875,
+          "count": 75,
+          "samples_us": [
+            29646.85,
+            29201.41,
+            29989.89,
+            29279.23,
+            29173.76,
+            28960.77,
+            28784.64,
+            29347.84,
+            28630.02,
+            28064.77,
+            28745.73,
+            27897.86,
+            28276.73,
+            27326.46,
+            28058.62,
+            28157.95,
+            28118.02,
+            27994.11,
+            28644.35,
+            29053.95,
+            28454.91,
+            28416.0,
+            27972.61,
+            28213.25,
+            28101.63,
+            27836.42,
+            28509.18,
+            30300.16,
+            29033.47,
+            29192.19,
+            28479.49,
+            30471.17,
+            29726.72,
+            29706.24,
+            29672.45,
+            30332.93,
+            29597.7,
+            29890.56,
+            29883.39,
+            30905.34,
+            28239.87,
+            27741.18,
+            26479.62,
+            27333.63,
+            25933.82,
+            26275.84,
+            25597.95,
+            26701.82,
+            26003.46,
+            25602.05,
+            25581.57,
+            26185.73,
+            26081.28,
+            26185.73,
+            26003.46,
+            26570.75,
+            27709.44,
+            27488.26,
+            28291.07,
+            27852.8,
+            26890.24,
+            27274.24,
+            27322.37,
+            28810.24,
+            27317.25,
+            28274.69,
+            28548.1,
+            27467.78,
+            28013.57,
+            28277.76,
+            28730.37,
+            27975.68,
+            28698.62,
+            28360.71,
+            28535.81
+          ]
+        },
+        "profile": {
+          "summary": "trace/p63.rank0.kernels.json",
+          "span_us": 22024.22,
+          "busy_us": 22004.74,
+          "activities": 435,
+          "top_kernels": [
+            {
+              "name": "marlin::Marlin",
+              "us": 21222.81,
+              "pct": 91.83,
+              "calls": 144,
+              "example": "void marlin::Marlin<1125899906910725l, 1125899906843648l, 1125899906910725l, 1125899906910725l, 256, 4, 16, 4, false, 4, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int, int, int, int, int*, bool, bool, bool, int)"
+            },
+            {
+              "name": "flash::flash_fwd_splitkv_kernel",
+              "us": 684.72,
+              "pct": 2.96,
+              "calls": 36,
+              "example": "void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::half_t, Flash_kernel_traits<128, 64, 128, 4, cutlass::half_t> >, true, false, false, false, true, false, false, false>(flash::Flash_fwd_params)"
+            },
+            {
+              "name": "vllm::act_and_mul_kernel",
+              "us": 349.15,
+              "pct": 1.51,
+              "calls": 36,
+              "example": "void vllm::act_and_mul_kernel<c10::Half, __half2, &(c10::Half vllm::silu_kernel<c10::Half>(c10::Half const&, float)), &(__half2 vllm::packed_silu_kernel<__half2>(__half2 const&, float)), true, true, false, false>(c10::Half*, c10::Half const*, int, float, float, float)"
+            },
+            {
+              "name": "vllm::fused_add_rms_norm_kernel",
+              "us": 328.95,
+              "pct": 1.42,
+              "calls": 72,
+              "example": "std::enable_if<(((8)>(0)))&&vllm::_typeConvert<c10::Half>::exists, void>::type vllm::fused_add_rms_norm_kernel<c10::Half, 8, true>(c10::Half*, long, c10::Half*, c10::Half const*, float, int, int, long)"
+            },
+            {
+              "name": "vllm::rms_norm_kernel",
+              "us": 292.23,
+              "pct": 1.26,
+              "calls": 73,
+              "example": "void vllm::rms_norm_kernel<c10::Half, 8, 2, true>(c10::Half*, c10::Half const*, long, long, long, long, long, c10::Half const*, long, float, int, int)"
+            },
+            {
+              "name": "vllm::rotary_embedding_kernel",
+              "us": 141.17,
+              "pct": 0.61,
+              "calls": 36,
+              "example": "void vllm::rotary_embedding_kernel<c10::Half, c10::Half, true>(long const*, c10::Half*, c10::Half*, c10::Half const*, int, long, long, long, int, int, int, long, bool)"
+            },
+            {
+              "name": "vllm::reshape_and_cache_flash_kernel",
+              "us": 87.65,
+              "pct": 0.38,
+              "calls": 36,
+              "example": "void vllm::reshape_and_cache_flash_kernel<unsigned short, unsigned short, (vllm::Fp8KVCacheDataType)0>(unsigned short const*, unsigned short const*, unsigned short*, unsigned short*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)"
+            },
+            {
+              "name": "at::native::vectorized_gather_kernel",
+              "us": 3.48,
+              "pct": 0.02,
+              "calls": 1,
+              "example": "void at::native::vectorized_gather_kernel<16, long>(char*, char*, long*, int, long, long, long, long, bool)"
+            },
+            {
+              "name": "at::native::unrolled_elementwise_kernel",
+              "us": 1.36,
+              "pct": 0.01,
+              "calls": 1,
+              "example": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#4}::operator()() const::{lambda(long)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned in"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "case": "p64",
+    "requests": [
+      {
+        "query_len": 64,
+        "kv_len": 64,
+        "num_draft_tokens": 0,
+        "chunked": false
+      }
+    ],
+    "median_us": 27715.390625,
+    "ranks": [
+      {
+        "num_tokens": 64,
+        "kv_blocks": 2,
+        "routing": "real",
+        "num_local_tokens": 64,
+        "num_tokens_after_padding": 64,
+        "batch_order": [
+          "bench-0"
+        ],
+        "timing_scope": "target_only",
+        "eager_repeat": {
+          "max_abs": 0.0,
+          "relative_rms": 0.0
+        },
+        "graph_vs_eager": {
+          "max_abs": 0.0,
+          "relative_rms": 0.0
+        },
+        "graph_deterministic": true,
+        "finite": true,
+        "state_reset_bytes": 9437184,
+        "latency_us": {
+          "timer": "graph_events",
+          "median": 27715.390625,
+          "sample_spread_pct": 5.049152851104736,
+          "mean": 27847.298828125,
+          "std": 852.209228515625,
+          "min": 26402.142578125,
+          "p90": 29019.533203125,
+          "count": 75,
+          "samples_us": [
+            28284.29,
+            28478.18,
+            27248.13,
+            27870.11,
+            27434.21,
+            27715.39,
+            27296.9,
+            27624.1,
+            27744.51,
+            27273.18,
+            27172.73,
+            28352.67,
+            26939.14,
+            28328.0,
+            27728.29,
+            27402.4,
+            27713.95,
+            26633.22,
+            28282.72,
+            28922.5,
+            27280.74,
+            27736.64,
+            28831.3,
+            28622.46,
+            28400.99,
+            29392.35,
+            28212.8,
+            29407.65,
+            28691.74,
+            28852.38,
+            27552.26,
+            28857.22,
+            29278.66,
+            28028.93,
+            27338.75,
+            29364.61,
+            27036.67,
+            27479.62,
+            27994.37,
+            26732.74,
+            27687.74,
+            27040.64,
+            27082.27,
+            27327.39,
+            27107.81,
+            26810.88,
+            26694.11,
+            27281.47,
+            26429.31,
+            26593.63,
+            27001.6,
+            26663.36,
+            27078.5,
+            26460.8,
+            27644.67,
+            26402.14,
+            27238.53,
+            27037.92,
+            29084.22,
+            30133.5,
+            29300.99,
+            29270.53,
+            28620.03,
+            28799.55,
+            28073.21,
+            27985.98,
+            28326.05,
+            28636.58,
+            27384.99,
+            28151.17,
+            28684.61,
+            27949.47,
+            27298.75,
+            28263.2,
+            27464.19
+          ]
+        },
+        "profile": {
+          "summary": "trace/p64.rank0.kernels.json",
+          "span_us": 26612.47,
+          "busy_us": 26587.32,
+          "activities": 435,
+          "top_kernels": [
+            {
+              "name": "marlin::Marlin",
+              "us": 24683.21,
+              "pct": 91.98,
+              "calls": 144,
+              "example": "void marlin::Marlin<1125899906910725l, 1125899906843648l, 1125899906910725l, 1125899906910725l, 256, 4, 16, 4, false, 4, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int, int, int, int, int*, bool, bool, bool, int)"
+            },
+            {
+              "name": "flash::flash_fwd_splitkv_kernel",
+              "us": 710.44,
+              "pct": 2.65,
+              "calls": 36,
+              "example": "void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::half_t, Flash_kernel_traits<128, 64, 128, 4, cutlass::half_t> >, true, false, false, false, true, false, false, false>(flash::Flash_fwd_params)"
+            },
+            {
+              "name": "vllm::fused_add_rms_norm_kernel",
+              "us": 451.19,
+              "pct": 1.68,
+              "calls": 72,
+              "example": "std::enable_if<(((8)>(0)))&&vllm::_typeConvert<c10::Half>::exists, void>::type vllm::fused_add_rms_norm_kernel<c10::Half, 8, true>(c10::Half*, long, c10::Half*, c10::Half const*, float, int, int, long)"
+            },
+            {
+              "name": "vllm::act_and_mul_kernel",
+              "us": 392.52,
+              "pct": 1.46,
+              "calls": 36,
+              "example": "void vllm::act_and_mul_kernel<c10::Half, __half2, &(c10::Half vllm::silu_kernel<c10::Half>(c10::Half const&, float)), &(__half2 vllm::packed_silu_kernel<__half2>(__half2 const&, float)), true, true, false, false>(c10::Half*, c10::Half const*, int, float, float, float)"
+            },
+            {
+              "name": "vllm::rms_norm_kernel",
+              "us": 335.65,
+              "pct": 1.25,
+              "calls": 73,
+              "example": "void vllm::rms_norm_kernel<c10::Half, 8, 2, true>(c10::Half*, c10::Half const*, long, long, long, long, long, c10::Half const*, long, float, int, int)"
+            },
+            {
+              "name": "vllm::rotary_embedding_kernel",
+              "us": 159.53,
+              "pct": 0.59,
+              "calls": 36,
+              "example": "void vllm::rotary_embedding_kernel<c10::Half, c10::Half, true>(long const*, c10::Half*, c10::Half*, c10::Half const*, int, long, long, long, int, int, int, long, bool)"
+            },
+            {
+              "name": "vllm::reshape_and_cache_flash_kernel",
+              "us": 99.53,
+              "pct": 0.37,
+              "calls": 36,
+              "example": "void vllm::reshape_and_cache_flash_kernel<unsigned short, unsigned short, (vllm::Fp8KVCacheDataType)0>(unsigned short const*, unsigned short const*, unsigned short*, unsigned short*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)"
+            },
+            {
+              "name": "at::native::vectorized_gather_kernel",
+              "us": 3.23,
+              "pct": 0.01,
+              "calls": 1,
+              "example": "void at::native::vectorized_gather_kernel<16, long>(char*, char*, long*, int, long, long, long, long, bool)"
+            },
+            {
+              "name": "at::native::unrolled_elementwise_kernel",
+              "us": 1.51,
+              "pct": 0.01,
+              "calls": 1,
+              "example": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#4}::operator()() const::{lambda(long)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned in"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "case": "p65",
+    "requests": [
+      {
+        "query_len": 65,
+        "kv_len": 65,
+        "num_draft_tokens": 0,
+        "chunked": false
+      }
+    ],
+    "median_us": 32777.79296875,
+    "ranks": [
+      {
+        "num_tokens": 65,
+        "kv_blocks": 3,
+        "routing": "real",
+        "num_local_tokens": 65,
+        "num_tokens_after_padding": 65,
+        "batch_order": [
+          "bench-0"
+        ],
+        "timing_scope": "target_only",
+        "eager_repeat": {
+          "max_abs": 0.0,
+          "relative_rms": 0.0
+        },
+        "graph_vs_eager": {
+          "max_abs": 0.0,
+          "relative_rms": 0.0
+        },
+        "graph_deterministic": true,
+        "finite": true,
+        "state_reset_bytes": 18874368,
+        "latency_us": {
+          "timer": "graph_events",
+          "median": 32777.79296875,
+          "sample_spread_pct": 11.601705551147461,
+          "mean": 33230.3984375,
+          "std": 1550.9530029296875,
+          "min": 30381.759765625,
+          "p90": 35169.65234375,
+          "count": 75,
+          "samples_us": [
+            35611.61,
+            34731.9,
+            35119.17,
+            35159.65,
+            34263.61,
+            36166.37,
+            34425.57,
+            36256.32,
+            34754.81,
+            35413.54,
+            35393.31,
+            35176.32,
+            34849.79,
+            34696.8,
+            36625.47,
+            34865.31,
+            34971.45,
+            35088.32,
+            34164.13,
+            34773.21,
+            35101.57,
+            34648.16,
+            35227.59,
+            34948.89,
+            34194.05,
+            34422.11,
+            33951.42,
+            34271.74,
+            34287.94,
+            33975.68,
+            33440.25,
+            32655.14,
+            32956.7,
+            32700.61,
+            33268.45,
+            32777.79,
+            32421.7,
+            33331.3,
+            32666.82,
+            31844.06,
+            33909.66,
+            31556.0,
+            32337.6,
+            32446.75,
+            32060.64,
+            32425.66,
+            32481.63,
+            32481.22,
+            31816.22,
+            31564.57,
+            31629.12,
+            32444.96,
+            31591.46,
+            32277.34,
+            32267.68,
+            31949.73,
+            33038.56,
+            31766.11,
+            32881.02,
+            31336.61,
+            31956.26,
+            31619.65,
+            31356.87,
+            32241.98,
+            31295.39,
+            31896.96,
+            30954.53,
+            31153.15,
+            31998.85,
+            32597.98,
+            30870.94,
+            30381.76,
+            31226.75,
+            30682.53,
+            32185.15
+          ]
+        },
+        "profile": {
+          "summary": "trace/p65.rank0.kernels.json",
+          "span_us": 30762.45,
+          "busy_us": 30736.21,
+          "activities": 579,
+          "top_kernels": [
+            {
+              "name": "marlin::Marlin",
+              "us": 28170.39,
+              "pct": 92.8,
+              "calls": 288,
+              "example": "void marlin::Marlin<1125899906910725l, 1125899906843648l, 1125899906910725l, 1125899906910725l, 256, 4, 16, 4, false, 4, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int, int, int, int, int*, bool, bool, bool, int)"
+            },
+            {
+              "name": "flash::flash_fwd_splitkv_kernel",
+              "us": 830.68,
+              "pct": 2.74,
+              "calls": 36,
+              "example": "void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::half_t, Flash_kernel_traits<128, 64, 128, 4, cutlass::half_t> >, true, false, false, false, true, false, false, false>(flash::Flash_fwd_params)"
+            },
+            {
+              "name": "vllm::rms_norm_kernel",
+              "us": 432.31,
+              "pct": 1.42,
+              "calls": 73,
+              "example": "void vllm::rms_norm_kernel<c10::Half, 8, 2, true>(c10::Half*, c10::Half const*, long, long, long, long, long, c10::Half const*, long, float, int, int)"
+            },
+            {
+              "name": "vllm::fused_add_rms_norm_kernel",
+              "us": 352.21,
+              "pct": 1.16,
+              "calls": 72,
+              "example": "std::enable_if<(((8)>(0)))&&vllm::_typeConvert<c10::Half>::exists, void>::type vllm::fused_add_rms_norm_kernel<c10::Half, 8, true>(c10::Half*, long, c10::Half*, c10::Half const*, float, int, int, long)"
+            },
+            {
+              "name": "vllm::act_and_mul_kernel",
+              "us": 320.57,
+              "pct": 1.06,
+              "calls": 36,
+              "example": "void vllm::act_and_mul_kernel<c10::Half, __half2, &(c10::Half vllm::silu_kernel<c10::Half>(c10::Half const&, float)), &(__half2 vllm::packed_silu_kernel<__half2>(__half2 const&, float)), true, true, false, false>(c10::Half*, c10::Half const*, int, float, float, float)"
+            },
+            {
+              "name": "vllm::rotary_embedding_kernel",
+              "us": 151.68,
+              "pct": 0.5,
+              "calls": 36,
+              "example": "void vllm::rotary_embedding_kernel<c10::Half, c10::Half, true>(long const*, c10::Half*, c10::Half*, c10::Half const*, int, long, long, long, int, int, int, long, bool)"
+            },
+            {
+              "name": "vllm::reshape_and_cache_flash_kernel",
+              "us": 94.82,
+              "pct": 0.31,
+              "calls": 36,
+              "example": "void vllm::reshape_and_cache_flash_kernel<unsigned short, unsigned short, (vllm::Fp8KVCacheDataType)0>(unsigned short const*, unsigned short const*, unsigned short*, unsigned short*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)"
+            },
+            {
+              "name": "at::native::vectorized_gather_kernel",
+              "us": 3.53,
+              "pct": 0.01,
+              "calls": 1,
+              "example": "void at::native::vectorized_gather_kernel<16, long>(char*, char*, long*, int, long, long, long, long, bool)"
+            },
+            {
+              "name": "at::native::unrolled_elementwise_kernel",
+              "us": 1.45,
+              "pct": 0.0,
+              "calls": 1,
+              "example": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#4}::operator()() const::{lambda(long)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned in"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "case": "p127",
+    "requests": [
+      {
+        "query_len": 127,
+        "kv_len": 127,
+        "num_draft_tokens": 0,
+        "chunked": false
+      }
+    ],
+    "median_us": 50199.296875,
+    "ranks": [
+      {
+        "num_tokens": 127,
+        "kv_blocks": 3,
+        "routing": "real",
+        "num_local_tokens": 127,
+        "num_tokens_after_padding": 127,
+        "batch_order": [
+          "bench-0"
+        ],
+        "timing_scope": "target_only",
+        "eager_repeat": {
+          "max_abs": 0.0,
+          "relative_rms": 0.0
+        },
+        "graph_vs_eager": {
+          "max_abs": 0.0,
+          "relative_rms": 0.0
+        },
+        "graph_deterministic": true,
+        "finite": true,
+        "state_reset_bytes": 18874368,
+        "latency_us": {
+          "timer": "graph_events",
+          "median": 50199.296875,
+          "sample_spread_pct": 14.384773254394531,
+          "mean": 51298.0078125,
+          "std": 3607.15869140625,
+          "min": 46240.9296875,
+          "p90": 56692.9609375,
+          "count": 75,
+          "samples_us": [
+            58080.38,
+            54369.06,
+            54263.45,
+            55256.39,
+            54295.17,
+            52458.46,
+            55201.38,
+            53575.97,
+            52391.17,
+            52853.89,
+            54973.89,
+            56520.64,
+            60623.52,
+            60440.8,
+            57471.75,
+            58901.86,
+            57191.68,
+            57049.7,
+            54768.35,
+            52686.56,
+            51399.49,
+            52097.31,
+            52003.81,
+            50290.37,
+            49801.12,
+            49938.5,
+            50199.3,
+            49995.26,
+            49018.62,
+            50058.95,
+            48703.23,
+            49494.24,
+            51049.31,
+            48535.23,
+            48820.77,
+            51848.89,
+            56807.84,
+            53993.66,
+            53064.09,
+            49954.59,
+            52518.34,
+            48599.01,
+            49168.99,
+            47881.41,
+            47172.51,
+            48742.82,
+            47302.5,
+            48376.71,
+            47377.73,
+            47845.09,
+            47848.25,
+            48233.6,
+            49147.97,
+            47019.07,
+            55358.59,
+            53570.62,
+            52722.98,
+            51096.9,
+            47548.58,
+            47910.4,
+            48613.95,
+            53642.21,
+            54409.34,
+            52539.52,
+            50007.3,
+            47472.83,
+            46552.8,
+            48432.0,
+            46706.18,
+            47752.83,
+            47166.78,
+            46240.93,
+            46942.75,
+            48186.18,
+            46794.02
+          ]
+        },
+        "profile": {
+          "summary": "trace/p127.rank0.kernels.json",
+          "span_us": 46501.83,
+          "busy_us": 46484.14,
+          "activities": 579,
+          "top_kernels": [
+            {
+              "name": "marlin::Marlin",
+              "us": 43362.14,
+              "pct": 93.12,
+              "calls": 288,
+              "example": "void marlin::Marlin<1125899906910725l, 1125899906843648l, 1125899906910725l, 1125899906910725l, 256, 4, 16, 4, false, 4, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int, int, int, int, int*, bool, bool, bool, int)"
+            },
+            {
+              "name": "flash::flash_fwd_splitkv_kernel",
+              "us": 922.13,
+              "pct": 1.98,
+              "calls": 36,
+              "example": "void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::half_t, Flash_kernel_traits<128, 64, 128, 4, cutlass::half_t> >, true, false, false, false, true, false, false, false>(flash::Flash_fwd_params)"
+            },
+            {
+              "name": "vllm::act_and_mul_kernel",
+              "us": 728.76,
+              "pct": 1.57,
+              "calls": 36,
+              "example": "void vllm::act_and_mul_kernel<c10::Half, __half2, &(c10::Half vllm::silu_kernel<c10::Half>(c10::Half const&, float)), &(__half2 vllm::packed_silu_kernel<__half2>(__half2 const&, float)), true, true, false, false>(c10::Half*, c10::Half const*, int, float, float, float)"
+            },
+            {
+              "name": "vllm::fused_add_rms_norm_kernel",
+              "us": 660.57,
+              "pct": 1.42,
+              "calls": 72,
+              "example": "std::enable_if<(((8)>(0)))&&vllm::_typeConvert<c10::Half>::exists, void>::type vllm::fused_add_rms_norm_kernel<c10::Half, 8, true>(c10::Half*, long, c10::Half*, c10::Half const*, float, int, int, long)"
+            },
+            {
+              "name": "vllm::rms_norm_kernel",
+              "us": 487.15,
+              "pct": 1.05,
+              "calls": 73,
+              "example": "void vllm::rms_norm_kernel<c10::Half, 8, 2, true>(c10::Half*, c10::Half const*, long, long, long, long, long, c10::Half const*, long, float, int, int)"
+            },
+            {
+              "name": "vllm::rotary_embedding_kernel",
+              "us": 253.51,
+              "pct": 0.54,
+              "calls": 36,
+              "example": "void vllm::rotary_embedding_kernel<c10::Half, c10::Half, true>(long const*, c10::Half*, c10::Half*, c10::Half const*, int, long, long, long, int, int, int, long, bool)"
+            },
+            {
+              "name": "vllm::reshape_and_cache_flash_kernel",
+              "us": 144.25,
+              "pct": 0.31,
+              "calls": 36,
+              "example": "void vllm::reshape_and_cache_flash_kernel<unsigned short, unsigned short, (vllm::Fp8KVCacheDataType)0>(unsigned short const*, unsigned short const*, unsigned short*, unsigned short*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)"
+            },
+            {
+              "name": "at::native::vectorized_gather_kernel",
+              "us": 6.17,
+              "pct": 0.01,
+              "calls": 1,
+              "example": "void at::native::vectorized_gather_kernel<16, long>(char*, char*, long*, int, long, long, long, long, bool)"
+            },
+            {
+              "name": "at::native::unrolled_elementwise_kernel",
+              "us": 1.49,
+              "pct": 0.0,
+              "calls": 1,
+              "example": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#4}::operator()() const::{lambda(long)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned in"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "case": "p128",
+    "requests": [
+      {
+        "query_len": 128,
+        "kv_len": 128,
+        "num_draft_tokens": 0,
+        "chunked": false
+      }
+    ],
+    "median_us": 53305.6640625,
+    "ranks": [
+      {
+        "num_tokens": 128,
+        "kv_blocks": 3,
+        "routing": "real",
+        "num_local_tokens": 128,
+        "num_tokens_after_padding": 128,
+        "batch_order": [
+          "bench-0"
+        ],
+        "timing_scope": "target_only",
+        "eager_repeat": {
+          "max_abs": 0.0,
+          "relative_rms": 0.0
+        },
+        "graph_vs_eager": {
+          "max_abs": 0.0,
+          "relative_rms": 0.0
+        },
+        "graph_deterministic": true,
+        "finite": true,
+        "state_reset_bytes": 18874368,
+        "latency_us": {
+          "timer": "graph_events",
+          "median": 53305.6640625,
+          "sample_spread_pct": 13.432459831237793,
+          "mean": 53604.671875,
+          "std": 3536.931640625,
+          "min": 47359.90625,
+          "p90": 57771.73828125,
+          "count": 75,
+          "samples_us": [
+            55250.66,
+            54402.43,
+            55419.33,
+            52965.34,
+            53490.59,
+            60995.3,
+            60517.18,
+            63140.48,
+            57397.41,
+            57883.2,
+            56608.13,
+            54372.0,
+            53305.66,
+            54201.18,
+            59916.29,
+            58473.63,
+            56836.89,
+            52837.18,
+            53144.38,
+            52724.2,
+            55998.4,
+            52920.51,
+            54832.86,
+            56514.62,
+            57574.14,
+            57242.3,
+            55982.08,
+            55895.04,
+            59579.58,
+            57604.55,
+            56893.41,
+            57592.51,
+            58811.59,
+            56308.35,
+            56146.82,
+            57310.21,
+            54778.59,
+            54234.69,
+            53762.66,
+            54381.95,
+            51607.01,
+            53802.46,
+            51697.25,
+            52547.65,
+            50505.57,
+            51170.66,
+            49750.88,
+            52795.87,
+            52800.22,
+            53407.04,
+            54122.69,
+            50166.3,
+            50596.93,
+            53092.93,
+            52631.59,
+            51605.54,
+            51785.89,
+            51587.27,
+            51818.08,
+            49115.55,
+            51130.46,
+            48477.98,
+            50537.92,
+            50065.35,
+            50224.0,
+            48036.73,
+            49239.55,
+            47359.91,
+            49762.4,
+            47836.86,
+            48174.95,
+            49104.45,
+            48838.14,
+            48252.36,
+            48455.48
+          ]
+        },
+        "profile": {
+          "summary": "trace/p128.rank0.kernels.json",
+          "span_us": 47125.93,
+          "busy_us": 47105.88,
+          "activities": 435,
+          "top_kernels": [
+            {
+              "name": "marlin::Marlin",
+              "us": 43548.25,
+              "pct": 93.35,
+              "calls": 144,
+              "example": "void marlin::Marlin<1125899906910725l, 1125899906843648l, 1125899906910725l, 1125899906910725l, 256, 4, 16, 4, false, 4, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int, int, int, int, int*, bool, bool, bool, int)"
+            },
+            {
+              "name": "flash::flash_fwd_splitkv_kernel",
+              "us": 969.9,
+              "pct": 2.08,
+              "calls": 36,
+              "example": "void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::half_t, Flash_kernel_traits<128, 64, 128, 4, cutlass::half_t> >, true, false, false, false, true, false, false, false>(flash::Flash_fwd_params)"
+            },
+            {
+              "name": "vllm::fused_add_rms_norm_kernel",
+              "us": 609.15,
+              "pct": 1.31,
+              "calls": 72,
+              "example": "std::enable_if<(((8)>(0)))&&vllm::_typeConvert<c10::Half>::exists, void>::type vllm::fused_add_rms_norm_kernel<c10::Half, 8, true>(c10::Half*, long, c10::Half*, c10::Half const*, float, int, int, long)"
+            },
+            {
+              "name": "vllm::act_and_mul_kernel",
+              "us": 587.93,
+              "pct": 1.26,
+              "calls": 36,
+              "example": "void vllm::act_and_mul_kernel<c10::Half, __half2, &(c10::Half vllm::silu_kernel<c10::Half>(c10::Half const&, float)), &(__half2 vllm::packed_silu_kernel<__half2>(__half2 const&, float)), true, true, false, false>(c10::Half*, c10::Half const*, int, float, float, float)"
+            },
+            {
+              "name": "vllm::rms_norm_kernel",
+              "us": 511.86,
+              "pct": 1.1,
+              "calls": 73,
+              "example": "void vllm::rms_norm_kernel<c10::Half, 8, 2, true>(c10::Half*, c10::Half const*, long, long, long, long, long, c10::Half const*, long, float, int, int)"
+            },
+            {
+              "name": "vllm::rotary_embedding_kernel",
+              "us": 263.8,
+              "pct": 0.57,
+              "calls": 36,
+              "example": "void vllm::rotary_embedding_kernel<c10::Half, c10::Half, true>(long const*, c10::Half*, c10::Half*, c10::Half const*, int, long, long, long, int, int, int, long, bool)"
+            },
+            {
+              "name": "vllm::reshape_and_cache_flash_kernel",
+              "us": 150.08,
+              "pct": 0.32,
+              "calls": 36,
+              "example": "void vllm::reshape_and_cache_flash_kernel<unsigned short, unsigned short, (vllm::Fp8KVCacheDataType)0>(unsigned short const*, unsigned short const*, unsigned short*, unsigned short*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)"
+            },
+            {
+              "name": "at::native::vectorized_gather_kernel",
+              "us": 6.45,
+              "pct": 0.01,
+              "calls": 1,
+              "example": "void at::native::vectorized_gather_kernel<16, long>(char*, char*, long*, int, long, long, long, long, bool)"
+            },
+            {
+              "name": "at::native::unrolled_elementwise_kernel",
+              "us": 1.59,
+              "pct": 0.0,
+              "calls": 1,
+              "example": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#4}::operator()() const::{lambda(long)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned in"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "case": "p129",
+    "requests": [
+      {
+        "query_len": 129,
+        "kv_len": 129,
+        "num_draft_tokens": 0,
+        "chunked": false
+      }
+    ],
+    "median_us": 55788.54296875,
+    "ranks": [
+      {
+        "num_tokens": 129,
+        "kv_blocks": 4,
+        "routing": "real",
+        "num_local_tokens": 129,
+        "num_tokens_after_padding": 129,
+        "batch_order": [
+          "bench-0"
+        ],
+        "timing_scope": "target_only",
+        "eager_repeat": {
+          "max_abs": 0.0,
+          "relative_rms": 0.0
+        },
+        "graph_vs_eager": {
+          "max_abs": 0.0,
+          "relative_rms": 0.0
+        },
+        "graph_deterministic": true,
+        "finite": true,
+        "state_reset_bytes": 28311552,
+        "latency_us": {
+          "timer": "graph_events",
+          "median": 55788.54296875,
+          "sample_spread_pct": 18.09943389892578,
+          "mean": 56957.0859375,
+          "std": 3834.044677734375,
+          "min": 51651.48828125,
+          "p90": 62996.22265625,
+          "count": 75,
+          "samples_us": [
+            63733.38,
+            64504.29,
+            65041.86,
+            64800.84,
+            63072.13,
+            62882.37,
+            61291.75,
+            61184.45,
+            64664.73,
+            63586.62,
+            63344.99,
+            61088.74,
+            59925.92,
+            59943.87,
+            59889.63,
+            60137.76,
+            59142.02,
+            56954.5,
+            59256.19,
+            56909.41,
+            58443.59,
+            59504.32,
+            58461.38,
+            58276.12,
+            58259.14,
+            61964.51,
+            60018.88,
+            62781.89,
+            60737.02,
+            59075.29,
+            60162.37,
+            58263.87,
+            57947.23,
+            56866.78,
+            55788.54,
+            56100.73,
+            54204.67,
+            53475.9,
+            55504.8,
+            55206.5,
+            54542.72,
+            55944.55,
+            56602.46,
+            55284.58,
+            52975.2,
+            54179.43,
+            54914.69,
+            54526.43,
+            54616.74,
+            53699.59,
+            53122.66,
+            53857.21,
+            54342.3,
+            54778.85,
+            53091.17,
+            53863.55,
+            53244.73,
+            52331.17,
+            52961.05,
+            53362.53,
+            52974.72,
+            53098.91,
+            53545.86,
+            51651.49,
+            54005.86,
+            54467.58,
+            52903.42,
+            55297.02,
+            52940.77,
+            53050.08,
+            53536.64,
+            52202.18,
+            52313.95,
+            52397.18,
+            52755.45
+          ]
+        },
+        "profile": {
+          "summary": "trace/p129.rank0.kernels.json",
+          "span_us": 52371.42,
+          "busy_us": 52190.39,
+          "activities": 579,
+          "top_kernels": [
+            {
+              "name": "marlin::Marlin",
+              "us": 48205.11,
+              "pct": 92.33,
+              "calls": 288,
+              "example": "void marlin::Marlin<1125899906910725l, 1125899906843648l, 1125899906910725l, 1125899906910725l, 256, 4, 16, 4, false, 4, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int, int, int, int, int*, bool, bool, bool, int)"
+            },
+            {
+              "name": "flash::flash_fwd_splitkv_kernel",
+              "us": 1653.57,
+              "pct": 3.17,
+              "calls": 36,
+              "example": "void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::half_t, Flash_kernel_traits<128, 64, 128, 4, cutlass::half_t> >, true, false, false, false, true, false, false, false>(flash::Flash_fwd_params)"
+            },
+            {
+              "name": "vllm::act_and_mul_kernel",
+              "us": 833.22,
+              "pct": 1.6,
+              "calls": 36,
+              "example": "void vllm::act_and_mul_kernel<c10::Half, __half2, &(c10::Half vllm::silu_kernel<c10::Half>(c10::Half const&, float)), &(__half2 vllm::packed_silu_kernel<__half2>(__half2 const&, float)), true, true, false, false>(c10::Half*, c10::Half const*, int, float, float, float)"
+            },
+            {
+              "name": "vllm::fused_add_rms_norm_kernel",
+              "us": 599.93,
+              "pct": 1.15,
+              "calls": 72,
+              "example": "std::enable_if<(((8)>(0)))&&vllm::_typeConvert<c10::Half>::exists, void>::type vllm::fused_add_rms_norm_kernel<c10::Half, 8, true>(c10::Half*, long, c10::Half*, c10::Half const*, float, int, int, long)"
+            },
+            {
+              "name": "vllm::rms_norm_kernel",
+              "us": 500.2,
+              "pct": 0.96,
+              "calls": 73,
+              "example": "void vllm::rms_norm_kernel<c10::Half, 8, 2, true>(c10::Half*, c10::Half const*, long, long, long, long, long, c10::Half const*, long, float, int, int)"
+            },
+            {
+              "name": "vllm::rotary_embedding_kernel",
+              "us": 258.65,
+              "pct": 0.5,
+              "calls": 36,
+              "example": "void vllm::rotary_embedding_kernel<c10::Half, c10::Half, true>(long const*, c10::Half*, c10::Half*, c10::Half const*, int, long, long, long, int, int, int, long, bool)"
+            },
+            {
+              "name": "vllm::reshape_and_cache_flash_kernel",
+              "us": 148.73,
+              "pct": 0.28,
+              "calls": 36,
+              "example": "void vllm::reshape_and_cache_flash_kernel<unsigned short, unsigned short, (vllm::Fp8KVCacheDataType)0>(unsigned short const*, unsigned short const*, unsigned short*, unsigned short*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)"
+            },
+            {
+              "name": "at::native::vectorized_gather_kernel",
+              "us": 6.01,
+              "pct": 0.01,
+              "calls": 1,
+              "example": "void at::native::vectorized_gather_kernel<16, long>(char*, char*, long*, int, long, long, long, long, bool)"
+            },
+            {
+              "name": "at::native::unrolled_elementwise_kernel",
+              "us": 1.85,
+              "pct": 0.0,
+              "calls": 1,
+              "example": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#4}::operator()() const::{lambda(long)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned in"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "case": "p512",
+    "requests": [
+      {
+        "query_len": 512,
+        "kv_len": 512,
+        "num_draft_tokens": 0,
+        "chunked": false
+      }
+    ],
+    "median_us": 169966.484375,
+    "ranks": [
+      {
+        "num_tokens": 512,
+        "kv_blocks": 9,
+        "routing": "real",
+        "num_local_tokens": 512,
+        "num_tokens_after_padding": 512,
+        "batch_order": [
+          "bench-0"
+        ],
+        "timing_scope": "target_only",
+        "eager_repeat": {
+          "max_abs": 0.0,
+          "relative_rms": 0.0
+        },
+        "graph_vs_eager": {
+          "max_abs": 0.0,
+          "relative_rms": 0.0
+        },
+        "graph_deterministic": true,
+        "finite": true,
+        "state_reset_bytes": 75497472,
+        "latency_us": {
+          "timer": "graph_events",
+          "median": 169966.484375,
+          "sample_spread_pct": 6.478133678436279,
+          "mean": 171366.28125,
+          "std": 4260.38330078125,
+          "min": 165471.125,
+          "p90": 178537.0,
+          "count": 75,
+          "samples_us": [
+            184521.28,
+            185009.59,
+            181886.81,
+            181290.27,
+            181337.25,
+            179327.72,
+            179677.34,
+            180082.53,
+            175220.5,
+            177350.94,
+            176698.02,
+            174864.64,
+            173198.56,
+            174249.61,
+            171826.88,
+            173418.56,
+            174198.22,
+            172906.62,
+            172582.92,
+            172806.05,
+            172828.0,
+            169758.94,
+            170947.42,
+            171224.17,
+            170297.09,
+            169564.7,
+            172055.2,
+            170308.64,
+            171242.52,
+            171394.05,
+            169834.62,
+            167496.03,
+            168870.78,
+            168913.73,
+            169113.11,
+            167309.44,
+            167564.45,
+            168994.75,
+            167424.11,
+            167576.19,
+            166915.94,
+            168317.06,
+            170880.03,
+            168660.8,
+            167227.84,
+            166984.58,
+            165471.12,
+            168005.52,
+            169169.72,
+            169415.77,
+            168997.81,
+            169902.84,
+            170258.23,
+            170038.06,
+            172205.98,
+            170684.36,
+            168003.64,
+            168522.95,
+            166838.66,
+            168875.69,
+            168889.98,
+            167273.25,
+            169984.55,
+            170241.83,
+            169289.59,
+            169964.64,
+            169966.48,
+            169939.94,
+            170207.97,
+            169893.75,
+            168556.38,
+            168683.72,
+            168890.25,
+            170973.92,
+            169166.48
+          ]
+        },
+        "profile": {
+          "summary": "trace/p512.rank0.kernels.json",
+          "span_us": 168981.14,
+          "busy_us": 168952.32,
+          "activities": 435,
+          "top_kernels": [
+            {
+              "name": "marlin::Marlin",
+              "us": 155175.9,
+              "pct": 91.85,
+              "calls": 144,
+              "example": "void marlin::Marlin<1125899906910725l, 1125899906843648l, 1125899906910725l, 1125899906910725l, 256, 4, 16, 4, false, 4, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int, int, int, int, int*, bool, bool, bool, int)"
+            },
+            {
+              "name": "flash::flash_fwd_splitkv_kernel",
+              "us": 5758.77,
+              "pct": 3.41,
+              "calls": 36,
+              "example": "void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::half_t, Flash_kernel_traits<128, 64, 128, 4, cutlass::half_t> >, true, false, false, false, true, false, false, false>(flash::Flash_fwd_params)"
+            },
+            {
+              "name": "vllm::act_and_mul_kernel",
+              "us": 3901.94,
+              "pct": 2.31,
+              "calls": 36,
+              "example": "void vllm::act_and_mul_kernel<c10::Half, __half2, &(c10::Half vllm::silu_kernel<c10::Half>(c10::Half const&, float)), &(__half2 vllm::packed_silu_kernel<__half2>(__half2 const&, float)), true, true, false, false>(c10::Half*, c10::Half const*, int, float, float, float)"
+            },
+            {
+              "name": "vllm::rms_norm_kernel",
+              "us": 1455.44,
+              "pct": 0.86,
+              "calls": 73,
+              "example": "void vllm::rms_norm_kernel<c10::Half, 8, 2, true>(c10::Half*, c10::Half const*, long, long, long, long, long, c10::Half const*, long, float, int, int)"
+            },
+            {
+              "name": "vllm::fused_add_rms_norm_kernel",
+              "us": 1407.63,
+              "pct": 0.83,
+              "calls": 72,
+              "example": "std::enable_if<(((8)>(0)))&&vllm::_typeConvert<c10::Half>::exists, void>::type vllm::fused_add_rms_norm_kernel<c10::Half, 8, true>(c10::Half*, long, c10::Half*, c10::Half const*, float, int, int, long)"
+            },
+            {
+              "name": "vllm::rotary_embedding_kernel",
+              "us": 816.85,
+              "pct": 0.48,
+              "calls": 36,
+              "example": "void vllm::rotary_embedding_kernel<c10::Half, c10::Half, true>(long const*, c10::Half*, c10::Half*, c10::Half const*, int, long, long, long, int, int, int, long, bool)"
+            },
+            {
+              "name": "vllm::reshape_and_cache_flash_kernel",
+              "us": 406.72,
+              "pct": 0.24,
+              "calls": 36,
+              "example": "void vllm::reshape_and_cache_flash_kernel<unsigned short, unsigned short, (vllm::Fp8KVCacheDataType)0>(unsigned short const*, unsigned short const*, unsigned short*, unsigned short*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)"
+            },
+            {
+              "name": "at::native::vectorized_gather_kernel",
+              "us": 18.99,
+              "pct": 0.01,
+              "calls": 1,
+              "example": "void at::native::vectorized_gather_kernel<16, long>(char*, char*, long*, int, long, long, long, long, bool)"
+            },
+            {
+              "name": "at::native::unrolled_elementwise_kernel",
+              "us": 2.52,
+              "pct": 0.0,
+              "calls": 1,
+              "example": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#4}::operator()() const::{lambda(long)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned in"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "case": "p2048",
+    "requests": [
+      {
+        "query_len": 2048,
+        "kv_len": 2048,
+        "num_draft_tokens": 0,
+        "chunked": false
+      }
+    ],
+    "median_us": 728454.5625,
+    "ranks": [
+      {
+        "num_tokens": 2048,
+        "kv_blocks": 33,
+        "routing": "real",
+        "num_local_tokens": 2048,
+        "num_tokens_after_padding": 2048,
+        "batch_order": [
+          "bench-0"
+        ],
+        "timing_scope": "target_only",
+        "eager_repeat": {
+          "max_abs": 0.0,
+          "relative_rms": 0.0
+        },
+        "graph_vs_eager": {
+          "max_abs": 0.0,
+          "relative_rms": 0.0
+        },
+        "graph_deterministic": true,
+        "finite": true,
+        "state_reset_bytes": 301989888,
+        "latency_us": {
+          "timer": "graph_events",
+          "median": 728454.5625,
+          "sample_spread_pct": 4.186723232269287,
+          "mean": 730971.875,
+          "std": 14334.8564453125,
+          "min": 710633.9375,
+          "p90": 750311.375,
+          "count": 75,
+          "samples_us": [
+            718195.94,
+            720688.56,
+            727089.88,
+            734418.12,
+            736931.56,
+            735327.94,
+            744683.81,
+            768294.94,
+            764719.12,
+            758406.69,
+            756267.06,
+            762764.44,
+            747127.44,
+            749389.56,
+            750426.62,
+            745057.62,
+            746288.5,
+            749379.88,
+            733345.62,
+            729727.38,
+            729805.44,
+            735610.38,
+            740701.81,
+            734759.94,
+            729209.62,
+            730249.12,
+            728454.56,
+            740203.5,
+            739316.62,
+            729288.12,
+            729247.44,
+            734424.44,
+            741626.19,
+            752348.88,
+            750138.44,
+            751816.56,
+            744078.19,
+            741653.5,
+            748497.94,
+            739151.69,
+            733868.81,
+            720497.44,
+            712361.88,
+            717325.69,
+            717157.44,
+            712491.56,
+            719917.44,
+            714449.81,
+            710715.75,
+            716943.69,
+            711417.31,
+            715225.12,
+            720592.44,
+            720651.62,
+            720835.31,
+            717783.5,
+            710633.94,
+            718681.56,
+            714178.06,
+            716629.06,
+            727347.5,
+            718311.25,
+            720279.88,
+            725362.25,
+            718053.62,
+            725376.62,
+            724380.19,
+            718502.06,
+            728450.06,
+            727197.19,
+            725272.88,
+            724297.69,
+            718000.06,
+            714683.0,
+            715906.94
+          ]
+        },
+        "profile": {
+          "summary": "trace/p2048.rank0.kernels.json",
+          "span_us": 712993.9,
+          "busy_us": 712993.02,
+          "activities": 507,
+          "top_kernels": [
+            {
+              "name": "marlin::Marlin",
+              "us": 605791.41,
+              "pct": 84.87,
+              "calls": 216,
+              "example": "void marlin::Marlin<1125899906910725l, 1125899906843648l, 1125899906910725l, 1125899906910725l, 256, 4, 16, 4, false, 4, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int, int, int, int, int*, bool, bool, bool, int)"
+            },
+            {
+              "name": "flash::flash_fwd_splitkv_kernel",
+              "us": 66298.33,
+              "pct": 9.29,
+              "calls": 36,
+              "example": "void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::half_t, Flash_kernel_traits<128, 64, 128, 4, cutlass::half_t> >, true, false, false, false, true, false, false, false>(flash::Flash_fwd_params)"
+            },
+            {
+              "name": "vllm::act_and_mul_kernel",
+              "us": 18962.18,
+              "pct": 2.66,
+              "calls": 36,
+              "example": "void vllm::act_and_mul_kernel<c10::Half, __half2, &(c10::Half vllm::silu_kernel<c10::Half>(c10::Half const&, float)), &(__half2 vllm::packed_silu_kernel<__half2>(__half2 const&, float)), true, true, false, false>(c10::Half*, c10::Half const*, int, float, float, float)"
+            },
+            {
+              "name": "vllm::fused_add_rms_norm_kernel",
+              "us": 8277.83,
+              "pct": 1.16,
+              "calls": 72,
+              "example": "std::enable_if<(((8)>(0)))&&vllm::_typeConvert<c10::Half>::exists, void>::type vllm::fused_add_rms_norm_kernel<c10::Half, 8, true>(c10::Half*, long, c10::Half*, c10::Half const*, float, int, int, long)"
+            },
+            {
+              "name": "vllm::rms_norm_kernel",
+              "us": 7475.46,
+              "pct": 1.05,
+              "calls": 73,
+              "example": "void vllm::rms_norm_kernel<c10::Half, 8, 2, true>(c10::Half*, c10::Half const*, long, long, long, long, long, c10::Half const*, long, float, int, int)"
+            },
+            {
+              "name": "vllm::rotary_embedding_kernel",
+              "us": 4810.69,
+              "pct": 0.67,
+              "calls": 36,
+              "example": "void vllm::rotary_embedding_kernel<c10::Half, c10::Half, true>(long const*, c10::Half*, c10::Half*, c10::Half const*, int, long, long, long, int, int, int, long, bool)"
+            },
+            {
+              "name": "vllm::reshape_and_cache_flash_kernel",
+              "us": 2046.12,
+              "pct": 0.29,
+              "calls": 36,
+              "example": "void vllm::reshape_and_cache_flash_kernel<unsigned short, unsigned short, (vllm::Fp8KVCacheDataType)0>(unsigned short const*, unsigned short const*, unsigned short*, unsigned short*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)"
+            },
+            {
+              "name": "at::native::vectorized_gather_kernel",
+              "us": 101.26,
+              "pct": 0.01,
+              "calls": 1,
+              "example": "void at::native::vectorized_gather_kernel<16, long>(char*, char*, long*, int, long, long, long, long, bool)"
+            },
+            {
+              "name": "at::native::unrolled_elementwise_kernel",
+              "us": 2.54,
+              "pct": 0.0,
+              "calls": 1,
+              "example": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#4}::operator()() const::{lambda(long)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned in"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "case": "p3584",
+    "requests": [
+      {
+        "query_len": 3584,
+        "kv_len": 3584,
+        "num_draft_tokens": 0,
+        "chunked": false
+      }
+    ],
+    "median_us": 1703334.875,
+    "ranks": [
+      {
+        "num_tokens": 3584,
+        "kv_blocks": 57,
+        "routing": "real",
+        "num_local_tokens": 3584,
+        "num_tokens_after_padding": 3584,
+        "batch_order": [
+          "bench-0"
+        ],
+        "timing_scope": "target_only",
+        "eager_repeat": {
+          "max_abs": 0.0,
+          "relative_rms": 0.0
+        },
+        "graph_vs_eager": {
+          "max_abs": 0.0,
+          "relative_rms": 0.0
+        },
+        "graph_deterministic": true,
+        "finite": true,
+        "state_reset_bytes": 528482304,
+        "latency_us": {
+          "timer": "graph_events",
+          "median": 1703334.875,
+          "sample_spread_pct": 15.011515617370605,
+          "mean": 9863023.0,
+          "std": 24821432.0,
+          "min": 1388959.375,
+          "p90": 26670400.0,
+          "count": 75,
+          "samples_us": [
+            1388959.38,
+            1450477.88,
+            1541300.5,
+            1616103.62,
+            1628379.88,
+            1657337.5,
+            1648625.12,
+            1813684.38,
+            1685047.62,
+            1659363.25,
+            1654440.75,
+            1652662.0,
+            1669679.12,
+            1773544.25,
+            1666579.62,
+            1671879.25,
+            1767527.25,
+            1703334.88,
+            1700576.0,
+            1689166.25,
+            1771835.88,
+            1780389.12,
+            1840339.75,
+            1779866.75,
+            1818894.62,
+            5171128.0,
+            1718104.0,
+            2543907.0,
+            2122035.0,
+            1764539.38,
+            1751571.38,
+            1711427.75,
+            1741840.25,
+            1699115.25,
+            31205782.0,
+            12937230.0,
+            1684808.88,
+            1715360.0,
+            1628879.62,
+            1653594.0,
+            1645245.88,
+            1642261.62,
+            1646944.38,
+            1661125.5,
+            1639243.62,
+            1688551.88,
+            1620942.5,
+            1740887.75,
+            1664825.5,
+            1910137.12,
+            1710847.12,
+            3596047.0,
+            50747688.0,
+            44416592.0,
+            111836192.0,
+            19867368.0,
+            77832904.0,
+            118622480.0,
+            1598144.88,
+            1676897.75,
+            1639844.25,
+            1621919.25,
+            1621307.12,
+            1634748.25,
+            1608728.0,
+            3149256.75,
+            2373821.75,
+            2674787.25,
+            1968584.62,
+            38464432.0,
+            114300440.0,
+            1681597.12,
+            1658969.38,
+            1774019.25,
+            1709602.0
+          ]
+        },
+        "profile": {
+          "summary": "trace/p3584.rank0.kernels.json",
+          "span_us": 1710023.17,
+          "busy_us": 1709713.03,
+          "activities": 651,
+          "top_kernels": [
+            {
+              "name": "marlin::Marlin",
+              "us": 1376199.59,
+              "pct": 80.22,
+              "calls": 360,
+              "example": "void marlin::Marlin<1125899906910725l, 1125899906843648l, 1125899906910725l, 1125899906910725l, 256, 4, 16, 4, false, 4, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int, int, int, int, int*, bool, bool, bool, int)"
+            },
+            {
+              "name": "flash::flash_fwd_splitkv_kernel",
+              "us": 246594.5,
+              "pct": 14.37,
+              "calls": 36,
+              "example": "void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::half_t, Flash_kernel_traits<128, 64, 128, 4, cutlass::half_t> >, true, false, false, false, true, false, false, false>(flash::Flash_fwd_params)"
+            },
+            {
+              "name": "vllm::act_and_mul_kernel",
+              "us": 35518.68,
+              "pct": 2.07,
+              "calls": 36,
+              "example": "void vllm::act_and_mul_kernel<c10::Half, __half2, &(c10::Half vllm::silu_kernel<c10::Half>(c10::Half const&, float)), &(__half2 vllm::packed_silu_kernel<__half2>(__half2 const&, float)), true, true, false, false>(c10::Half*, c10::Half const*, int, float, float, float)"
+            },
+            {
+              "name": "vllm::fused_add_rms_norm_kernel",
+              "us": 22894.89,
+              "pct": 1.33,
+              "calls": 72,
+              "example": "std::enable_if<(((8)>(0)))&&vllm::_typeConvert<c10::Half>::exists, void>::type vllm::fused_add_rms_norm_kernel<c10::Half, 8, true>(c10::Half*, long, c10::Half*, c10::Half const*, float, int, int, long)"
+            },
+            {
+              "name": "vllm::rms_norm_kernel",
+              "us": 15211.07,
+              "pct": 0.89,
+              "calls": 73,
+              "example": "void vllm::rms_norm_kernel<c10::Half, 8, 2, true>(c10::Half*, c10::Half const*, long, long, long, long, long, c10::Half const*, long, float, int, int)"
+            },
+            {
+              "name": "vllm::rotary_embedding_kernel",
+              "us": 13477.69,
+              "pct": 0.79,
+              "calls": 36,
+              "example": "void vllm::rotary_embedding_kernel<c10::Half, c10::Half, true>(long const*, c10::Half*, c10::Half*, c10::Half const*, int, long, long, long, int, int, int, long, bool)"
+            },
+            {
+              "name": "vllm::reshape_and_cache_flash_kernel",
+              "us": 5545.45,
+              "pct": 0.32,
+              "calls": 36,
+              "example": "void vllm::reshape_and_cache_flash_kernel<unsigned short, unsigned short, (vllm::Fp8KVCacheDataType)0>(unsigned short const*, unsigned short const*, unsigned short*, unsigned short*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)"
+            },
+            {
+              "name": "at::native::vectorized_gather_kernel",
+              "us": 185.96,
+              "pct": 0.01,
+              "calls": 1,
+              "example": "void at::native::vectorized_gather_kernel<16, long>(char*, char*, long*, int, long, long, long, long, bool)"
+            },
+            {
+              "name": "at::native::unrolled_elementwise_kernel",
+              "us": 3.04,
+              "pct": 0.0,
+              "calls": 1,
+              "example": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#4}::operator()() const::{lambda(long)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned in"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "case": "mix63",
+    "requests": [
+      {
+        "query_len": 62,
+        "kv_len": 62,
+        "num_draft_tokens": 0,
+        "chunked": false
+      },
+      {
+        "query_len": 1,
+        "kv_len": 2048,
+        "num_draft_tokens": 0,
+        "chunked": false
+      }
+    ],
+    "median_us": 33981.53515625,
+    "ranks": [
+      {
+        "num_tokens": 63,
+        "kv_blocks": 34,
+        "routing": "real",
+        "num_local_tokens": 63,
+        "num_tokens_after_padding": 63,
+        "batch_order": [
+          "bench-1",
+          "bench-0"
+        ],
+        "timing_scope": "target_only",
+        "eager_repeat": {
+          "max_abs": 0.0,
+          "relative_rms": 0.0
+        },
+        "graph_vs_eager": {
+          "max_abs": 0.0,
+          "relative_rms": 0.0
+        },
+        "graph_deterministic": true,
+        "finite": true,
+        "state_reset_bytes": 37748736,
+        "latency_us": {
+          "timer": "graph_events",
+          "median": 33981.53515625,
+          "sample_spread_pct": 7.216626167297363,
+          "mean": 34256.265625,
+          "std": 1264.84716796875,
+          "min": 32207.83984375,
+          "p90": 35787.92578125,
+          "count": 75,
+          "samples_us": [
+            32821.21,
+            34940.38,
+            35516.93,
+            32711.2,
+            33649.79,
+            35201.6,
+            35748.26,
+            37725.28,
+            35735.68,
+            35638.11,
+            37404.99,
+            36557.47,
+            34455.97,
+            35503.39,
+            36261.89,
+            36355.81,
+            36788.45,
+            35115.07,
+            35814.37,
+            35476.35,
+            35708.77,
+            35038.4,
+            35024.8,
+            33938.24,
+            34931.58,
+            34301.6,
+            33571.52,
+            33663.94,
+            32793.86,
+            33133.92,
+            32962.75,
+            33108.48,
+            32771.23,
+            33453.63,
+            34183.52,
+            32485.82,
+            32791.23,
+            32293.5,
+            33173.76,
+            33064.61,
+            32933.02,
+            32521.09,
+            33760.93,
+            35565.92,
+            33820.61,
+            33466.27,
+            33666.56,
+            34112.87,
+            34350.98,
+            34523.39,
+            34085.28,
+            33495.2,
+            34965.54,
+            33969.66,
+            33398.4,
+            33489.09,
+            34674.62,
+            32816.57,
+            33981.54,
+            35471.07,
+            36013.06,
+            33322.46,
+            32207.84,
+            32870.79,
+            32761.28,
+            33423.68,
+            35445.5,
+            34552.16,
+            32985.95,
+            34064.48,
+            33915.97,
+            33702.46,
+            33549.66,
+            34854.85,
+            34663.9
+          ]
+        },
+        "profile": {
+          "summary": "trace/mix63.rank0.kernels.json",
+          "span_us": 34359.6,
+          "busy_us": 34323.01,
+          "activities": 435,
+          "top_kernels": [
+            {
+              "name": "marlin::Marlin",
+              "us": 24932.51,
+              "pct": 75.18,
+              "calls": 144,
+              "example": "void marlin::Marlin<1125899906910725l, 1125899906843648l, 1125899906910725l, 1125899906910725l, 256, 4, 16, 4, false, 4, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int, int, int, int, int*, bool, bool, bool, int)"
+            },
+            {
+              "name": "flash::flash_fwd_splitkv_kernel",
+              "us": 6800.11,
+              "pct": 20.5,
+              "calls": 36,
+              "example": "void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::half_t, Flash_kernel_traits<128, 64, 128, 4, cutlass::half_t> >, true, false, false, false, true, false, false, false>(flash::Flash_fwd_params)"
+            },
+            {
+              "name": "vllm::act_and_mul_kernel",
+              "us": 478.03,
+              "pct": 1.44,
+              "calls": 36,
+              "example": "void vllm::act_and_mul_kernel<c10::Half, __half2, &(c10::Half vllm::silu_kernel<c10::Half>(c10::Half const&, float)), &(__half2 vllm::packed_silu_kernel<__half2>(__half2 const&, float)), true, true, false, false>(c10::Half*, c10::Half const*, int, float, float, float)"
+            },
+            {
+              "name": "vllm::fused_add_rms_norm_kernel",
+              "us": 367.16,
+              "pct": 1.11,
+              "calls": 72,
+              "example": "std::enable_if<(((8)>(0)))&&vllm::_typeConvert<c10::Half>::exists, void>::type vllm::fused_add_rms_norm_kernel<c10::Half, 8, true>(c10::Half*, long, c10::Half*, c10::Half const*, float, int, int, long)"
+            },
+            {
+              "name": "vllm::rms_norm_kernel",
+              "us": 326.74,
+              "pct": 0.99,
+              "calls": 73,
+              "example": "void vllm::rms_norm_kernel<c10::Half, 8, 2, true>(c10::Half*, c10::Half const*, long, long, long, long, long, c10::Half const*, long, float, int, int)"
+            },
+            {
+              "name": "vllm::rotary_embedding_kernel",
+              "us": 157.77,
+              "pct": 0.48,
+              "calls": 36,
+              "example": "void vllm::rotary_embedding_kernel<c10::Half, c10::Half, true>(long const*, c10::Half*, c10::Half*, c10::Half const*, int, long, long, long, int, int, int, long, bool)"
+            },
+            {
+              "name": "vllm::reshape_and_cache_flash_kernel",
+              "us": 97.84,
+              "pct": 0.29,
+              "calls": 36,
+              "example": "void vllm::reshape_and_cache_flash_kernel<unsigned short, unsigned short, (vllm::Fp8KVCacheDataType)0>(unsigned short const*, unsigned short const*, unsigned short*, unsigned short*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)"
+            },
+            {
+              "name": "at::native::vectorized_gather_kernel",
+              "us": 3.65,
+              "pct": 0.01,
+              "calls": 1,
+              "example": "void at::native::vectorized_gather_kernel<16, long>(char*, char*, long*, int, long, long, long, long, bool)"
+            },
+            {
+              "name": "at::native::unrolled_elementwise_kernel",
+              "us": 1.52,
+              "pct": 0.0,
+              "calls": 1,
+              "example": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#4}::operator()() const::{lambda(long)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned in"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "case": "mix64",
+    "requests": [
+      {
+        "query_len": 63,
+        "kv_len": 63,
+        "num_draft_tokens": 0,
+        "chunked": false
+      },
+      {
+        "query_len": 1,
+        "kv_len": 2048,
+        "num_draft_tokens": 0,
+        "chunked": false
+      }
+    ],
+    "median_us": 35144.8984375,
+    "ranks": [
+      {
+        "num_tokens": 64,
+        "kv_blocks": 34,
+        "routing": "real",
+        "num_local_tokens": 64,
+        "num_tokens_after_padding": 64,
+        "batch_order": [
+          "bench-1",
+          "bench-0"
+        ],
+        "timing_scope": "target_only",
+        "eager_repeat": {
+          "max_abs": 0.0,
+          "relative_rms": 0.0
+        },
+        "graph_vs_eager": {
+          "max_abs": 0.0,
+          "relative_rms": 0.0
+        },
+        "graph_deterministic": true,
+        "finite": true,
+        "state_reset_bytes": 37748736,
+        "latency_us": {
+          "timer": "graph_events",
+          "median": 35144.8984375,
+          "sample_spread_pct": 5.646023273468018,
+          "mean": 35160.375,
+          "std": 1093.4559326171875,
+          "min": 32265.12109375,
+          "p90": 36484.55078125,
+          "count": 75,
+          "samples_us": [
+            34727.27,
+            35054.18,
+            35068.35,
+            34257.98,
+            35024.86,
+            36101.92,
+            34521.5,
+            35285.63,
+            34692.61,
+            34473.86,
+            36053.34,
+            34602.88,
+            32780.67,
+            33388.8,
+            33318.27,
+            32308.73,
+            34221.7,
+            33378.75,
+            33881.5,
+            34146.79,
+            34763.14,
+            33980.93,
+            34486.59,
+            34132.19,
+            34467.68,
+            33296.8,
+            33302.85,
+            35143.59,
+            33995.94,
+            32265.12,
+            35611.74,
+            36130.24,
+            35144.9,
+            35508.35,
+            35146.59,
+            34722.43,
+            36513.34,
+            35365.28,
+            36564.16,
+            36504.67,
+            35140.83,
+            36258.79,
+            35546.08,
+            36454.37,
+            35959.36,
+            36118.56,
+            37114.02,
+            37262.91,
+            36090.18,
+            35967.07,
+            35783.33,
+            35980.48,
+            35980.23,
+            36715.33,
+            35938.91,
+            34999.11,
+            35029.44,
+            36178.82,
+            35840.32,
+            35078.46,
+            36138.08,
+            35759.11,
+            35132.57,
+            35616.03,
+            35885.15,
+            36161.5,
+            34852.58,
+            36617.15,
+            35451.97,
+            35433.86,
+            36984.35,
+            35570.21,
+            35120.64,
+            34285.79,
+            34245.92
+          ]
+        },
+        "profile": {
+          "summary": "trace/mix64.rank0.kernels.json",
+          "span_us": 30745.35,
+          "busy_us": 30518.73,
+          "activities": 435,
+          "top_kernels": [
+            {
+              "name": "marlin::Marlin",
+              "us": 23711.02,
+              "pct": 75.78,
+              "calls": 144,
+              "example": "void marlin::Marlin<1125899906910725l, 1125899906843648l, 1125899906910725l, 1125899906910725l, 256, 4, 16, 4, false, 4, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int, int, int, int, int*, bool, bool, bool, int)"
+            },
+            {
+              "name": "flash::flash_fwd_splitkv_kernel",
+              "us": 6253.17,
+              "pct": 19.98,
+              "calls": 36,
+              "example": "void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::half_t, Flash_kernel_traits<128, 64, 128, 4, cutlass::half_t> >, true, false, false, false, true, false, false, false>(flash::Flash_fwd_params)"
+            },
+            {
+              "name": "vllm::fused_add_rms_norm_kernel",
+              "us": 437.28,
+              "pct": 1.4,
+              "calls": 72,
+              "example": "std::enable_if<(((8)>(0)))&&vllm::_typeConvert<c10::Half>::exists, void>::type vllm::fused_add_rms_norm_kernel<c10::Half, 8, true>(c10::Half*, long, c10::Half*, c10::Half const*, float, int, int, long)"
+            },
+            {
+              "name": "vllm::rms_norm_kernel",
+              "us": 321.9,
+              "pct": 1.03,
+              "calls": 73,
+              "example": "void vllm::rms_norm_kernel<c10::Half, 8, 2, true>(c10::Half*, c10::Half const*, long, long, long, long, long, c10::Half const*, long, float, int, int)"
+            },
+            {
+              "name": "vllm::act_and_mul_kernel",
+              "us": 309.42,
+              "pct": 0.99,
+              "calls": 36,
+              "example": "void vllm::act_and_mul_kernel<c10::Half, __half2, &(c10::Half vllm::silu_kernel<c10::Half>(c10::Half const&, float)), &(__half2 vllm::packed_silu_kernel<__half2>(__half2 const&, float)), true, true, false, false>(c10::Half*, c10::Half const*, int, float, float, float)"
+            },
+            {
+              "name": "vllm::rotary_embedding_kernel",
+              "us": 155.08,
+              "pct": 0.5,
+              "calls": 36,
+              "example": "void vllm::rotary_embedding_kernel<c10::Half, c10::Half, true>(long const*, c10::Half*, c10::Half*, c10::Half const*, int, long, long, long, int, int, int, long, bool)"
+            },
+            {
+              "name": "vllm::reshape_and_cache_flash_kernel",
+              "us": 96.53,
+              "pct": 0.31,
+              "calls": 36,
+              "example": "void vllm::reshape_and_cache_flash_kernel<unsigned short, unsigned short, (vllm::Fp8KVCacheDataType)0>(unsigned short const*, unsigned short const*, unsigned short*, unsigned short*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)"
+            },
+            {
+              "name": "at::native::vectorized_gather_kernel",
+              "us": 4.14,
+              "pct": 0.01,
+              "calls": 1,
+              "example": "void at::native::vectorized_gather_kernel<16, long>(char*, char*, long*, int, long, long, long, long, bool)"
+            },
+            {
+              "name": "at::native::unrolled_elementwise_kernel",
+              "us": 1.46,
+              "pct": 0.0,
+              "calls": 1,
+              "example": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#4}::operator()() const::{lambda(long)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned in"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "case": "mix65",
+    "requests": [
+      {
+        "query_len": 64,
+        "kv_len": 64,
+        "num_draft_tokens": 0,
+        "chunked": false
+      },
+      {
+        "query_len": 1,
+        "kv_len": 2048,
+        "num_draft_tokens": 0,
+        "chunked": false
+      }
+    ],
+    "median_us": 41288.734375,
+    "ranks": [
+      {
+        "num_tokens": 65,
+        "kv_blocks": 34,
+        "routing": "real",
+        "num_local_tokens": 65,
+        "num_tokens_after_padding": 65,
+        "batch_order": [
+          "bench-1",
+          "bench-0"
+        ],
+        "timing_scope": "target_only",
+        "eager_repeat": {
+          "max_abs": 0.0,
+          "relative_rms": 0.0
+        },
+        "graph_vs_eager": {
+          "max_abs": 0.0,
+          "relative_rms": 0.0
+        },
+        "graph_deterministic": true,
+        "finite": true,
+        "state_reset_bytes": 37748736,
+        "latency_us": {
+          "timer": "graph_events",
+          "median": 41288.734375,
+          "sample_spread_pct": 4.317072868347168,
+          "mean": 41308.5703125,
+          "std": 1484.460693359375,
+          "min": 38040.125,
+          "p90": 43360.52734375,
+          "count": 75,
+          "samples_us": [
+            38173.82,
+            40392.38,
+            38837.47,
+            38040.12,
+            39189.6,
+            38515.49,
+            40075.87,
+            40525.63,
+            41064.2,
+            43476.32,
+            40593.09,
+            43986.18,
+            42165.41,
+            43265.12,
+            44548.03,
+            42596.8,
+            45364.06,
+            42572.35,
+            43424.13,
+            42209.79,
+            42386.37,
+            42093.15,
+            42137.05,
+            42545.02,
+            41425.34,
+            41248.99,
+            42851.27,
+            40645.63,
+            41797.66,
+            41425.82,
+            42141.73,
+            41510.62,
+            41009.57,
+            42022.08,
+            40427.33,
+            41288.73,
+            39713.15,
+            40887.65,
+            39088.96,
+            39568.23,
+            41516.93,
+            40111.07,
+            40412.25,
+            39009.12,
+            40152.35,
+            40417.41,
+            39778.4,
+            39989.66,
+            41570.43,
+            41694.98,
+            43506.14,
+            42469.89,
+            43661.28,
+            43172.83,
+            42930.66,
+            42509.38,
+            43672.86,
+            41415.43,
+            40558.69,
+            40462.75,
+            40021.02,
+            42135.71,
+            39981.03,
+            41218.88,
+            41414.08,
+            40494.91,
+            39743.17,
+            41035.84,
+            42194.94,
+            41258.62,
+            41411.97,
+            41772.29,
+            40119.68,
+            40588.48,
+            40509.19
+          ]
+        },
+        "profile": {
+          "summary": "trace/mix65.rank0.kernels.json",
+          "span_us": 40889.8,
+          "busy_us": 40846.28,
+          "activities": 579,
+          "top_kernels": [
+            {
+              "name": "marlin::Marlin",
+              "us": 31058.06,
+              "pct": 76.39,
+              "calls": 288,
+              "example": "void marlin::Marlin<1125899906910725l, 1125899906843648l, 1125899906910725l, 1125899906910725l, 256, 4, 16, 4, false, 4, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int, int, int, int, int*, bool, bool, bool, int)"
+            },
+            {
+              "name": "flash::flash_fwd_splitkv_kernel",
+              "us": 8125.9,
+              "pct": 19.99,
+              "calls": 36,
+              "example": "void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::half_t, Flash_kernel_traits<128, 64, 128, 4, cutlass::half_t> >, true, false, false, false, true, false, false, false>(flash::Flash_fwd_params)"
+            },
+            {
+              "name": "vllm::rms_norm_kernel",
+              "us": 536.24,
+              "pct": 1.32,
+              "calls": 73,
+              "example": "void vllm::rms_norm_kernel<c10::Half, 8, 2, true>(c10::Half*, c10::Half const*, long, long, long, long, long, c10::Half const*, long, float, int, int)"
+            },
+            {
+              "name": "vllm::fused_add_rms_norm_kernel",
+              "us": 357.43,
+              "pct": 0.88,
+              "calls": 72,
+              "example": "std::enable_if<(((8)>(0)))&&vllm::_typeConvert<c10::Half>::exists, void>::type vllm::fused_add_rms_norm_kernel<c10::Half, 8, true>(c10::Half*, long, c10::Half*, c10::Half const*, float, int, int, long)"
+            },
+            {
+              "name": "vllm::act_and_mul_kernel",
+              "us": 326.4,
+              "pct": 0.8,
+              "calls": 36,
+              "example": "void vllm::act_and_mul_kernel<c10::Half, __half2, &(c10::Half vllm::silu_kernel<c10::Half>(c10::Half const&, float)), &(__half2 vllm::packed_silu_kernel<__half2>(__half2 const&, float)), true, true, false, false>(c10::Half*, c10::Half const*, int, float, float, float)"
+            },
+            {
+              "name": "vllm::rotary_embedding_kernel",
+              "us": 153.75,
+              "pct": 0.38,
+              "calls": 36,
+              "example": "void vllm::rotary_embedding_kernel<c10::Half, c10::Half, true>(long const*, c10::Half*, c10::Half*, c10::Half const*, int, long, long, long, int, int, int, long, bool)"
+            },
+            {
+              "name": "vllm::reshape_and_cache_flash_kernel",
+              "us": 95.6,
+              "pct": 0.24,
+              "calls": 36,
+              "example": "void vllm::reshape_and_cache_flash_kernel<unsigned short, unsigned short, (vllm::Fp8KVCacheDataType)0>(unsigned short const*, unsigned short const*, unsigned short*, unsigned short*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)"
+            },
+            {
+              "name": "at::native::vectorized_gather_kernel",
+              "us": 3.53,
+              "pct": 0.01,
+              "calls": 1,
+              "example": "void at::native::vectorized_gather_kernel<16, long>(char*, char*, long*, int, long, long, long, long, bool)"
+            },
+            {
+              "name": "at::native::unrolled_elementwise_kernel",
+              "us": 1.51,
+              "pct": 0.0,
+              "calls": 1,
+              "example": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#4}::operator()() const::{lambda(long)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned in"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "case": "mix127",
+    "requests": [
+      {
+        "query_len": 126,
+        "kv_len": 126,
+        "num_draft_tokens": 0,
+        "chunked": false
+      },
+      {
+        "query_len": 1,
+        "kv_len": 2048,
+        "num_draft_tokens": 0,
+        "chunked": false
+      }
+    ],
+    "median_us": 58438.58984375,
+    "ranks": [
+      {
+        "num_tokens": 127,
+        "kv_blocks": 35,
+        "routing": "real",
+        "num_local_tokens": 127,
+        "num_tokens_after_padding": 127,
+        "batch_order": [
+          "bench-1",
+          "bench-0"
+        ],
+        "timing_scope": "target_only",
+        "eager_repeat": {
+          "max_abs": 0.0,
+          "relative_rms": 0.0
+        },
+        "graph_vs_eager": {
+          "max_abs": 0.0,
+          "relative_rms": 0.0
+        },
+        "graph_deterministic": true,
+        "finite": true,
+        "state_reset_bytes": 47185920,
+        "latency_us": {
+          "timer": "graph_events",
+          "median": 58438.58984375,
+          "sample_spread_pct": 12.70897388458252,
+          "mean": 59554.8984375,
+          "std": 4116.78466796875,
+          "min": 53382.6875,
+          "p90": 65407.55078125,
+          "count": 75,
+          "samples_us": [
+            61631.1,
+            61481.41,
+            62127.97,
+            60284.19,
+            61305.12,
+            62305.86,
+            63036.41,
+            65151.58,
+            72608.2,
+            62831.36,
+            64259.07,
+            65057.82,
+            64732.32,
+            63337.34,
+            62221.92,
+            61755.52,
+            61614.21,
+            60197.15,
+            59519.87,
+            61409.38,
+            60220.58,
+            62410.72,
+            58811.43,
+            67373.83,
+            58483.07,
+            61261.25,
+            62711.52,
+            65995.81,
+            66808.45,
+            59057.76,
+            65955.84,
+            65528.99,
+            65527.55,
+            64087.36,
+            65227.55,
+            66335.65,
+            58438.59,
+            57508.67,
+            58191.71,
+            61767.43,
+            56821.95,
+            58236.23,
+            56085.41,
+            57896.35,
+            57293.09,
+            56367.77,
+            56746.34,
+            54251.87,
+            54624.19,
+            55540.86,
+            55404.41,
+            54878.66,
+            53969.98,
+            54877.12,
+            55364.06,
+            56696.64,
+            55181.09,
+            56900.89,
+            56385.05,
+            57875.74,
+            58241.95,
+            56315.01,
+            56634.66,
+            55909.28,
+            55872.74,
+            57434.08,
+            55569.95,
+            55509.57,
+            55698.75,
+            56047.43,
+            54692.42,
+            55418.69,
+            53382.69,
+            54809.02,
+            55112.13
+          ]
+        },
+        "profile": {
+          "summary": "trace/mix127.rank0.kernels.json",
+          "span_us": 54368.77,
+          "busy_us": 54335.46,
+          "activities": 579,
+          "top_kernels": [
+            {
+              "name": "marlin::Marlin",
+              "us": 45047.66,
+              "pct": 83.66,
+              "calls": 288,
+              "example": "void marlin::Marlin<1125899906910725l, 1125899906843648l, 1125899906910725l, 1125899906910725l, 256, 4, 16, 4, false, 4, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int, int, int, int, int*, bool, bool, bool, int)"
+            },
+            {
+              "name": "flash::flash_fwd_splitkv_kernel",
+              "us": 6567.9,
+              "pct": 12.2,
+              "calls": 36,
+              "example": "void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::half_t, Flash_kernel_traits<128, 64, 128, 4, cutlass::half_t> >, true, false, false, false, true, false, false, false>(flash::Flash_fwd_params)"
+            },
+            {
+              "name": "vllm::fused_add_rms_norm_kernel",
+              "us": 675.09,
+              "pct": 1.25,
+              "calls": 72,
+              "example": "std::enable_if<(((8)>(0)))&&vllm::_typeConvert<c10::Half>::exists, void>::type vllm::fused_add_rms_norm_kernel<c10::Half, 8, true>(c10::Half*, long, c10::Half*, c10::Half const*, float, int, int, long)"
+            },
+            {
+              "name": "vllm::act_and_mul_kernel",
+              "us": 654.4,
+              "pct": 1.22,
+              "calls": 36,
+              "example": "void vllm::act_and_mul_kernel<c10::Half, __half2, &(c10::Half vllm::silu_kernel<c10::Half>(c10::Half const&, float)), &(__half2 vllm::packed_silu_kernel<__half2>(__half2 const&, float)), true, true, false, false>(c10::Half*, c10::Half const*, int, float, float, float)"
+            },
+            {
+              "name": "vllm::rms_norm_kernel",
+              "us": 493.78,
+              "pct": 0.92,
+              "calls": 73,
+              "example": "void vllm::rms_norm_kernel<c10::Half, 8, 2, true>(c10::Half*, c10::Half const*, long, long, long, long, long, c10::Half const*, long, float, int, int)"
+            },
+            {
+              "name": "vllm::rotary_embedding_kernel",
+              "us": 255.76,
+              "pct": 0.47,
+              "calls": 36,
+              "example": "void vllm::rotary_embedding_kernel<c10::Half, c10::Half, true>(long const*, c10::Half*, c10::Half*, c10::Half const*, int, long, long, long, int, int, int, long, bool)"
+            },
+            {
+              "name": "vllm::reshape_and_cache_flash_kernel",
+              "us": 146.5,
+              "pct": 0.27,
+              "calls": 36,
+              "example": "void vllm::reshape_and_cache_flash_kernel<unsigned short, unsigned short, (vllm::Fp8KVCacheDataType)0>(unsigned short const*, unsigned short const*, unsigned short*, unsigned short*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)"
+            },
+            {
+              "name": "at::native::vectorized_gather_kernel",
+              "us": 5.86,
+              "pct": 0.01,
+              "calls": 1,
+              "example": "void at::native::vectorized_gather_kernel<16, long>(char*, char*, long*, int, long, long, long, long, bool)"
+            },
+            {
+              "name": "at::native::unrolled_elementwise_kernel",
+              "us": 1.51,
+              "pct": 0.0,
+              "calls": 1,
+              "example": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#4}::operator()() const::{lambda(long)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned in"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "case": "mix128",
+    "requests": [
+      {
+        "query_len": 127,
+        "kv_len": 127,
+        "num_draft_tokens": 0,
+        "chunked": false
+      },
+      {
+        "query_len": 1,
+        "kv_len": 2048,
+        "num_draft_tokens": 0,
+        "chunked": false
+      }
+    ],
+    "median_us": 59864.16015625,
+    "ranks": [
+      {
+        "num_tokens": 128,
+        "kv_blocks": 35,
+        "routing": "real",
+        "num_local_tokens": 128,
+        "num_tokens_after_padding": 128,
+        "batch_order": [
+          "bench-1",
+          "bench-0"
+        ],
+        "timing_scope": "target_only",
+        "eager_repeat": {
+          "max_abs": 0.0,
+          "relative_rms": 0.0
+        },
+        "graph_vs_eager": {
+          "max_abs": 0.0,
+          "relative_rms": 0.0
+        },
+        "graph_deterministic": true,
+        "finite": true,
+        "state_reset_bytes": 47185920,
+        "latency_us": {
+          "timer": "graph_events",
+          "median": 59864.16015625,
+          "sample_spread_pct": 6.944302558898926,
+          "mean": 59593.02734375,
+          "std": 2248.666748046875,
+          "min": 54756.80078125,
+          "p90": 62340.0078125,
+          "count": 75,
+          "samples_us": [
+            59273.98,
+            60240.26,
+            60659.1,
+            59575.29,
+            59947.94,
+            58624.86,
+            60451.88,
+            61156.93,
+            61154.56,
+            60964.86,
+            61527.17,
+            62867.61,
+            62445.28,
+            60782.43,
+            60673.76,
+            62023.11,
+            59982.27,
+            62590.75,
+            59414.75,
+            58903.71,
+            60888.9,
+            59741.98,
+            60753.12,
+            59864.16,
+            60107.97,
+            62417.02,
+            62084.55,
+            62090.85,
+            61625.76,
+            64969.6,
+            64154.37,
+            63479.52,
+            62612.57,
+            62224.48,
+            61805.98,
+            59238.3,
+            60686.5,
+            60652.1,
+            60486.21,
+            61710.37,
+            60157.31,
+            60901.95,
+            61665.09,
+            61297.02,
+            60527.17,
+            59805.18,
+            59696.22,
+            58575.49,
+            58138.34,
+            59631.97,
+            57433.47,
+            56857.47,
+            56816.42,
+            56435.36,
+            57222.5,
+            56612.73,
+            56398.62,
+            57322.98,
+            56969.44,
+            58742.62,
+            57620.77,
+            57139.88,
+            58149.57,
+            57935.43,
+            57725.31,
+            57593.15,
+            56776.77,
+            57157.76,
+            55627.87,
+            55494.4,
+            56860.12,
+            56456.03,
+            58495.87,
+            55625.02,
+            54756.8
+          ]
+        },
+        "profile": {
+          "summary": "trace/mix128.rank0.kernels.json",
+          "span_us": 54988.26,
+          "busy_us": 54961.56,
+          "activities": 435,
+          "top_kernels": [
+            {
+              "name": "marlin::Marlin",
+              "us": 44981.96,
+              "pct": 81.92,
+              "calls": 144,
+              "example": "void marlin::Marlin<1125899906910725l, 1125899906843648l, 1125899906910725l, 1125899906910725l, 256, 4, 16, 4, false, 4, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int, int, int, int, int*, bool, bool, bool, int)"
+            },
+            {
+              "name": "flash::flash_fwd_splitkv_kernel",
+              "us": 7224.29,
+              "pct": 13.16,
+              "calls": 36,
+              "example": "void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::half_t, Flash_kernel_traits<128, 64, 128, 4, cutlass::half_t> >, true, false, false, false, true, false, false, false>(flash::Flash_fwd_params)"
+            },
+            {
+              "name": "vllm::fused_add_rms_norm_kernel",
+              "us": 771.91,
+              "pct": 1.41,
+              "calls": 72,
+              "example": "std::enable_if<(((8)>(0)))&&vllm::_typeConvert<c10::Half>::exists, void>::type vllm::fused_add_rms_norm_kernel<c10::Half, 8, true>(c10::Half*, long, c10::Half*, c10::Half const*, float, int, int, long)"
+            },
+            {
+              "name": "vllm::act_and_mul_kernel",
+              "us": 765.72,
+              "pct": 1.39,
+              "calls": 36,
+              "example": "void vllm::act_and_mul_kernel<c10::Half, __half2, &(c10::Half vllm::silu_kernel<c10::Half>(c10::Half const&, float)), &(__half2 vllm::packed_silu_kernel<__half2>(__half2 const&, float)), true, true, false, false>(c10::Half*, c10::Half const*, int, float, float, float)"
+            },
+            {
+              "name": "vllm::rms_norm_kernel",
+              "us": 735.76,
+              "pct": 1.34,
+              "calls": 73,
+              "example": "void vllm::rms_norm_kernel<c10::Half, 8, 2, true>(c10::Half*, c10::Half const*, long, long, long, long, long, c10::Half const*, long, float, int, int)"
+            },
+            {
+              "name": "vllm::rotary_embedding_kernel",
+              "us": 268.73,
+              "pct": 0.49,
+              "calls": 36,
+              "example": "void vllm::rotary_embedding_kernel<c10::Half, c10::Half, true>(long const*, c10::Half*, c10::Half*, c10::Half const*, int, long, long, long, int, int, int, long, bool)"
+            },
+            {
+              "name": "vllm::reshape_and_cache_flash_kernel",
+              "us": 153.42,
+              "pct": 0.28,
+              "calls": 36,
+              "example": "void vllm::reshape_and_cache_flash_kernel<unsigned short, unsigned short, (vllm::Fp8KVCacheDataType)0>(unsigned short const*, unsigned short const*, unsigned short*, unsigned short*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)"
+            },
+            {
+              "name": "at::native::vectorized_gather_kernel",
+              "us": 5.63,
+              "pct": 0.01,
+              "calls": 1,
+              "example": "void at::native::vectorized_gather_kernel<16, long>(char*, char*, long*, int, long, long, long, long, bool)"
+            },
+            {
+              "name": "at::native::unrolled_elementwise_kernel",
+              "us": 1.64,
+              "pct": 0.0,
+              "calls": 1,
+              "example": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#4}::operator()() const::{lambda(long)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned in"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "case": "mix129",
+    "requests": [
+      {
+        "query_len": 128,
+        "kv_len": 128,
+        "num_draft_tokens": 0,
+        "chunked": false
+      },
+      {
+        "query_len": 1,
+        "kv_len": 2048,
+        "num_draft_tokens": 0,
+        "chunked": false
+      }
+    ],
+    "median_us": 64849.37109375,
+    "ranks": [
+      {
+        "num_tokens": 129,
+        "kv_blocks": 35,
+        "routing": "real",
+        "num_local_tokens": 129,
+        "num_tokens_after_padding": 129,
+        "batch_order": [
+          "bench-1",
+          "bench-0"
+        ],
+        "timing_scope": "target_only",
+        "eager_repeat": {
+          "max_abs": 0.0,
+          "relative_rms": 0.0
+        },
+        "graph_vs_eager": {
+          "max_abs": 0.0,
+          "relative_rms": 0.0
+        },
+        "graph_deterministic": true,
+        "finite": true,
+        "state_reset_bytes": 47185920,
+        "latency_us": {
+          "timer": "graph_events",
+          "median": 64849.37109375,
+          "sample_spread_pct": 12.05625057220459,
+          "mean": 64644.30859375,
+          "std": 2991.1796875,
+          "min": 59274.75390625,
+          "p90": 68617.1484375,
+          "count": 75,
+          "samples_us": [
+            64815.29,
+            65095.9,
+            64146.21,
+            64849.37,
+            66545.28,
+            65983.04,
+            66116.38,
+            66936.7,
+            68557.38,
+            68577.7,
+            69082.55,
+            67283.55,
+            66798.88,
+            67438.81,
+            65334.43,
+            65841.19,
+            65606.4,
+            68521.63,
+            67891.55,
+            69744.73,
+            70230.85,
+            69463.33,
+            68731.1,
+            69762.05,
+            68957.91,
+            68643.45,
+            68295.16,
+            68033.09,
+            66780.16,
+            68318.84,
+            66964.06,
+            67098.88,
+            65328.86,
+            64697.09,
+            65539.84,
+            66790.44,
+            65898.66,
+            65468.35,
+            66077.47,
+            66954.78,
+            64915.07,
+            64026.02,
+            63929.05,
+            62838.85,
+            63139.3,
+            63159.81,
+            61884.99,
+            62185.5,
+            61544.16,
+            62084.51,
+            61523.9,
+            61552.32,
+            62187.26,
+            64122.15,
+            63598.72,
+            62526.88,
+            62055.14,
+            62000.41,
+            62384.2,
+            62291.39,
+            61229.34,
+            60703.23,
+            61567.94,
+            61519.65,
+            59274.75,
+            59740.67,
+            61256.42,
+            60729.41,
+            60698.27,
+            60230.98,
+            59930.66,
+            62476.1,
+            60220.29,
+            60383.9,
+            61210.46
+          ]
+        },
+        "profile": {
+          "summary": "trace/mix129.rank0.kernels.json",
+          "span_us": 58801.44,
+          "busy_us": 58772.1,
+          "activities": 579,
+          "top_kernels": [
+            {
+              "name": "marlin::Marlin",
+              "us": 49165.76,
+              "pct": 84.29,
+              "calls": 288,
+              "example": "void marlin::Marlin<1125899906910725l, 1125899906843648l, 1125899906910725l, 1125899906910725l, 256, 4, 16, 4, false, 4, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int, int, int, int, int*, bool, bool, bool, int)"
+            },
+            {
+              "name": "flash::flash_fwd_splitkv_kernel",
+              "us": 6707.23,
+              "pct": 11.5,
+              "calls": 36,
+              "example": "void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::half_t, Flash_kernel_traits<128, 64, 128, 4, cutlass::half_t> >, true, false, false, false, true, false, false, false>(flash::Flash_fwd_params)"
+            },
+            {
+              "name": "vllm::act_and_mul_kernel",
+              "us": 703.1,
+              "pct": 1.21,
+              "calls": 36,
+              "example": "void vllm::act_and_mul_kernel<c10::Half, __half2, &(c10::Half vllm::silu_kernel<c10::Half>(c10::Half const&, float)), &(__half2 vllm::packed_silu_kernel<__half2>(__half2 const&, float)), true, true, false, false>(c10::Half*, c10::Half const*, int, float, float, float)"
+            },
+            {
+              "name": "vllm::rms_norm_kernel",
+              "us": 645.07,
+              "pct": 1.11,
+              "calls": 73,
+              "example": "void vllm::rms_norm_kernel<c10::Half, 8, 2, true>(c10::Half*, c10::Half const*, long, long, long, long, long, c10::Half const*, long, float, int, int)"
+            },
+            {
+              "name": "vllm::fused_add_rms_norm_kernel",
+              "us": 617.17,
+              "pct": 1.06,
+              "calls": 72,
+              "example": "std::enable_if<(((8)>(0)))&&vllm::_typeConvert<c10::Half>::exists, void>::type vllm::fused_add_rms_norm_kernel<c10::Half, 8, true>(c10::Half*, long, c10::Half*, c10::Half const*, float, int, int, long)"
+            },
+            {
+              "name": "vllm::rotary_embedding_kernel",
+              "us": 328.0,
+              "pct": 0.56,
+              "calls": 36,
+              "example": "void vllm::rotary_embedding_kernel<c10::Half, c10::Half, true>(long const*, c10::Half*, c10::Half*, c10::Half const*, int, long, long, long, int, int, int, long, bool)"
+            },
+            {
+              "name": "vllm::reshape_and_cache_flash_kernel",
+              "us": 153.19,
+              "pct": 0.26,
+              "calls": 36,
+              "example": "void vllm::reshape_and_cache_flash_kernel<unsigned short, unsigned short, (vllm::Fp8KVCacheDataType)0>(unsigned short const*, unsigned short const*, unsigned short*, unsigned short*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)"
+            },
+            {
+              "name": "at::native::vectorized_gather_kernel",
+              "us": 5.67,
+              "pct": 0.01,
+              "calls": 1,
+              "example": "void at::native::vectorized_gather_kernel<16, long>(char*, char*, long*, int, long, long, long, long, bool)"
+            },
+            {
+              "name": "at::native::unrolled_elementwise_kernel",
+              "us": 1.96,
+              "pct": 0.0,
+              "calls": 1,
+              "example": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#4}::operator()() const::{lambda(long)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned in"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "case": "mix512",
+    "requests": [
+      {
+        "query_len": 511,
+        "kv_len": 511,
+        "num_draft_tokens": 0,
+        "chunked": false
+      },
+      {
+        "query_len": 1,
+        "kv_len": 2048,
+        "num_draft_tokens": 0,
+        "chunked": false
+      }
+    ],
+    "median_us": 183741.734375,
+    "ranks": [
+      {
+        "num_tokens": 512,
+        "kv_blocks": 41,
+        "routing": "real",
+        "num_local_tokens": 512,
+        "num_tokens_after_padding": 512,
+        "batch_order": [
+          "bench-1",
+          "bench-0"
+        ],
+        "timing_scope": "target_only",
+        "eager_repeat": {
+          "max_abs": 0.0,
+          "relative_rms": 0.0
+        },
+        "graph_vs_eager": {
+          "max_abs": 0.0,
+          "relative_rms": 0.0
+        },
+        "graph_deterministic": true,
+        "finite": true,
+        "state_reset_bytes": 103809024,
+        "latency_us": {
+          "timer": "graph_events",
+          "median": 183741.734375,
+          "sample_spread_pct": 5.725784778594971,
+          "mean": 185909.4375,
+          "std": 4669.3642578125,
+          "min": 180325.53125,
+          "p90": 192609.578125,
+          "count": 75,
+          "samples_us": [
+            198556.58,
+            198927.3,
+            198677.77,
+            195051.86,
+            194117.08,
+            192619.03,
+            192595.39,
+            191511.27,
+            192803.02,
+            192150.2,
+            190505.19,
+            193667.91,
+            191327.08,
+            190743.11,
+            191052.12,
+            190174.3,
+            189338.39,
+            189158.98,
+            190889.31,
+            189952.34,
+            187614.02,
+            187458.75,
+            184551.91,
+            184697.95,
+            184858.08,
+            182459.02,
+            181129.98,
+            183185.12,
+            183741.73,
+            182801.17,
+            180485.28,
+            182195.2,
+            182176.12,
+            182098.38,
+            182705.19,
+            181218.59,
+            180402.91,
+            180325.53,
+            183316.73,
+            181398.47,
+            182044.39,
+            180998.45,
+            183148.22,
+            184262.81,
+            186086.94,
+            188145.38,
+            186690.31,
+            185693.75,
+            186462.41,
+            186422.59,
+            187421.62,
+            185533.86,
+            182845.34,
+            181816.03,
+            181228.25,
+            183056.77,
+            183354.84,
+            182670.33,
+            182414.89,
+            182961.25,
+            182424.19,
+            182894.47,
+            183603.39,
+            182722.95,
+            183084.91,
+            181065.53,
+            183430.91,
+            182539.23,
+            183655.66,
+            182304.47,
+            184149.98,
+            185121.25,
+            182384.91,
+            185330.28,
+            182598.81
+          ]
+        },
+        "profile": {
+          "summary": "trace/mix512.rank0.kernels.json",
+          "span_us": 184382.24,
+          "busy_us": 184085.07,
+          "activities": 435,
+          "top_kernels": [
+            {
+              "name": "marlin::Marlin",
+              "us": 162939.9,
+              "pct": 88.76,
+              "calls": 144,
+              "example": "void marlin::Marlin<1125899906910725l, 1125899906843648l, 1125899906910725l, 1125899906910725l, 256, 4, 16, 4, false, 4, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int, int, int, int, int*, bool, bool, bool, int)"
+            },
+            {
+              "name": "flash::flash_fwd_splitkv_kernel",
+              "us": 11836.69,
+              "pct": 6.45,
+              "calls": 36,
+              "example": "void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::half_t, Flash_kernel_traits<128, 64, 128, 4, cutlass::half_t> >, true, false, false, false, true, false, false, false>(flash::Flash_fwd_params)"
+            },
+            {
+              "name": "vllm::act_and_mul_kernel",
+              "us": 4005.37,
+              "pct": 2.18,
+              "calls": 36,
+              "example": "void vllm::act_and_mul_kernel<c10::Half, __half2, &(c10::Half vllm::silu_kernel<c10::Half>(c10::Half const&, float)), &(__half2 vllm::packed_silu_kernel<__half2>(__half2 const&, float)), true, true, false, false>(c10::Half*, c10::Half const*, int, float, float, float)"
+            },
+            {
+              "name": "vllm::rms_norm_kernel",
+              "us": 1894.57,
+              "pct": 1.03,
+              "calls": 73,
+              "example": "void vllm::rms_norm_kernel<c10::Half, 8, 2, true>(c10::Half*, c10::Half const*, long, long, long, long, long, c10::Half const*, long, float, int, int)"
+            },
+            {
+              "name": "vllm::fused_add_rms_norm_kernel",
+              "us": 1600.2,
+              "pct": 0.87,
+              "calls": 72,
+              "example": "std::enable_if<(((8)>(0)))&&vllm::_typeConvert<c10::Half>::exists, void>::type vllm::fused_add_rms_norm_kernel<c10::Half, 8, true>(c10::Half*, long, c10::Half*, c10::Half const*, float, int, int, long)"
+            },
+            {
+              "name": "vllm::rotary_embedding_kernel",
+              "us": 845.26,
+              "pct": 0.46,
+              "calls": 36,
+              "example": "void vllm::rotary_embedding_kernel<c10::Half, c10::Half, true>(long const*, c10::Half*, c10::Half*, c10::Half const*, int, long, long, long, int, int, int, long, bool)"
+            },
+            {
+              "name": "vllm::reshape_and_cache_flash_kernel",
+              "us": 421.62,
+              "pct": 0.23,
+              "calls": 36,
+              "example": "void vllm::reshape_and_cache_flash_kernel<unsigned short, unsigned short, (vllm::Fp8KVCacheDataType)0>(unsigned short const*, unsigned short const*, unsigned short*, unsigned short*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)"
+            },
+            {
+              "name": "at::native::vectorized_gather_kernel",
+              "us": 20.75,
+              "pct": 0.01,
+              "calls": 1,
+              "example": "void at::native::vectorized_gather_kernel<16, long>(char*, char*, long*, int, long, long, long, long, bool)"
+            },
+            {
+              "name": "at::native::unrolled_elementwise_kernel",
+              "us": 2.62,
+              "pct": 0.0,
+              "calls": 1,
+              "example": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#4}::operator()() const::{lambda(long)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned in"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "case": "mix2048",
+    "requests": [
+      {
+        "query_len": 2047,
+        "kv_len": 2047,
+        "num_draft_tokens": 0,
+        "chunked": false
+      },
+      {
+        "query_len": 1,
+        "kv_len": 2048,
+        "num_draft_tokens": 0,
+        "chunked": false
+      }
+    ],
+    "median_us": 735358.8125,
+    "ranks": [
+      {
+        "num_tokens": 2048,
+        "kv_blocks": 65,
+        "routing": "real",
+        "num_local_tokens": 2048,
+        "num_tokens_after_padding": 2048,
+        "batch_order": [
+          "bench-1",
+          "bench-0"
+        ],
+        "timing_scope": "target_only",
+        "eager_repeat": {
+          "max_abs": 0.0,
+          "relative_rms": 0.0
+        },
+        "graph_vs_eager": {
+          "max_abs": 0.0,
+          "relative_rms": 0.0
+        },
+        "graph_deterministic": true,
+        "finite": true,
+        "state_reset_bytes": 330301440,
+        "latency_us": {
+          "timer": "graph_events",
+          "median": 735358.8125,
+          "sample_spread_pct": 2.557968854904175,
+          "mean": 733619.8125,
+          "std": 7388.44970703125,
+          "min": 716825.0625,
+          "p90": 741132.9375,
+          "count": 75,
+          "samples_us": [
+            731860.69,
+            736723.88,
+            729305.56,
+            729932.19,
+            733106.38,
+            735146.31,
+            744044.81,
+            740834.0,
+            739824.25,
+            736400.56,
+            731067.69,
+            735380.75,
+            735358.81,
+            732854.62,
+            731745.0,
+            733089.88,
+            730024.31,
+            736999.0,
+            731623.31,
+            733064.44,
+            731658.12,
+            737353.5,
+            741953.69,
+            741222.56,
+            732415.06,
+            738404.44,
+            738879.88,
+            737888.75,
+            737764.19,
+            735058.31,
+            735632.31,
+            735484.38,
+            737854.56,
+            740799.31,
+            739865.38,
+            739366.19,
+            747628.62,
+            741588.62,
+            747334.19,
+            743181.25,
+            739330.06,
+            737311.19,
+            735330.75,
+            733527.25,
+            738658.81,
+            738658.25,
+            734789.31,
+            738353.25,
+            735457.25,
+            739378.69,
+            741045.88,
+            738788.25,
+            740125.31,
+            741190.94,
+            740976.75,
+            737659.12,
+            728793.94,
+            723222.06,
+            730580.75,
+            725812.88,
+            731432.25,
+            730551.75,
+            720756.0,
+            718676.06,
+            717268.44,
+            718119.81,
+            720519.81,
+            720208.12,
+            725725.94,
+            720258.25,
+            716825.06,
+            719608.0,
+            726920.38,
+            724274.69,
+            721624.25
+          ]
+        },
+        "profile": {
+          "summary": "trace/mix2048.rank0.kernels.json",
+          "span_us": 723912.07,
+          "busy_us": 723900.14,
+          "activities": 507,
+          "top_kernels": [
+            {
+              "name": "marlin::Marlin",
+              "us": 612030.27,
+              "pct": 84.52,
+              "calls": 216,
+              "example": "void marlin::Marlin<1125899906910725l, 1125899906843648l, 1125899906910725l, 1125899906910725l, 256, 4, 16, 4, false, 4, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int, int, int, int, int*, bool, bool, bool, int)"
+            },
+            {
+              "name": "flash::flash_fwd_splitkv_kernel",
+              "us": 70470.51,
+              "pct": 9.73,
+              "calls": 36,
+              "example": "void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::half_t, Flash_kernel_traits<128, 64, 128, 4, cutlass::half_t> >, true, false, false, false, true, false, false, false>(flash::Flash_fwd_params)"
+            },
+            {
+              "name": "vllm::act_and_mul_kernel",
+              "us": 19139.8,
+              "pct": 2.64,
+              "calls": 36,
+              "example": "void vllm::act_and_mul_kernel<c10::Half, __half2, &(c10::Half vllm::silu_kernel<c10::Half>(c10::Half const&, float)), &(__half2 vllm::packed_silu_kernel<__half2>(__half2 const&, float)), true, true, false, false>(c10::Half*, c10::Half const*, int, float, float, float)"
+            },
+            {
+              "name": "vllm::fused_add_rms_norm_kernel",
+              "us": 7746.77,
+              "pct": 1.07,
+              "calls": 72,
+              "example": "std::enable_if<(((8)>(0)))&&vllm::_typeConvert<c10::Half>::exists, void>::type vllm::fused_add_rms_norm_kernel<c10::Half, 8, true>(c10::Half*, long, c10::Half*, c10::Half const*, float, int, int, long)"
+            },
+            {
+              "name": "vllm::rms_norm_kernel",
+              "us": 7173.91,
+              "pct": 0.99,
+              "calls": 73,
+              "example": "void vllm::rms_norm_kernel<c10::Half, 8, 2, true>(c10::Half*, c10::Half const*, long, long, long, long, long, c10::Half const*, long, float, int, int)"
+            },
+            {
+              "name": "vllm::rotary_embedding_kernel",
+              "us": 5302.56,
+              "pct": 0.73,
+              "calls": 36,
+              "example": "void vllm::rotary_embedding_kernel<c10::Half, c10::Half, true>(long const*, c10::Half*, c10::Half*, c10::Half const*, int, long, long, long, int, int, int, long, bool)"
+            },
+            {
+              "name": "vllm::reshape_and_cache_flash_kernel",
+              "us": 2200.16,
+              "pct": 0.3,
+              "calls": 36,
+              "example": "void vllm::reshape_and_cache_flash_kernel<unsigned short, unsigned short, (vllm::Fp8KVCacheDataType)0>(unsigned short const*, unsigned short const*, unsigned short*, unsigned short*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)"
+            },
+            {
+              "name": "at::native::vectorized_gather_kernel",
+              "us": 95.93,
+              "pct": 0.01,
+              "calls": 1,
+              "example": "void at::native::vectorized_gather_kernel<16, long>(char*, char*, long*, int, long, long, long, long, bool)"
+            },
+            {
+              "name": "at::native::unrolled_elementwise_kernel",
+              "us": 2.54,
+              "pct": 0.0,
+              "calls": 1,
+              "example": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#4}::operator()() const::{lambda(long)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned in"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "case": "mix3584",
+    "requests": [
+      {
+        "query_len": 3583,
+        "kv_len": 3583,
+        "num_draft_tokens": 0,
+        "chunked": false
+      },
+      {
+        "query_len": 1,
+        "kv_len": 2048,
+        "num_draft_tokens": 0,
+        "chunked": false
+      }
+    ],
+    "median_us": 1395462.625,
+    "ranks": [
+      {
+        "num_tokens": 3584,
+        "kv_blocks": 89,
+        "routing": "real",
+        "num_local_tokens": 3584,
+        "num_tokens_after_padding": 3584,
+        "batch_order": [
+          "bench-1",
+          "bench-0"
+        ],
+        "timing_scope": "target_only",
+        "eager_repeat": {
+          "max_abs": 0.0,
+          "relative_rms": 0.0
+        },
+        "graph_vs_eager": {
+          "max_abs": 0.0,
+          "relative_rms": 0.0
+        },
+        "graph_deterministic": true,
+        "finite": true,
+        "state_reset_bytes": 556793856,
+        "latency_us": {
+          "timer": "graph_events",
+          "median": 1395462.625,
+          "sample_spread_pct": 6.680920600891113,
+          "mean": 1396355.75,
+          "std": 36190.0546875,
+          "min": 1316681.0,
+          "p90": 1443854.25,
+          "count": 75,
+          "samples_us": [
+            1444987.62,
+            1439918.38,
+            1481950.38,
+            1479698.38,
+            1392713.88,
+            1415234.88,
+            1429122.0,
+            1379389.5,
+            1425031.5,
+            1398832.38,
+            1385381.12,
+            1442154.12,
+            1441480.75,
+            1429832.5,
+            1461617.88,
+            1458113.5,
+            1410427.88,
+            1422729.25,
+            1398632.38,
+            1401379.62,
+            1402342.75,
+            1413709.88,
+            1446812.5,
+            1416996.12,
+            1410897.38,
+            1466566.75,
+            1447534.38,
+            1377667.62,
+            1356257.75,
+            1352324.38,
+            1410239.5,
+            1404304.62,
+            1383672.12,
+            1395216.5,
+            1400170.25,
+            1383035.25,
+            1366813.62,
+            1396952.62,
+            1391693.0,
+            1389199.0,
+            1370392.88,
+            1376773.12,
+            1403291.25,
+            1392771.38,
+            1397703.12,
+            1409265.62,
+            1395462.62,
+            1405363.5,
+            1389533.88,
+            1391418.62,
+            1383344.12,
+            1387050.38,
+            1370463.75,
+            1393605.25,
+            1403595.88,
+            1391634.25,
+            1391678.38,
+            1414861.0,
+            1425541.5,
+            1404257.88,
+            1384503.0,
+            1387187.25,
+            1410210.5,
+            1392490.62,
+            1372707.38,
+            1363411.88,
+            1336602.75,
+            1321846.38,
+            1327435.12,
+            1328790.75,
+            1326838.75,
+            1338060.25,
+            1316681.0,
+            1335572.5,
+            1335305.12
+          ]
+        },
+        "profile": {
+          "summary": "trace/mix3584.rank0.kernels.json",
+          "span_us": 1319619.51,
+          "busy_us": 1319434.92,
+          "activities": 651,
+          "top_kernels": [
+            {
+              "name": "marlin::Marlin",
+              "us": 1045243.56,
+              "pct": 79.16,
+              "calls": 360,
+              "example": "void marlin::Marlin<1125899906910725l, 1125899906843648l, 1125899906910725l, 1125899906910725l, 256, 4, 16, 4, false, 4, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int, int, int, int, int*, bool, bool, bool, int)"
+            },
+            {
+              "name": "flash::flash_fwd_splitkv_kernel",
+              "us": 191992.19,
+              "pct": 14.54,
+              "calls": 36,
+              "example": "void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::half_t, Flash_kernel_traits<128, 64, 128, 4, cutlass::half_t> >, true, false, false, false, true, false, false, false>(flash::Flash_fwd_params)"
+            },
+            {
+              "name": "vllm::act_and_mul_kernel",
+              "us": 33106.94,
+              "pct": 2.51,
+              "calls": 36,
+              "example": "void vllm::act_and_mul_kernel<c10::Half, __half2, &(c10::Half vllm::silu_kernel<c10::Half>(c10::Half const&, float)), &(__half2 vllm::packed_silu_kernel<__half2>(__half2 const&, float)), true, true, false, false>(c10::Half*, c10::Half const*, int, float, float, float)"
+            },
+            {
+              "name": "vllm::fused_add_rms_norm_kernel",
+              "us": 21027.72,
+              "pct": 1.59,
+              "calls": 72,
+              "example": "std::enable_if<(((8)>(0)))&&vllm::_typeConvert<c10::Half>::exists, void>::type vllm::fused_add_rms_norm_kernel<c10::Half, 8, true>(c10::Half*, long, c10::Half*, c10::Half const*, float, int, int, long)"
+            },
+            {
+              "name": "vllm::rms_norm_kernel",
+              "us": 13290.34,
+              "pct": 1.01,
+              "calls": 73,
+              "example": "void vllm::rms_norm_kernel<c10::Half, 8, 2, true>(c10::Half*, c10::Half const*, long, long, long, long, long, c10::Half const*, long, float, int, int)"
+            },
+            {
+              "name": "vllm::rotary_embedding_kernel",
+              "us": 11224.41,
+              "pct": 0.85,
+              "calls": 36,
+              "example": "void vllm::rotary_embedding_kernel<c10::Half, c10::Half, true>(long const*, c10::Half*, c10::Half*, c10::Half const*, int, long, long, long, int, int, int, long, bool)"
+            },
+            {
+              "name": "vllm::reshape_and_cache_flash_kernel",
+              "us": 4436.6,
+              "pct": 0.34,
+              "calls": 36,
+              "example": "void vllm::reshape_and_cache_flash_kernel<unsigned short, unsigned short, (vllm::Fp8KVCacheDataType)0>(unsigned short const*, unsigned short const*, unsigned short*, unsigned short*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)"
+            },
+            {
+              "name": "at::native::vectorized_gather_kernel",
+              "us": 161.16,
+              "pct": 0.01,
+              "calls": 1,
+              "example": "void at::native::vectorized_gather_kernel<16, long>(char*, char*, long*, int, long, long, long, long, bool)"
+            },
+            {
+              "name": "at::native::unrolled_elementwise_kernel",
+              "us": 2.66,
+              "pct": 0.0,
+              "calls": 1,
+              "example": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#4}::operator()() const::{lambda(long)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned in"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "case": "chunk512",
+    "requests": [
+      {
+        "query_len": 512,
+        "kv_len": 2048,
+        "num_draft_tokens": 0,
+        "chunked": true
+      }
+    ],
+    "median_us": 188377.859375,
+    "ranks": [
+      {
+        "num_tokens": 512,
+        "kv_blocks": 33,
+        "routing": "real",
+        "num_local_tokens": 512,
+        "num_tokens_after_padding": 512,
+        "batch_order": [
+          "bench-0"
+        ],
+        "timing_scope": "target_only",
+        "eager_repeat": {
+          "max_abs": 0.0,
+          "relative_rms": 0.0
+        },
+        "graph_vs_eager": {
+          "max_abs": 0.0,
+          "relative_rms": 0.0
+        },
+        "graph_deterministic": true,
+        "finite": true,
+        "state_reset_bytes": 94371840,
+        "latency_us": {
+          "timer": "graph_events",
+          "median": 188377.859375,
+          "sample_spread_pct": 8.793213844299316,
+          "mean": 191726.140625,
+          "std": 9553.9296875,
+          "min": 182131.328125,
+          "p90": 207734.796875,
+          "count": 75,
+          "samples_us": [
+            199310.62,
+            200614.5,
+            198807.3,
+            198627.36,
+            195678.23,
+            194931.58,
+            195564.83,
+            195597.98,
+            194828.27,
+            191676.75,
+            190683.61,
+            191982.02,
+            192339.64,
+            195080.61,
+            191178.44,
+            192696.55,
+            187945.19,
+            189249.98,
+            188320.89,
+            189048.64,
+            185658.95,
+            186863.06,
+            189267.11,
+            188487.94,
+            188456.31,
+            186231.94,
+            184488.06,
+            186194.59,
+            185407.42,
+            186956.58,
+            184842.33,
+            188159.81,
+            186032.98,
+            217610.66,
+            192590.08,
+            212469.64,
+            190469.78,
+            220222.95,
+            192908.89,
+            218658.72,
+            190664.91,
+            209259.08,
+            200289.41,
+            214534.16,
+            216251.64,
+            205448.41,
+            212566.53,
+            191610.11,
+            190054.72,
+            188377.86,
+            187724.2,
+            186808.52,
+            186736.86,
+            187813.16,
+            187021.06,
+            184730.27,
+            185023.86,
+            184014.88,
+            186523.94,
+            183731.97,
+            183724.94,
+            182605.28,
+            182690.84,
+            184016.95,
+            182601.53,
+            182173.8,
+            183726.02,
+            182826.23,
+            184351.81,
+            185874.53,
+            185110.62,
+            184531.33,
+            182131.33,
+            182596.89,
+            185171.84
+          ]
+        },
+        "profile": {
+          "summary": "trace/chunk512.rank0.kernels.json",
+          "span_us": 181649.56,
+          "busy_us": 181624.12,
+          "activities": 435,
+          "top_kernels": [
+            {
+              "name": "marlin::Marlin",
+              "us": 148056.99,
+              "pct": 80.29,
+              "calls": 144,
+              "example": "void marlin::Marlin<1125899906910725l, 1125899906843648l, 1125899906910725l, 1125899906910725l, 256, 4, 16, 4, false, 4, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int, int, int, int, int*, bool, bool, bool, int)"
+            },
+            {
+              "name": "flash::flash_fwd_splitkv_kernel",
+              "us": 27815.29,
+              "pct": 15.08,
+              "calls": 36,
+              "example": "void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::half_t, Flash_kernel_traits<128, 64, 128, 4, cutlass::half_t> >, true, false, false, false, true, false, false, false>(flash::Flash_fwd_params)"
+            },
+            {
+              "name": "vllm::act_and_mul_kernel",
+              "us": 3873.89,
+              "pct": 2.1,
+              "calls": 36,
+              "example": "void vllm::act_and_mul_kernel<c10::Half, __half2, &(c10::Half vllm::silu_kernel<c10::Half>(c10::Half const&, float)), &(__half2 vllm::packed_silu_kernel<__half2>(__half2 const&, float)), true, true, false, false>(c10::Half*, c10::Half const*, int, float, float, float)"
+            },
+            {
+              "name": "vllm::rms_norm_kernel",
+              "us": 1784.32,
+              "pct": 0.97,
+              "calls": 73,
+              "example": "void vllm::rms_norm_kernel<c10::Half, 8, 2, true>(c10::Half*, c10::Half const*, long, long, long, long, long, c10::Half const*, long, float, int, int)"
+            },
+            {
+              "name": "vllm::fused_add_rms_norm_kernel",
+              "us": 1729.78,
+              "pct": 0.94,
+              "calls": 72,
+              "example": "std::enable_if<(((8)>(0)))&&vllm::_typeConvert<c10::Half>::exists, void>::type vllm::fused_add_rms_norm_kernel<c10::Half, 8, true>(c10::Half*, long, c10::Half*, c10::Half const*, float, int, int, long)"
+            },
+            {
+              "name": "vllm::rotary_embedding_kernel",
+              "us": 730.75,
+              "pct": 0.4,
+              "calls": 36,
+              "example": "void vllm::rotary_embedding_kernel<c10::Half, c10::Half, true>(long const*, c10::Half*, c10::Half*, c10::Half const*, int, long, long, long, int, int, int, long, bool)"
+            },
+            {
+              "name": "vllm::reshape_and_cache_flash_kernel",
+              "us": 392.24,
+              "pct": 0.21,
+              "calls": 36,
+              "example": "void vllm::reshape_and_cache_flash_kernel<unsigned short, unsigned short, (vllm::Fp8KVCacheDataType)0>(unsigned short const*, unsigned short const*, unsigned short*, unsigned short*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)"
+            },
+            {
+              "name": "at::native::vectorized_gather_kernel",
+              "us": 22.4,
+              "pct": 0.01,
+              "calls": 1,
+              "example": "void at::native::vectorized_gather_kernel<16, long>(char*, char*, long*, int, long, long, long, long, bool)"
+            },
+            {
+              "name": "at::native::unrolled_elementwise_kernel",
+              "us": 2.45,
+              "pct": 0.0,
+              "calls": 1,
+              "example": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#4}::operator()() const::{lambda(long)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned in"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "case": "mixed_chunk512",
+    "requests": [
+      {
+        "query_len": 511,
+        "kv_len": 2048,
+        "num_draft_tokens": 0,
+        "chunked": true
+      },
+      {
+        "query_len": 1,
+        "kv_len": 2048,
+        "num_draft_tokens": 0,
+        "chunked": false
+      }
+    ],
+    "median_us": 190024.703125,
+    "ranks": [
+      {
+        "num_tokens": 512,
+        "kv_blocks": 65,
+        "routing": "real",
+        "num_local_tokens": 512,
+        "num_tokens_after_padding": 512,
+        "batch_order": [
+          "bench-1",
+          "bench-0"
+        ],
+        "timing_scope": "target_only",
+        "eager_repeat": {
+          "max_abs": 0.0,
+          "relative_rms": 0.0
+        },
+        "graph_vs_eager": {
+          "max_abs": 0.0,
+          "relative_rms": 0.0
+        },
+        "graph_deterministic": true,
+        "finite": true,
+        "state_reset_bytes": 122683392,
+        "latency_us": {
+          "timer": "graph_events",
+          "median": 190024.703125,
+          "sample_spread_pct": 3.1932361125946045,
+          "mean": 193017.5,
+          "std": 7915.45751953125,
+          "min": 185751.625,
+          "p90": 204281.875,
+          "count": 75,
+          "samples_us": [
+            197865.31,
+            195538.69,
+            194601.95,
+            194668.3,
+            195065.44,
+            195527.84,
+            195531.03,
+            192089.56,
+            190908.45,
+            220459.2,
+            193859.27,
+            191493.34,
+            194391.73,
+            194285.62,
+            193101.56,
+            191712.0,
+            190654.62,
+            189291.94,
+            189133.41,
+            190448.25,
+            189888.61,
+            188870.69,
+            188651.72,
+            190429.86,
+            190008.14,
+            189017.53,
+            188607.09,
+            188143.3,
+            186307.97,
+            187441.44,
+            186825.53,
+            186953.19,
+            188534.02,
+            189460.28,
+            189009.98,
+            188888.52,
+            189810.42,
+            188828.0,
+            186335.59,
+            188096.36,
+            186823.23,
+            185751.62,
+            186743.81,
+            205233.16,
+            202854.95,
+            188286.3,
+            189763.78,
+            189456.05,
+            213876.86,
+            187840.52,
+            207599.88,
+            198000.84,
+            189161.95,
+            218505.98,
+            188938.66,
+            191488.95,
+            191279.5,
+            218425.47,
+            193949.62,
+            190024.7,
+            190133.44,
+            211785.38,
+            194243.27,
+            188879.39,
+            190045.44,
+            190073.95,
+            212915.02,
+            193727.81,
+            187617.02,
+            187879.11,
+            189294.91,
+            187608.39,
+            190127.08,
+            187535.48,
+            189705.53
+          ]
+        },
+        "profile": {
+          "summary": "trace/mixed_chunk512.rank0.kernels.json",
+          "span_us": 189302.81,
+          "busy_us": 189280.0,
+          "activities": 435,
+          "top_kernels": [
+            {
+              "name": "marlin::Marlin",
+              "us": 149141.55,
+              "pct": 78.75,
+              "calls": 144,
+              "example": "void marlin::Marlin<1125899906910725l, 1125899906843648l, 1125899906910725l, 1125899906910725l, 256, 4, 16, 4, false, 4, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int, int, int, int, int*, bool, bool, bool, int)"
+            },
+            {
+              "name": "flash::flash_fwd_splitkv_kernel",
+              "us": 32022.48,
+              "pct": 16.91,
+              "calls": 36,
+              "example": "void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::half_t, Flash_kernel_traits<128, 64, 128, 4, cutlass::half_t> >, true, false, false, false, true, false, false, false>(flash::Flash_fwd_params)"
+            },
+            {
+              "name": "vllm::act_and_mul_kernel",
+              "us": 4002.11,
+              "pct": 2.11,
+              "calls": 36,
+              "example": "void vllm::act_and_mul_kernel<c10::Half, __half2, &(c10::Half vllm::silu_kernel<c10::Half>(c10::Half const&, float)), &(__half2 vllm::packed_silu_kernel<__half2>(__half2 const&, float)), true, true, false, false>(c10::Half*, c10::Half const*, int, float, float, float)"
+            },
+            {
+              "name": "vllm::rms_norm_kernel",
+              "us": 1564.53,
+              "pct": 0.83,
+              "calls": 73,
+              "example": "void vllm::rms_norm_kernel<c10::Half, 8, 2, true>(c10::Half*, c10::Half const*, long, long, long, long, long, c10::Half const*, long, float, int, int)"
+            },
+            {
+              "name": "vllm::fused_add_rms_norm_kernel",
+              "us": 1515.12,
+              "pct": 0.8,
+              "calls": 72,
+              "example": "std::enable_if<(((8)>(0)))&&vllm::_typeConvert<c10::Half>::exists, void>::type vllm::fused_add_rms_norm_kernel<c10::Half, 8, true>(c10::Half*, long, c10::Half*, c10::Half const*, float, int, int, long)"
+            },
+            {
+              "name": "vllm::rotary_embedding_kernel",
+              "us": 730.95,
+              "pct": 0.39,
+              "calls": 36,
+              "example": "void vllm::rotary_embedding_kernel<c10::Half, c10::Half, true>(long const*, c10::Half*, c10::Half*, c10::Half const*, int, long, long, long, int, int, int, long, bool)"
+            },
+            {
+              "name": "vllm::reshape_and_cache_flash_kernel",
+              "us": 398.31,
+              "pct": 0.21,
+              "calls": 36,
+              "example": "void vllm::reshape_and_cache_flash_kernel<unsigned short, unsigned short, (vllm::Fp8KVCacheDataType)0>(unsigned short const*, unsigned short const*, unsigned short*, unsigned short*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)"
+            },
+            {
+              "name": "at::native::vectorized_gather_kernel",
+              "us": 17.69,
+              "pct": 0.01,
+              "calls": 1,
+              "example": "void at::native::vectorized_gather_kernel<16, long>(char*, char*, long*, int, long, long, long, long, bool)"
+            },
+            {
+              "name": "at::native::unrolled_elementwise_kernel",
+              "us": 2.5,
+              "pct": 0.0,
+              "calls": 1,
+              "example": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#4}::operator()() const::{lambda(long)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned in"
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

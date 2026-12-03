@@ -1,0 +1,73 @@
+{
+ "trace": "trace/mix64.rank0.trace.json.gz",
+ "replays": 3,
+ "span_us": 30745.35,
+ "busy_us": 30518.73,
+ "pre_forward_us": 371.68,
+ "activities": 435,
+ "kernels": [
+  {
+   "name": "marlin::Marlin",
+   "us": 23711.02,
+   "pct": 75.78,
+   "calls": 144,
+   "example": "void marlin::Marlin<1125899906910725l, 1125899906843648l, 1125899906910725l, 1125899906910725l, 256, 4, 16, 4, false, 4, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int, int, int, int, int*, bool, bool, bool, int)"
+  },
+  {
+   "name": "flash::flash_fwd_splitkv_kernel",
+   "us": 6253.17,
+   "pct": 19.98,
+   "calls": 36,
+   "example": "void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::half_t, Flash_kernel_traits<128, 64, 128, 4, cutlass::half_t> >, true, false, false, false, true, false, false, false>(flash::Flash_fwd_params)"
+  },
+  {
+   "name": "vllm::fused_add_rms_norm_kernel",
+   "us": 437.28,
+   "pct": 1.4,
+   "calls": 72,
+   "example": "std::enable_if<(((8)>(0)))&&vllm::_typeConvert<c10::Half>::exists, void>::type vllm::fused_add_rms_norm_kernel<c10::Half, 8, true>(c10::Half*, long, c10::Half*, c10::Half const*, float, int, int, long)"
+  },
+  {
+   "name": "vllm::rms_norm_kernel",
+   "us": 321.9,
+   "pct": 1.03,
+   "calls": 73,
+   "example": "void vllm::rms_norm_kernel<c10::Half, 8, 2, true>(c10::Half*, c10::Half const*, long, long, long, long, long, c10::Half const*, long, float, int, int)"
+  },
+  {
+   "name": "vllm::act_and_mul_kernel",
+   "us": 309.42,
+   "pct": 0.99,
+   "calls": 36,
+   "example": "void vllm::act_and_mul_kernel<c10::Half, __half2, &(c10::Half vllm::silu_kernel<c10::Half>(c10::Half const&, float)), &(__half2 vllm::packed_silu_kernel<__half2>(__half2 const&, float)), true, true, false, false>(c10::Half*, c10::Half const*, int, float, float, float)"
+  },
+  {
+   "name": "vllm::rotary_embedding_kernel",
+   "us": 155.08,
+   "pct": 0.5,
+   "calls": 36,
+   "example": "void vllm::rotary_embedding_kernel<c10::Half, c10::Half, true>(long const*, c10::Half*, c10::Half*, c10::Half const*, int, long, long, long, int, int, int, long, bool)"
+  },
+  {
+   "name": "vllm::reshape_and_cache_flash_kernel",
+   "us": 96.53,
+   "pct": 0.31,
+   "calls": 36,
+   "example": "void vllm::reshape_and_cache_flash_kernel<unsigned short, unsigned short, (vllm::Fp8KVCacheDataType)0>(unsigned short const*, unsigned short const*, unsigned short*, unsigned short*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)"
+  },
+  {
+   "name": "at::native::vectorized_gather_kernel",
+   "us": 4.14,
+   "pct": 0.01,
+   "calls": 1,
+   "example": "void at::native::vectorized_gather_kernel<16, long>(char*, char*, long*, int, long, long, long, long, bool)"
+  },
+  {
+   "name": "at::native::unrolled_elementwise_kernel",
+   "us": 1.46,
+   "pct": 0.0,
+   "calls": 1,
+   "example": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#4}::operator()() const::{lambda(long)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned in"
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+W1203 15:51:56.080000 4604 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1203 15:51:56.080000 4604 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1203 15:51:56.081000 4604 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+qkv 512 {'marlin': 0.722, 'cuda_dequant_gemm': 1.04, 'triton_dequant_gemm': 0.876}
+qkv 2048 {'marlin': 3.183, 'cuda_dequant_gemm': 4.084, 'triton_dequant_gemm': 3.946}
+qkv 3584 {'marlin': 5.827, 'cuda_dequant_gemm': 7.642, 'triton_dequant_gemm': 7.572}
+gate_up 512 {'marlin': 2.463, 'cuda_dequant_gemm': 4.391, 'triton_dequant_gemm': 3.329}
+gate_up 2048 {'marlin': 12.053, 'cuda_dequant_gemm': 15.37, 'triton_dequant_gemm': 15.083}
+gate_up 3584 {'marlin': 22.384, 'cuda_dequant_gemm': 24.794, 'triton_dequant_gemm': 25.051}
+out 512 {'marlin': 0.432, 'cuda_dequant_gemm': 0.638, 'triton_dequant_gemm': 0.547}
+out 2048 {'marlin': 2.013, 'cuda_dequant_gemm': 2.482, 'triton_dequant_gemm': 2.362}
+out 3584 {'marlin': 3.684, 'cuda_dequant_gemm': 5.026, 'triton_dequant_gemm': 4.875}
+down 512 {'marlin': 1.18, 'cuda_dequant_gemm': 2.038, 'triton_dequant_gemm': 1.604}
+down 2048 {'marlin': 5.756, 'cuda_dequant_gemm': 7.499, 'triton_dequant_gemm': 7.121}
+down 3584 {'marlin': 9.67, 'cuda_dequant_gemm': 11.961, 'triton_dequant_gemm': 11.516}

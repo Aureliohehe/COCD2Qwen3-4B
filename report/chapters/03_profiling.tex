@@ -28,6 +28,8 @@
 \reportfigure{nsight-timeline}{目标工作负载的 Nsight Systems GPU 时间线}{fig:timeline}{在时间线上标出阶段边界、热点 Kernel、执行间隙与 CPU 调用。}
 
 \section{优化对象选择}
-候选筛选可结合独立的 KV 长度扫描，归档见 \path{experiments/2026-12-02-rtx4060-attention-decode/}。扫描使用逐 Shape 的 GPU forward 计时，绕过请求调度与采样。引用扫描结果时填写相应工作负载及计时范围。
+小批次 decode 上，FlashAttention~2 与 Triton Attention 的逐形状配对结果随轮次变号。QK Norm + RoPE 融合减少了局部 GPU 时间，但整批延迟的变化也随轮次变号。Marlin 的默认配置在四组真实投影的 16 个小批次形状中均取得最低中位数。LM head 两条路径的有效读取带宽与冷缓存只读对照相近。这些结果将后续测量集中在 prefill 的 Marlin 分派边界。
 
-\todo{按调用频率、累计耗时、端到端关键路径占比、理论上限、覆盖范围及上游需求比较候选算子。明确最终选择、证据和仍需验证的假设。}
+在 \texttt{LLM.generate} 的单输出 token 实验中，输入由 64 增至 65 token 时延迟中位数由 35.39 增至 42.55~ms，输入由 128 增至 129 token 时由 60.04 增至 66.82~ms。两处边界的 Marlin launch 均由 144 次增至 288 次。交替顺序的独立 GPU forward 复测覆盖纯 prefill 及与一条 decode 请求混合的场景，两个批次类型均观察到额外的尾块 launch。混合批次在 128/129 边界的步时差低于各形状的组间波动。
+
+算子对照将激活行数补至下一个 64 的倍数，并比较默认分派、预填充与计入输入拷贝的填充。CUPTI 复跑中，计入拷贝的填充在八个形状上慢 22.2\%--60.3\%，全部通过与默认输出的数值检查。填充策略未进入端到端实现。原始样本、数值日志及复跑脚本见 \path{experiments/2026-12-02-rtx4060-prefill-mixed/}。
