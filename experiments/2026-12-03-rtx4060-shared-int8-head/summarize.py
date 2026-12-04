@@ -24,7 +24,10 @@ def model_summary(root):
     out = {}
     ids_ref = None
     prediction_ref = None
-    for mode in MODES:
+    modes = MODES
+    if (root / "exact" / "results.json").is_file():
+        modes = (*modes, "exact")
+    for mode in modes:
         location = root / mode
         data = json.loads((location / "results.json").read_text())
         questions = data["arc"]
@@ -60,7 +63,10 @@ def model_summary(root):
 def serving_summary(root):
     result = {}
     trace_ref = None
-    for mode in ("separate", "shared"):
+    modes = ["separate", "shared"]
+    if (root / "exact" / "results.json.gz").is_file():
+        modes.append("exact")
+    for mode in modes:
         location = root / mode
         with gzip.open(location / "results.json.gz", "rt") as source:
             rows = json.load(source)
@@ -86,16 +92,16 @@ def serving_summary(root):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("root", type=Path)
+    parser.add_argument("--serving-only", action="store_true")
     args = parser.parse_args()
-    print(
-        json.dumps(
-            {
-                "model": model_summary(args.root / "model"),
-                "serving": serving_summary(args.root / "serving"),
-            },
-            indent=2,
-        )
-    )
+    if args.serving_only:
+        result = serving_summary(args.root)
+    else:
+        result = {
+            "model": model_summary(args.root / "model"),
+            "serving": serving_summary(args.root / "serving"),
+        }
+    print(json.dumps(result, indent=2))
 
 
 if __name__ == "__main__":

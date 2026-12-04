@@ -13,13 +13,16 @@ mkdir -p "$out"
 out=$(realpath "$out")
 
 opts=()
+script=benchmark.py
 case "$mode" in
   base) ;;
   eagle3) opts+=(--draft "$draft") ;;
+  mixed-base) script=mixed.py ;;
+  mixed-eagle3) script=mixed.py; opts+=(--draft "$draft") ;;
   *) printf 'Unknown mode %s\n' "$mode" >&2; exit 2 ;;
 esac
 
 export HF_HUB_OFFLINE=1 VLLM_ENABLE_V1_MULTIPROCESSING=0 PYTHONDONTWRITEBYTECODE=1
 export VLLM_CACHE_ROOT="$out/$mode-cache/vllm" TORCHINDUCTOR_CACHE_DIR="$out/$mode-cache/inductor"
-uv run --no-project --python "$venv/bin/python" "$venv/bin/python" "$src/benchmark.py" \
+uv run --no-project --python "$venv/bin/python" "$venv/bin/python" "$src/$script" \
   "$model" "$out/$mode.json" "${opts[@]}" "$@" > "$out/$mode.log" 2>&1

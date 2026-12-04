@@ -123,6 +123,22 @@ def measure(llm, inputs, params, batch_size, workload):
     return {"elapsed_s": elapsed, "counters": delta, "requests": rows}
 
 
+def create_llm(model, speculation):
+    return LLM(
+        model=model,
+        speculative_config=speculation,
+        max_model_len=1024,
+        max_num_seqs=8,
+        max_num_batched_tokens=1024,
+        kv_cache_memory_bytes=768 * 1024**2,
+        gpu_memory_utilization=0.68,
+        enable_prefix_caching=False,
+        disable_log_stats=False,
+        attention_config={"backend": "FLASH_ATTN"},
+        structured_outputs_config={"backend": "xgrammar"},
+    )
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("model")
@@ -137,19 +153,7 @@ def main():
             "model": args.draft,
             "num_speculative_tokens": 3,
         }
-    llm = LLM(
-        model=args.model,
-        speculative_config=speculation,
-        max_model_len=1024,
-        max_num_seqs=8,
-        max_num_batched_tokens=1024,
-        kv_cache_memory_bytes=768 * 1024**2,
-        gpu_memory_utilization=0.68,
-        enable_prefix_caching=False,
-        disable_log_stats=False,
-        attention_config={"backend": "FLASH_ATTN"},
-        structured_outputs_config={"backend": "xgrammar"},
-    )
+    llm = create_llm(args.model, speculation)
     result = {"model": args.model, "draft": args.draft, "rows": []}
     for workload in ("english", "chinese", "json"):
         inputs = prompts(llm.get_tokenizer(), workload)

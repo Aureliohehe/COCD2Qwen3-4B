@@ -29,6 +29,8 @@ case "$step" in
     "${py[@]}" "$mixed/summarize.py" "$out/mixed"
     "${py[@]}" "$kv/summarize.py" "$kv/data" > "$out/kv-ablation.csv"
     "${py[@]}" "$shared/summarize.py" "$shared/data" > "$out/shared.json"
+    "${py[@]}" "$shared/summarize.py" "$shared/data/exact-online" --serving-only \
+      > "$out/exact-online.json"
     ;;
   kernel)
     if [[ -z "${CUPTI_BINDINGS:-}" ]]; then
@@ -67,7 +69,7 @@ case "$step" in
     ;;
   shared)
     bash "$head/prepare-arc.sh" "$out"
-    for mode in shared fp16 separate; do
+    for mode in shared fp16 separate exact; do
       bash "$shared/run-model.sh" "$out/model/$mode" "$mode" "$out/arc-sample.json"
     done
     bash "$shared/run-serving.sh" "$out/serving"

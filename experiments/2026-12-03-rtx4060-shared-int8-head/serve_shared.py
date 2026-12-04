@@ -11,7 +11,7 @@ from vllm.v1.worker.gpu_worker import Worker
 
 class SharedServingWorker(Worker):
     def __init__(self, *args, **kwargs):
-        install_shared()
+        install_shared(exact=os.environ.get("HEAD_EXPERIMENT_VARIANT") == "exact")
         with open(os.environ["HEAD_EXPERIMENT_COUNTS"], "w+b") as output:
             output.truncate(2 * BUCKETS * COUNTER.size)
             counters = mmap.mmap(output.fileno(), 0)

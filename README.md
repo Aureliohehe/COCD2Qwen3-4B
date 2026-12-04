@@ -18,3 +18,4 @@
 - [2026-12-03 · RTX 4060 固定显存下 INT8 LM head 的混合流量对照](experiments/2026-12-03-rtx4060-int8-head-mixed/README.md)
 - [2026-12-03 · 6 请求/秒混合负载的 LM head 与 KV 容量消融](experiments/2026-12-03-rtx4060-lm-head-kv-ablation/README.md)
 - [2026-12-03 · RTX 4060 上共享 Marlin INT8 权重与 Triton 直接查表](experiments/2026-12-03-rtx4060-shared-int8-head/README.md)
+- [2026-12-03 · RTX 4060 上 EAGLE-3 的中英文问答与混合回放](experiments/2026-12-03-rtx4060-eagle3-71275/README.md)

@@ -23,7 +23,7 @@ stop() {
   fi
 }
 trap stop EXIT
-for mode in separate shared; do
+for mode in separate shared exact; do
   dir="$out/$mode"
   mkdir -p "$dir"
   if [[ -f "$dir/results.json.gz" ]] &&
@@ -40,8 +40,9 @@ for mode in separate shared; do
     (
       cd "$dir"
       export HEAD_EXPERIMENT_COUNTS="$dir/heads.bin"
-      export VLLM_CACHE_ROOT="$out/cache-shared/vllm"
-      export TORCHINDUCTOR_CACHE_DIR="$out/cache-shared/inductor"
+      export HEAD_EXPERIMENT_VARIANT="$mode"
+      export VLLM_CACHE_ROOT="$out/cache-$mode/vllm"
+      export TORCHINDUCTOR_CACHE_DIR="$out/cache-$mode/inductor"
       exec uv run --no-project --python "$venv/bin/python" "$venv/bin/vllm" serve "$model" \
         --served-model-name qwen3 --host 127.0.0.1 --port 8127 --max-model-len 2048 \
         --max-num-seqs 12 --max-num-batched-tokens 1024 --gpu-memory-utilization 0.64 \
