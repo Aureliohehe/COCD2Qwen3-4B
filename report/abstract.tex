@@ -1,7 +1,7 @@
 \chapter*{摘\quad 要}
 \addcontentsline{toc}{chapter}{摘要}
 本项目在 RTX 4060 Laptop GPU 上定位了 Qwen3-4B-AWQ 小批次解码的输出投影访存瓶颈。单独构造 INT8 LM head 可加速逐 token 输出，但额外权重副本会挤占 KV Cache。为回收这部分容量，本文实现了 Triton 查表 kernel，从 Marlin 打包布局直接抽取词嵌入，并让输入查表与输出投影共用一份组 128 的 INT8 权重。抽样查表的 4,352 行与量化后的行优先参考逐元素一致。与保留 FP16 输入嵌入和独立 INT8 输出副本的原型相比，词表权重驻留从 1118.6 MiB 降至 376.7 MiB，所测模型配置的可用 KV 容量从 9,728 增至 17,408 token。Batch 1 的逐 token 延迟中位数为 15.03 ms，FP16 基线为 17.17 ms。三种方案在 128 题 ARC-Challenge 固定子集均答对 109 题，共享方案有一道题的选项与 FP16 不同。保留原始 FP16 输入的共享版在三轮 6 请求/秒混合回放中，相对独立 INT8 副本的长请求 P95 TTFT 降低 15.7\%--22.0\%。
-等 KV 容量的复测中，将两方案同设为 9,728 token 后，三条序列在两种启动顺序下的长请求 P95 TTFT 配对变化中位数为 +1.2\%，抢占次数逐序列一致。
+同日消融中，无损输入共享版的 KV 容量从 9,728 提高至 14,848 token，长请求 P95 TTFT 的配对中位数下降 22.0\%，输出吞吐的配对中位数提高 8.9\%。同为 9,728 token 时，无损输入共享版相对独立副本的长请求 P95 TTFT 配对中位数下降 1.4\%。
 
 \noindent\textbf{关键词}\quad vLLM；Triton；共享词表权重；INT8；KV Cache
 
@@ -9,7 +9,7 @@
 \section*{Abstract}
 \addcontentsline{toc}{chapter}{Abstract}
 \noindent This project studies the memory-bound output projection of Qwen3-4B-AWQ on an RTX 4060 Laptop GPU. A separate INT8 output head improves decode speed but consumes memory that can otherwise hold KV cache. We implement a Triton embedding lookup that reads Marlin-packed weights directly, allowing input embeddings and logits to share one groupwise INT8 table. The lookup exactly matched the quantized row-major reference on 4,352 sampled vocabulary rows. Compared with separate FP16 input and INT8 output weights, the shared design reduced persistent vocabulary storage from 1118.6 MiB to 376.7 MiB and increased KV capacity from 9,728 to 17,408 tokens under the tested model configuration. Batch-one median inter-token latency was 15.03 ms, compared with 17.17 ms for FP16. Each variant answered 109 of 128 fixed ARC-Challenge questions correctly, with one changed prediction for the shared design relative to FP16. In three mixed-workload replays at six requests per second, the shared variant that restores the original FP16 inputs reduced long-request P95 time to first token by 15.7\%--22.0\% relative to the separate INT8 head.
-At a matched KV capacity of 9,728 tokens, the median paired change in long-request P95 time to first token was +1.2\% across the three traces in two startup orders, with identical preemption counts per trace.
+In a same-day ablation, expanding KV capacity from 9,728 to 14,848 tokens for the shared design lowered long-request P95 time to first token by a paired median of 22.0\% and increased output throughput by 8.9\%. At a matched capacity of 9,728 tokens, the shared design lowered long-request P95 time to first token by a paired median of 1.4\% relative to the separate head.
 
 \medskip
 \noindent\textbf{Keywords}\quad vLLM, Triton, shared vocabulary weights, INT8, KV cache
