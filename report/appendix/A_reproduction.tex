@@ -15,3 +15,5 @@ make -C report
 \end{lstlisting}
 
 算子复跑需要 CUDA 13 系列运行库和 CUPTI Python 13.2，脚本可把 CUPTI 安装到实验目录。模型质量复跑从 ARC 数据仓库下载固定修订的 parquet 文件，并核验哈希。其余 GPU 脚本默认离线读取模型缓存。基线离线采集的完整命令、权重快照和 token 种子见基线归档\cite{baselinearchive}，\texttt{summary} 子命令按归档时区重新分析其时间戳。服务实验的逐轮 P95、命中比例和抢占数可从附录~\ref{app:data} 的原始数据重算。
+
+无损输入版的同容量回放使用 \path{experiments/2026-12-06-rtx4060-exact-head-equal-kv/run.sh}，传入新的输出目录。相邻的 \path{summarize.py} 核对实际 KV 容量、INT8 投影分派和逐请求序列，并计算配对差值。完整命令见该实验目录的 README。

@@ -33,3 +33,5 @@
   \item \path{experiments/2026-12-03-rtx4060-lm-head-kv-ablation/} 保存 6 请求/秒的同容量归因对照。
 \end{itemize}
 \noindent 共享打包权重、直接查表与整模型比较见 \path{experiments/2026-12-03-rtx4060-shared-int8-head/data/}。其中 \path{serving/} 保存原两方案在线对照，\path{exact-online/} 保存加入无损输入版后的三方案逐请求数据和启动日志。
+
+无损输入版的同容量对照见 \path{experiments/2026-12-06-rtx4060-exact-head-equal-kv/}。两种启动顺序的逐请求记录、服务日志与汇总分别保存在 \path{data/pair-1/}、\path{data/pair-2/} 和 \path{data/summary.json}。
