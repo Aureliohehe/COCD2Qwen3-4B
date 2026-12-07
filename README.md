@@ -21,3 +21,4 @@
 - [2026-12-03 · RTX 4060 上 EAGLE-3 的中英文问答与混合回放](experiments/2026-12-03-rtx4060-eagle3-71275/README.md)
 - [2026-12-06 · RTX 4060 上无损输入共享 INT8 的同 KV 容量回放](experiments/2026-12-06-rtx4060-exact-head-equal-kv/README.md)
 - [2026-12-06 · RTX 4060 上无损输入共享 INT8 的同日 KV 容量消融](experiments/2026-12-06-rtx4060-exact-head-kv-ablation/README.md)
+- [2026-12-07 · RTX 4060 上 Qwen3-4B-AWQ 的混合流量与达标吞吐扫描](experiments/2026-12-07-rtx4060-mixed-slo-goodput/README.md)

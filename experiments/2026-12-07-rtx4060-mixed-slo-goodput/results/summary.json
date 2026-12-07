@@ -1,0 +1,1388 @@
+[
+  {
+    "phase": "confirmation",
+    "window_s": 24,
+    "rate_rps": 1.5,
+    "arm": "fp16",
+    "output_tps": {
+      "median": 70.30557941753248,
+      "min": 69.3376365353515,
+      "max": 71.24057175017249
+    },
+    "preemptions": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+    },
+    "mean_queue_ms": {
+      "median": 0.011408083183697373,
+      "min": 0.009316555608367909,
+      "max": 0.011478555481719215
+    },
+    "kv_tokens": {
+      "median": 14848,
+      "min": 14848,
+      "max": 14848
+    },
+    "short_goodput_rps": {
+      "median": 0.44138541775976076,
+      "min": 0.3661748927996483,
+      "max": 0.4947261927095312
+    },
+    "short_ttft_p95_ms": {
+      "median": 769.7663799990551,
+      "min": 616.2116070008778,
+      "max": 840.5855560013151
+    },
+    "short_attainment": {
+      "median": 0.4583333333333333,
+      "min": 0.375,
+      "max": 0.5
+    },
+    "short_slo_met": 32,
+    "short_requests": 72,
+    "short_miss_ttft_only": 14,
+    "short_miss_itl_only": 12,
+    "short_miss_both": 14,
+    "long_goodput_rps": {
+      "median": 0.4882331903995311,
+      "min": 0.4815113648288299,
+      "max": 0.4947261927095312
+    },
+    "long_ttft_p95_ms": {
+      "median": 988.8458819987136,
+      "min": 884.982730000047,
+      "max": 1140.5619979996118
+    },
+    "long_attainment": {
+      "median": 1.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "long_slo_met": 36,
+    "long_requests": 36,
+    "long_miss_ttft_only": 0,
+    "long_miss_itl_only": 0,
+    "long_miss_both": 0
+  },
+  {
+    "phase": "confirmation",
+    "window_s": 24,
+    "rate_rps": 1.5,
+    "arm": "separate",
+    "output_tps": {
+      "median": 70.44761972135844,
+      "min": 68.9004466459666,
+      "max": 71.65726413566753
+    },
+    "preemptions": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+    },
+    "mean_queue_ms": {
+      "median": 0.01101005576250221,
+      "min": 0.009621249975882366,
+      "max": 0.01171013900602702
+    },
+    "kv_tokens": {
+      "median": 11776,
+      "min": 11776,
+      "max": 11776
+    },
+    "short_goodput_rps": {
+      "median": 0.407682984498602,
+      "min": 0.3588564929477427,
+      "max": 0.5805565381361952
+    },
+    "short_ttft_p95_ms": {
+      "median": 792.9598340015218,
+      "min": 709.728425998037,
+      "max": 856.0191600008693
+    },
+    "short_attainment": {
+      "median": 0.4166666666666667,
+      "min": 0.375,
+      "max": 0.5833333333333334
+    },
+    "short_slo_met": 33,
+    "short_requests": 72,
+    "short_miss_ttft_only": 14,
+    "short_miss_itl_only": 9,
+    "short_miss_both": 16,
+    "long_goodput_rps": {
+      "median": 0.48921958139832245,
+      "min": 0.47847532393032355,
+      "max": 0.4976198898310245
+    },
+    "long_ttft_p95_ms": {
+      "median": 1016.7504050004936,
+      "min": 903.9771829993697,
+      "max": 1126.627734000067
+    },
+    "long_attainment": {
+      "median": 1.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "long_slo_met": 36,
+    "long_requests": 36,
+    "long_miss_ttft_only": 0,
+    "long_miss_itl_only": 0,
+    "long_miss_both": 0
+  },
+  {
+    "phase": "confirmation",
+    "window_s": 24,
+    "rate_rps": 1.5,
+    "arm": "exact",
+    "output_tps": {
+      "median": 70.80420135802021,
+      "min": 68.52032570465951,
+      "max": 71.74026545994931
+    },
+    "preemptions": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+    },
+    "mean_queue_ms": {
+      "median": 0.010769638922485884,
+      "min": 0.010051722508958645,
+      "max": 0.012173861048520647
+    },
+    "kv_tokens": {
+      "median": 14848,
+      "min": 14848,
+      "max": 14848
+    },
+    "short_goodput_rps": {
+      "median": 0.45072118920036014,
+      "min": 0.356876696378435,
+      "max": 0.5812290025690339
+    },
+    "short_ttft_p95_ms": {
+      "median": 824.9400960012281,
+      "min": 776.5374629998405,
+      "max": 858.4878749970812
+    },
+    "short_attainment": {
+      "median": 0.4583333333333333,
+      "min": 0.375,
+      "max": 0.5833333333333334
+    },
+    "short_slo_met": 34,
+    "short_requests": 72,
+    "short_miss_ttft_only": 17,
+    "short_miss_itl_only": 8,
+    "short_miss_both": 13,
+    "long_goodput_rps": {
+      "median": 0.4916958427640292,
+      "min": 0.47583559517124663,
+      "max": 0.4981962879163147
+    },
+    "long_ttft_p95_ms": {
+      "median": 1141.9443009981478,
+      "min": 871.5352429971972,
+      "max": 1169.607398001972
+    },
+    "long_attainment": {
+      "median": 1.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "long_slo_met": 36,
+    "long_requests": 36,
+    "long_miss_ttft_only": 0,
+    "long_miss_itl_only": 0,
+    "long_miss_both": 0
+  },
+  {
+    "phase": "confirmation",
+    "window_s": 24,
+    "rate_rps": 3.0,
+    "arm": "fp16",
+    "output_tps": {
+      "median": 133.2650144735258,
+      "min": 125.14528025420722,
+      "max": 134.59648014684578
+    },
+    "preemptions": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+    },
+    "mean_queue_ms": {
+      "median": 638.1582894587659,
+      "min": 388.175909514353,
+      "max": 1683.3469026528292
+    },
+    "kv_tokens": {
+      "median": 14848,
+      "min": 14848,
+      "max": 14848
+    },
+    "short_goodput_rps": {
+      "median": 0.10863305577622155,
+      "min": 0.0,
+      "max": 0.15424191489991412
+    },
+    "short_ttft_p95_ms": {
+      "median": 2103.4553990029963,
+      "min": 1940.6847489990469,
+      "max": 4435.043200999644
+    },
+    "short_attainment": {
+      "median": 0.0625,
+      "min": 0.0,
+      "max": 0.08333333333333333
+    },
+    "short_slo_met": 7,
+    "short_requests": 144,
+    "short_miss_ttft_only": 17,
+    "short_miss_itl_only": 13,
+    "short_miss_both": 107,
+    "long_goodput_rps": {
+      "median": 0.35051166704907755,
+      "min": 0.18105509296036926,
+      "max": 0.5012862234247208
+    },
+    "long_ttft_p95_ms": {
+      "median": 2520.3438120006467,
+      "min": 2182.1597929993004,
+      "max": 4541.560362002201
+    },
+    "long_attainment": {
+      "median": 0.375,
+      "min": 0.20833333333333334,
+      "max": 0.5416666666666666
+    },
+    "long_slo_met": 27,
+    "long_requests": 72,
+    "long_miss_ttft_only": 23,
+    "long_miss_itl_only": 13,
+    "long_miss_both": 9
+  },
+  {
+    "phase": "confirmation",
+    "window_s": 24,
+    "rate_rps": 3.0,
+    "arm": "separate",
+    "output_tps": {
+      "median": 131.6701613443188,
+      "min": 123.93844015747895,
+      "max": 133.03435100903667
+    },
+    "preemptions": {
+      "median": 3,
+      "min": 3,
+      "max": 7
+    },
+    "mean_queue_ms": {
+      "median": 986.3584597641319,
+      "min": 363.94930554186226,
+      "max": 1830.5136061526355
+    },
+    "kv_tokens": {
+      "median": 11776,
+      "min": 11776,
+      "max": 11776
+    },
+    "short_goodput_rps": {
+      "median": 0.10758545152558936,
+      "min": 0.0,
+      "max": 0.1154812074731221
+    },
+    "short_ttft_p95_ms": {
+      "median": 2909.817837000446,
+      "min": 2279.6945230002166,
+      "max": 4708.483580998291
+    },
+    "short_attainment": {
+      "median": 0.0625,
+      "min": 0.0,
+      "max": 0.0625
+    },
+    "short_slo_met": 6,
+    "short_requests": 144,
+    "short_miss_ttft_only": 35,
+    "short_miss_itl_only": 11,
+    "short_miss_both": 92,
+    "long_goodput_rps": {
+      "median": 0.28689453740157167,
+      "min": 0.22859403011166463,
+      "max": 0.6928872448387325
+    },
+    "long_ttft_p95_ms": {
+      "median": 3083.8328810023086,
+      "min": 2561.0319349980273,
+      "max": 4943.39000400214
+    },
+    "long_attainment": {
+      "median": 0.3333333333333333,
+      "min": 0.25,
+      "max": 0.75
+    },
+    "long_slo_met": 32,
+    "long_requests": 72,
+    "long_miss_ttft_only": 39,
+    "long_miss_itl_only": 1,
+    "long_miss_both": 0
+  },
+  {
+    "phase": "confirmation",
+    "window_s": 24,
+    "rate_rps": 3.0,
+    "arm": "exact",
+    "output_tps": {
+      "median": 133.1485308368036,
+      "min": 125.15536337213092,
+      "max": 136.12005247834287
+    },
+    "preemptions": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+    },
+    "mean_queue_ms": {
+      "median": 545.5983445831912,
+      "min": 462.8703349718914,
+      "max": 1902.9780907915967
+    },
+    "kv_tokens": {
+      "median": 14848,
+      "min": 14848,
+      "max": 14848
+    },
+    "short_goodput_rps": {
+      "median": 0.07705354793796504,
+      "min": 0.0,
+      "max": 0.10864180848275254
+    },
+    "short_ttft_p95_ms": {
+      "median": 2061.7637430004834,
+      "min": 1947.251827998116,
+      "max": 4683.955939999578
+    },
+    "short_attainment": {
+      "median": 0.041666666666666664,
+      "min": 0.0,
+      "max": 0.0625
+    },
+    "short_slo_met": 5,
+    "short_requests": 144,
+    "short_miss_ttft_only": 18,
+    "short_miss_itl_only": 10,
+    "short_miss_both": 111,
+    "long_goodput_rps": {
+      "median": 0.46232128762779023,
+      "min": 0.10864180848275254,
+      "max": 0.512025660364137
+    },
+    "long_ttft_p95_ms": {
+      "median": 2459.2848859974765,
+      "min": 2280.0278130016522,
+      "max": 4784.19136100274
+    },
+    "long_attainment": {
+      "median": 0.5,
+      "min": 0.125,
+      "max": 0.5416666666666666
+    },
+    "long_slo_met": 28,
+    "long_requests": 72,
+    "long_miss_ttft_only": 27,
+    "long_miss_itl_only": 13,
+    "long_miss_both": 4
+  },
+  {
+    "phase": "discovery",
+    "window_s": 8,
+    "rate_rps": 6,
+    "arm": "fp16",
+    "output_tps": {
+      "median": 128.9477788977498,
+      "min": 116.45571181927461,
+      "max": 134.67657248825972
+    },
+    "preemptions": {
+      "median": 0,
+      "min": 0,
+      "max": 2
+    },
+    "mean_queue_ms": {
+      "median": 3752.787838416301,
+      "min": 3667.32601954133,
+      "max": 4433.10598491674
+    },
+    "kv_tokens": {
+      "median": 14848,
+      "min": 12288,
+      "max": 14848
+    },
+    "short_goodput_rps": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "short_ttft_p95_ms": {
+      "median": 8621.56133499957,
+      "min": 7449.61411300028,
+      "max": 10179.6637189982
+    },
+    "short_attainment": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "short_slo_met": 0,
+    "short_requests": 96,
+    "short_miss_ttft_only": 11,
+    "short_miss_itl_only": 0,
+    "short_miss_both": 85,
+    "long_goodput_rps": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "long_ttft_p95_ms": {
+      "median": 8102.619560999301,
+      "min": 7975.8376280005905,
+      "max": 10392.400644999725
+    },
+    "long_attainment": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "long_slo_met": 0,
+    "long_requests": 48,
+    "long_miss_ttft_only": 32,
+    "long_miss_itl_only": 6,
+    "long_miss_both": 10
+  },
+  {
+    "phase": "discovery",
+    "window_s": 8,
+    "rate_rps": 6,
+    "arm": "separate",
+    "output_tps": {
+      "median": 127.45054221095847,
+      "min": 124.51559204462478,
+      "max": 130.30945065593218
+    },
+    "preemptions": {
+      "median": 1,
+      "min": 1,
+      "max": 3
+    },
+    "mean_queue_ms": {
+      "median": 4016.389108312372,
+      "min": 3714.4456422087537,
+      "max": 4055.519000479611
+    },
+    "kv_tokens": {
+      "median": 11776,
+      "min": 11776,
+      "max": 11776
+    },
+    "short_goodput_rps": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "short_ttft_p95_ms": {
+      "median": 8961.495937997825,
+      "min": 8319.644356997742,
+      "max": 9026.987970002665
+    },
+    "short_attainment": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "short_slo_met": 0,
+    "short_requests": 96,
+    "short_miss_ttft_only": 28,
+    "short_miss_itl_only": 0,
+    "short_miss_both": 68,
+    "long_goodput_rps": {
+      "median": 0.10808645142762568,
+      "min": 0.05531707561239517,
+      "max": 0.11311584258327446
+    },
+    "long_ttft_p95_ms": {
+      "median": 9174.20663699886,
+      "min": 8402.073313998699,
+      "max": 9560.997350003163
+    },
+    "long_attainment": {
+      "median": 0.125,
+      "min": 0.0625,
+      "max": 0.125
+    },
+    "long_slo_met": 5,
+    "long_requests": 48,
+    "long_miss_ttft_only": 42,
+    "long_miss_itl_only": 1,
+    "long_miss_both": 0
+  },
+  {
+    "phase": "discovery",
+    "window_s": 8,
+    "rate_rps": 6,
+    "arm": "exact",
+    "output_tps": {
+      "median": 132.09069727653375,
+      "min": 130.5304474972668,
+      "max": 134.73938492901357
+    },
+    "preemptions": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+    },
+    "mean_queue_ms": {
+      "median": 3575.438448916581,
+      "min": 3468.6853167917584,
+      "max": 3848.3635637294356
+    },
+    "kv_tokens": {
+      "median": 14848,
+      "min": 14848,
+      "max": 14848
+    },
+    "short_goodput_rps": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "short_ttft_p95_ms": {
+      "median": 7970.568405002268,
+      "min": 7928.612157000316,
+      "max": 8355.225848001282
+    },
+    "short_attainment": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "short_slo_met": 0,
+    "short_requests": 96,
+    "short_miss_ttft_only": 10,
+    "short_miss_itl_only": 0,
+    "short_miss_both": 86,
+    "long_goodput_rps": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "long_ttft_p95_ms": {
+      "median": 8056.168216997321,
+      "min": 7497.094178001134,
+      "max": 8428.125223003008
+    },
+    "long_attainment": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "long_slo_met": 0,
+    "long_requests": 48,
+    "long_miss_ttft_only": 36,
+    "long_miss_itl_only": 6,
+    "long_miss_both": 6
+  },
+  {
+    "phase": "discovery",
+    "window_s": 24,
+    "rate_rps": 1.5,
+    "arm": "fp16",
+    "output_tps": {
+      "median": 69.99766389439482,
+      "min": 69.54363864695401,
+      "max": 70.90606616285287
+    },
+    "preemptions": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+    },
+    "mean_queue_ms": {
+      "median": 0.011986889553049372,
+      "min": 0.011718499889765453,
+      "max": 0.012452833086879563
+    },
+    "kv_tokens": {
+      "median": 14848,
+      "min": 12288,
+      "max": 14848
+    },
+    "short_goodput_rps": {
+      "median": 0.4024516125402431,
+      "min": 0.32826882482802255,
+      "max": 0.5671107028481062
+    },
+    "short_ttft_p95_ms": {
+      "median": 854.6249110004283,
+      "min": 826.1388749997423,
+      "max": 899.9244930018904
+    },
+    "short_attainment": {
+      "median": 0.4166666666666667,
+      "min": 0.3333333333333333,
+      "max": 0.5833333333333334
+    },
+    "short_slo_met": 32,
+    "short_requests": 72,
+    "short_miss_ttft_only": 22,
+    "short_miss_itl_only": 10,
+    "short_miss_both": 8,
+    "long_goodput_rps": {
+      "median": 0.4860948881555196,
+      "min": 0.48294193504829175,
+      "max": 0.49240323724203383
+    },
+    "long_ttft_p95_ms": {
+      "median": 1046.812668999337,
+      "min": 969.6580689997063,
+      "max": 1109.0213450006559
+    },
+    "long_attainment": {
+      "median": 1.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "long_slo_met": 36,
+    "long_requests": 36,
+    "long_miss_ttft_only": 0,
+    "long_miss_itl_only": 0,
+    "long_miss_both": 0
+  },
+  {
+    "phase": "discovery",
+    "window_s": 24,
+    "rate_rps": 1.5,
+    "arm": "separate",
+    "output_tps": {
+      "median": 70.40055704023436,
+      "min": 70.22930431603824,
+      "max": 71.07237378939999
+    },
+    "preemptions": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+    },
+    "mean_queue_ms": {
+      "median": 0.012804222630317478,
+      "min": 0.011011610897387274,
+      "max": 0.014232888841231923
+    },
+    "kv_tokens": {
+      "median": 11776,
+      "min": 11776,
+      "max": 11776
+    },
+    "short_goodput_rps": {
+      "median": 0.5296338203258373,
+      "min": 0.3701686134864583,
+      "max": 0.6096293777433874
+    },
+    "short_ttft_p95_ms": {
+      "median": 961.5440689995012,
+      "min": 618.504458998359,
+      "max": 969.6090100005677
+    },
+    "short_attainment": {
+      "median": 0.5416666666666666,
+      "min": 0.375,
+      "max": 0.625
+    },
+    "short_slo_met": 37,
+    "short_requests": 72,
+    "short_miss_ttft_only": 19,
+    "short_miss_itl_only": 8,
+    "short_miss_both": 8,
+    "long_goodput_rps": {
+      "median": 0.4888927572238498,
+      "min": 0.4877035021947099,
+      "max": 0.4935581513152777
+    },
+    "long_ttft_p95_ms": {
+      "median": 1031.477750002523,
+      "min": 705.9152460024052,
+      "max": 1306.304570996872
+    },
+    "long_attainment": {
+      "median": 1.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "long_slo_met": 36,
+    "long_requests": 36,
+    "long_miss_ttft_only": 0,
+    "long_miss_itl_only": 0,
+    "long_miss_both": 0
+  },
+  {
+    "phase": "discovery",
+    "window_s": 24,
+    "rate_rps": 1.5,
+    "arm": "exact",
+    "output_tps": {
+      "median": 70.65542702355313,
+      "min": 69.81611119362633,
+      "max": 71.05111386931293
+    },
+    "preemptions": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+    },
+    "mean_queue_ms": {
+      "median": 0.014179944527212583,
+      "min": 0.012457694437115505,
+      "max": 0.5348788057138639
+    },
+    "kv_tokens": {
+      "median": 14848,
+      "min": 14848,
+      "max": 14848
+    },
+    "short_goodput_rps": {
+      "median": 0.48483410551129397,
+      "min": 0.32894034198755984,
+      "max": 0.5315512449688604
+    },
+    "short_ttft_p95_ms": {
+      "median": 844.358320999163,
+      "min": 830.913605997921,
+      "max": 947.4121980019845
+    },
+    "short_attainment": {
+      "median": 0.5,
+      "min": 0.3333333333333333,
+      "max": 0.5416666666666666
+    },
+    "short_slo_met": 33,
+    "short_requests": 72,
+    "short_miss_ttft_only": 22,
+    "short_miss_itl_only": 9,
+    "short_miss_both": 8,
+    "long_goodput_rps": {
+      "median": 0.4906626876635634,
+      "min": 0.48483410551129397,
+      "max": 0.49341051298133976
+    },
+    "long_ttft_p95_ms": {
+      "median": 1135.9055399989302,
+      "min": 1048.996106001141,
+      "max": 1281.1610460012162
+    },
+    "long_attainment": {
+      "median": 1.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "long_slo_met": 36,
+    "long_requests": 36,
+    "long_miss_ttft_only": 0,
+    "long_miss_itl_only": 0,
+    "long_miss_both": 0
+  },
+  {
+    "phase": "discovery",
+    "window_s": 24,
+    "rate_rps": 3.0,
+    "arm": "fp16",
+    "output_tps": {
+      "median": 132.49093552932635,
+      "min": 121.21519754518465,
+      "max": 138.1568457597823
+    },
+    "preemptions": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+    },
+    "mean_queue_ms": {
+      "median": 425.3885129025245,
+      "min": 340.3764545555532,
+      "max": 642.1319614999245
+    },
+    "kv_tokens": {
+      "median": 14848,
+      "min": 12288,
+      "max": 14848
+    },
+    "short_goodput_rps": {
+      "median": 0.1599037566664147,
+      "min": 0.038336497548994895,
+      "max": 0.2805907350582978
+    },
+    "short_ttft_p95_ms": {
+      "median": 1854.434228996979,
+      "min": 1809.2741629989177,
+      "max": 3082.9453119986283
+    },
+    "short_attainment": {
+      "median": 0.08333333333333333,
+      "min": 0.020833333333333332,
+      "max": 0.16666666666666666
+    },
+    "short_slo_met": 13,
+    "short_requests": 144,
+    "short_miss_ttft_only": 25,
+    "short_miss_itl_only": 17,
+    "short_miss_both": 89,
+    "long_goodput_rps": {
+      "median": 0.5596631483324515,
+      "min": 0.49103378635202116,
+      "max": 0.6133839607839183
+    },
+    "long_ttft_p95_ms": {
+      "median": 2891.4332069980446,
+      "min": 2154.827729002136,
+      "max": 3070.0592180000967
+    },
+    "long_attainment": {
+      "median": 0.5833333333333334,
+      "min": 0.5833333333333334,
+      "max": 0.6666666666666666
+    },
+    "long_slo_met": 44,
+    "long_requests": 72,
+    "long_miss_ttft_only": 23,
+    "long_miss_itl_only": 5,
+    "long_miss_both": 0
+  },
+  {
+    "phase": "discovery",
+    "window_s": 24,
+    "rate_rps": 3.0,
+    "arm": "separate",
+    "output_tps": {
+      "median": 130.40547841187842,
+      "min": 118.85107045317059,
+      "max": 136.37790004230786
+    },
+    "preemptions": {
+      "median": 1,
+      "min": 1,
+      "max": 2
+    },
+    "mean_queue_ms": {
+      "median": 573.7567458194867,
+      "min": 449.56962386095256,
+      "max": 712.320050736
+    },
+    "kv_tokens": {
+      "median": 11776,
+      "min": 11776,
+      "max": 11776
+    },
+    "short_goodput_rps": {
+      "median": 0.11838359378672558,
+      "min": 0.07546613334020741,
+      "max": 0.27511821864159863
+    },
+    "short_ttft_p95_ms": {
+      "median": 2385.793945999467,
+      "min": 2307.8602619971207,
+      "max": 3564.3118159969163
+    },
+    "short_attainment": {
+      "median": 0.0625,
+      "min": 0.041666666666666664,
+      "max": 0.16666666666666666
+    },
+    "short_slo_met": 13,
+    "short_requests": 144,
+    "short_miss_ttft_only": 21,
+    "short_miss_itl_only": 13,
+    "short_miss_both": 97,
+    "long_goodput_rps": {
+      "median": 0.5158466599529974,
+      "min": 0.45279680004124445,
+      "max": 0.5524567710047193
+    },
+    "long_ttft_p95_ms": {
+      "median": 3240.8155980010633,
+      "min": 2722.225129000435,
+      "max": 3308.1648369989125
+    },
+    "long_attainment": {
+      "median": 0.5833333333333334,
+      "min": 0.5,
+      "max": 0.625
+    },
+    "long_slo_met": 41,
+    "long_requests": 72,
+    "long_miss_ttft_only": 31,
+    "long_miss_itl_only": 0,
+    "long_miss_both": 0
+  },
+  {
+    "phase": "discovery",
+    "window_s": 24,
+    "rate_rps": 3.0,
+    "arm": "exact",
+    "output_tps": {
+      "median": 135.54201573703253,
+      "min": 123.48849928145617,
+      "max": 139.14627282703526
+    },
+    "preemptions": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+    },
+    "mean_queue_ms": {
+      "median": 433.8176851664583,
+      "min": 266.389577652717,
+      "max": 531.3953577220774
+    },
+    "kv_tokens": {
+      "median": 14848,
+      "min": 14848,
+      "max": 14848
+    },
+    "short_goodput_rps": {
+      "median": 0.19609666628621605,
+      "min": 0.12078669516235699,
+      "max": 0.2858530075959634
+    },
+    "short_ttft_p95_ms": {
+      "median": 2031.019529000332,
+      "min": 1479.8108359973412,
+      "max": 2895.5556219989376
+    },
+    "short_attainment": {
+      "median": 0.10416666666666667,
+      "min": 0.0625,
+      "max": 0.16666666666666666
+    },
+    "short_slo_met": 16,
+    "short_requests": 144,
+    "short_miss_ttft_only": 21,
+    "short_miss_itl_only": 12,
+    "short_miss_both": 95,
+    "long_goodput_rps": {
+      "median": 0.5234090123702136,
+      "min": 0.5002427632929359,
+      "max": 0.8628253316593506
+    },
+    "long_ttft_p95_ms": {
+      "median": 2825.725541999418,
+      "min": 1909.7175459974096,
+      "max": 3110.350061997451
+    },
+    "long_attainment": {
+      "median": 0.5833333333333334,
+      "min": 0.5416666666666666,
+      "max": 0.9166666666666666
+    },
+    "long_slo_met": 49,
+    "long_requests": 72,
+    "long_miss_ttft_only": 17,
+    "long_miss_itl_only": 6,
+    "long_miss_both": 0
+  },
+  {
+    "phase": "discovery",
+    "window_s": 24,
+    "rate_rps": 4.5,
+    "arm": "fp16",
+    "output_tps": {
+      "median": 137.67343052317108,
+      "min": 134.6081456694624,
+      "max": 138.54830553684835
+    },
+    "preemptions": {
+      "median": 1,
+      "min": 0,
+      "max": 4
+    },
+    "mean_queue_ms": {
+      "median": 4945.595746147976,
+      "min": 4581.536432555435,
+      "max": 7781.458489870198
+    },
+    "kv_tokens": {
+      "median": 14848,
+      "min": 12288,
+      "max": 14848
+    },
+    "short_goodput_rps": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "short_ttft_p95_ms": {
+      "median": 11585.866158002318,
+      "min": 11544.139495003037,
+      "max": 13999.194486998022
+    },
+    "short_attainment": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "short_slo_met": 0,
+    "short_requests": 216,
+    "short_miss_ttft_only": 14,
+    "short_miss_itl_only": 1,
+    "short_miss_both": 201,
+    "long_goodput_rps": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.05311474943023575
+    },
+    "long_ttft_p95_ms": {
+      "median": 11803.164502001891,
+      "min": 11654.234286997962,
+      "max": 14236.613512999611
+    },
+    "long_attainment": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.05555555555555555
+    },
+    "long_slo_met": 2,
+    "long_requests": 108,
+    "long_miss_ttft_only": 64,
+    "long_miss_itl_only": 19,
+    "long_miss_both": 23
+  },
+  {
+    "phase": "discovery",
+    "window_s": 24,
+    "rate_rps": 4.5,
+    "arm": "separate",
+    "output_tps": {
+      "median": 139.11403987939258,
+      "min": 136.99688899084492,
+      "max": 148.84932535962892
+    },
+    "preemptions": {
+      "median": 5,
+      "min": 2,
+      "max": 6
+    },
+    "mean_queue_ms": {
+      "median": 4671.226007462826,
+      "min": 2790.1127311756177,
+      "max": 7979.7198834073615
+    },
+    "kv_tokens": {
+      "median": 11776,
+      "min": 11776,
+      "max": 11776
+    },
+    "short_goodput_rps": {
+      "median": 0.026835270038463078,
+      "min": 0.0,
+      "max": 0.028713218626471627
+    },
+    "short_ttft_p95_ms": {
+      "median": 11494.696904002922,
+      "min": 9336.002214000473,
+      "max": 13490.203924000525
+    },
+    "short_attainment": {
+      "median": 0.013888888888888888,
+      "min": 0.0,
+      "max": 0.013888888888888888
+    },
+    "short_slo_met": 2,
+    "short_requests": 216,
+    "short_miss_ttft_only": 41,
+    "short_miss_itl_only": 4,
+    "short_miss_both": 169,
+    "long_goodput_rps": {
+      "median": 0.18784689026924153,
+      "min": 0.10570747607318282,
+      "max": 0.3732718421441311
+    },
+    "long_ttft_p95_ms": {
+      "median": 11892.41396700163,
+      "min": 9447.335753000516,
+      "max": 13828.504430002795
+    },
+    "long_attainment": {
+      "median": 0.19444444444444445,
+      "min": 0.1111111111111111,
+      "max": 0.3611111111111111
+    },
+    "long_slo_met": 24,
+    "long_requests": 108,
+    "long_miss_ttft_only": 83,
+    "long_miss_itl_only": 0,
+    "long_miss_both": 1
+  },
+  {
+    "phase": "discovery",
+    "window_s": 24,
+    "rate_rps": 4.5,
+    "arm": "exact",
+    "output_tps": {
+      "median": 145.56770229553496,
+      "min": 141.870219407446,
+      "max": 146.73502508135374
+    },
+    "preemptions": {
+      "median": 0,
+      "min": 0,
+      "max": 1
+    },
+    "mean_queue_ms": {
+      "median": 4002.966647037115,
+      "min": 3745.3228356760656,
+      "max": 7324.098287778051
+    },
+    "kv_tokens": {
+      "median": 14848,
+      "min": 14848,
+      "max": 14848
+    },
+    "short_goodput_rps": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "short_ttft_p95_ms": {
+      "median": 10014.782768997975,
+      "min": 9802.406460003112,
+      "max": 12345.029075997445
+    },
+    "short_attainment": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "short_slo_met": 0,
+    "short_requests": 216,
+    "short_miss_ttft_only": 11,
+    "short_miss_itl_only": 5,
+    "short_miss_both": 200,
+    "long_goodput_rps": {
+      "median": 0.08491610247763526,
+      "min": 0.0,
+      "max": 0.11232075794408561
+    },
+    "long_ttft_p95_ms": {
+      "median": 9889.768832999835,
+      "min": 9841.524276998825,
+      "max": 12500.579100000323
+    },
+    "long_attainment": {
+      "median": 0.08333333333333333,
+      "min": 0.0,
+      "max": 0.1111111111111111
+    },
+    "long_slo_met": 7,
+    "long_requests": 108,
+    "long_miss_ttft_only": 80,
+    "long_miss_itl_only": 18,
+    "long_miss_both": 3
+  },
+  {
+    "phase": "discovery",
+    "window_s": 24,
+    "rate_rps": 6.0,
+    "arm": "fp16",
+    "output_tps": {
+      "median": 139.43911816693765,
+      "min": 136.85074353409985,
+      "max": 141.31496550912567
+    },
+    "preemptions": {
+      "median": 2,
+      "min": 0,
+      "max": 4
+    },
+    "mean_queue_ms": {
+      "median": 11866.909124340156,
+      "min": 11318.579143472107,
+      "max": 12924.816171819279
+    },
+    "kv_tokens": {
+      "median": 14848,
+      "min": 12288,
+      "max": 14848
+    },
+    "short_goodput_rps": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "short_ttft_p95_ms": {
+      "median": 23867.664920999232,
+      "min": 23708.935072001623,
+      "max": 24422.662947999925
+    },
+    "short_attainment": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "short_slo_met": 0,
+    "short_requests": 288,
+    "short_miss_ttft_only": 24,
+    "short_miss_itl_only": 0,
+    "short_miss_both": 264,
+    "long_goodput_rps": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.019799008034447313
+    },
+    "long_ttft_p95_ms": {
+      "median": 23921.38382399935,
+      "min": 23288.492095001857,
+      "max": 24581.128027002705
+    },
+    "long_attainment": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.020833333333333332
+    },
+    "long_slo_met": 1,
+    "long_requests": 144,
+    "long_miss_ttft_only": 101,
+    "long_miss_itl_only": 6,
+    "long_miss_both": 36
+  },
+  {
+    "phase": "discovery",
+    "window_s": 24,
+    "rate_rps": 6.0,
+    "arm": "separate",
+    "output_tps": {
+      "median": 137.09036435832505,
+      "min": 135.69891101813855,
+      "max": 146.4824744498395
+    },
+    "preemptions": {
+      "median": 10,
+      "min": 5,
+      "max": 14
+    },
+    "mean_queue_ms": {
+      "median": 11520.6369651178,
+      "min": 9461.44815573593,
+      "max": 13188.10127866656
+    },
+    "kv_tokens": {
+      "median": 11776,
+      "min": 11776,
+      "max": 11776
+    },
+    "short_goodput_rps": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "short_ttft_p95_ms": {
+      "median": 24257.440628996846,
+      "min": 21064.568586996756,
+      "max": 25892.353375998937
+    },
+    "short_attainment": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "short_slo_met": 0,
+    "short_requests": 288,
+    "short_miss_ttft_only": 54,
+    "short_miss_itl_only": 0,
+    "short_miss_both": 234,
+    "long_goodput_rps": {
+      "median": 0.04238497524590263,
+      "min": 0.03966735079812646,
+      "max": 0.07852946239475611
+    },
+    "long_ttft_p95_ms": {
+      "median": 24402.120959999593,
+      "min": 21273.553268998512,
+      "max": 26149.72454799863
+    },
+    "long_attainment": {
+      "median": 0.041666666666666664,
+      "min": 0.041666666666666664,
+      "max": 0.08333333333333333
+    },
+    "long_slo_met": 8,
+    "long_requests": 144,
+    "long_miss_ttft_only": 133,
+    "long_miss_itl_only": 0,
+    "long_miss_both": 3
+  },
+  {
+    "phase": "discovery",
+    "window_s": 24,
+    "rate_rps": 6.0,
+    "arm": "exact",
+    "output_tps": {
+      "median": 146.76361898713895,
+      "min": 144.5365843003691,
+      "max": 147.98168191246572
+    },
+    "preemptions": {
+      "median": 0,
+      "min": 0,
+      "max": 2
+    },
+    "mean_queue_ms": {
+      "median": 10130.815728146015,
+      "min": 10067.706287861205,
+      "max": 12267.152607986089
+    },
+    "kv_tokens": {
+      "median": 14848,
+      "min": 14848,
+      "max": 14848
+    },
+    "short_goodput_rps": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "short_ttft_p95_ms": {
+      "median": 21473.11718600031,
+      "min": 20454.801968997344,
+      "max": 22909.359377001238
+    },
+    "short_attainment": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "short_slo_met": 0,
+    "short_requests": 288,
+    "short_miss_ttft_only": 7,
+    "short_miss_itl_only": 0,
+    "short_miss_both": 281,
+    "long_goodput_rps": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0418219283276531
+    },
+    "long_ttft_p95_ms": {
+      "median": 21166.634526998678,
+      "min": 20523.14730999933,
+      "max": 23035.500352998497
+    },
+    "long_attainment": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.041666666666666664
+    },
+    "long_slo_met": 2,
+    "long_requests": 144,
+    "long_miss_ttft_only": 126,
+    "long_miss_itl_only": 6,
+    "long_miss_both": 10
+  }
+]

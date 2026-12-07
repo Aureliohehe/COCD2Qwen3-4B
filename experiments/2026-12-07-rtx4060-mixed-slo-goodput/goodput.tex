@@ -1,0 +1,42 @@
+\documentclass[border=9pt]{standalone}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.16}
+\definecolor{baseline}{HTML}{424F61}
+\definecolor{separate}{HTML}{AD581C}
+\definecolor{exact}{HTML}{007D77}
+\newcommand{\loadplot}[2]{
+  \addplot+[color=baseline,mark=triangle*,thick] table[col sep=comma,x=rate,y=#2_median] {#1-fp16.csv};
+  \addplot+[color=separate,mark=square*,thick] table[col sep=comma,x=rate,y=#2_median] {#1-separate.csv};
+  \addplot+[color=exact,mark=*,thick] table[col sep=comma,x=rate,y=#2_median] {#1-exact.csv};
+}
+\begin{document}
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=2 by 2,horizontal sep=1.25cm,vertical sep=1.75cm},
+  width=7.5cm,height=5.3cm,
+  xmin=1.3,xmax=6.2,ymin=0,ymax=0.65,
+  ytick={0,0.15,0.3,0.45,0.6},
+  xtick={1.5,3,4.5,6},xticklabel style={font=\small},
+  grid=major,grid style={gray!20},
+  tick align=outside,label style={font=\small},
+  title style={font=\small\bfseries},
+  legend columns=3,legend style={font=\small,cells={anchor=west},draw=none},
+]
+\nextgroupplot[title={Discovery: short requests},ylabel={Goodput (requests/s)},legend to name=plotlegend]
+\loadplot{discovery}{short}
+\legend{FP16 head,Separate INT8,Exact-input INT8}
+\nextgroupplot[title={Discovery: long requests}]
+\loadplot{discovery}{long}
+\nextgroupplot[title={Confirmation: short requests},xlabel={Offered rate (requests/s)},ylabel={Goodput (requests/s)}]
+\loadplot{confirmation}{short}
+\nextgroupplot[title={Confirmation: long requests},xlabel={Offered rate (requests/s)}]
+\loadplot{confirmation}{long}
+\end{groupplot}
+\path (group c1r1.north west) -- node[above=39pt,font=\large\bfseries]
+  {Qwen3-4B-AWQ mixed-traffic SLO goodput} (group c2r1.north east);
+\path (group c1r1.north west) -- node[above=26pt,font=\small]
+  {Median of three paired traces per point, 24-second arrival window} (group c2r1.north east);
+\path (group c1r2.south west) -- node[below=31pt] {\ref{plotlegend}} (group c2r2.south east);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,5 @@
+8s rate=6 seed_index=2 long=0/16 short=0/32 preemptions=0
+24s rate=6 seed_index=102 long=0/48 short=0/96 preemptions=0
+24s rate=4.5 seed_index=102 long=0/36 short=0/72 preemptions=0
+24s rate=3 seed_index=102 long=16/24 short=1/48 preemptions=0
+24s rate=1.5 seed_index=102 long=12/12 short=14/24 preemptions=0
