@@ -1,0 +1,6 @@
+rate=1.5 seed_index=301 long=12/12 short=15/24 preemptions=0
+rate=3 seed_index=301 long=16/24 short=1/48 preemptions=0
+rate=3 seed_index=302 long=16/24 short=4/48 preemptions=0
+rate=1.5 seed_index=302 long=11/12 short=12/24 preemptions=0
+rate=1.5 seed_index=303 long=12/12 short=10/24 preemptions=0
+rate=3 seed_index=303 long=14/24 short=3/48 preemptions=0

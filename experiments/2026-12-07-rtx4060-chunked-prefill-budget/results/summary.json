@@ -1,0 +1,151 @@
+{
+  "trials": 24,
+  "completed_requests": 1296,
+  "primary_gate_met": true,
+  "rates": {
+    "1.5": {
+      "paired_medians": {
+        "delta_short_goodput_rps": 0.02153700091198113,
+        "delta_long_goodput_rps": 6.1047936240621326e-06,
+        "delta_short_slo_met": 0.5,
+        "delta_long_slo_met": 0.0,
+        "delta_short_ttft_p95_ms": -66.63740850308386,
+        "delta_short_mean_itl_ms": 0.6053845724597053,
+        "delta_short_request_mean_itl_p95_ms": 6.042648543449971,
+        "delta_long_ttft_p95_ms": 74.76363000023412,
+        "delta_long_mean_itl_ms": -0.565566481136079,
+        "delta_preemptions": 0.0,
+        "delta_mean_queue_ms": 39.89418426378203,
+        "delta_output_tps": 0.0008790902818631707
+      },
+      "short_goodput_wins": 5,
+      "long_goodput_guardrail_met": true,
+      "1024": {
+        "median": {
+          "output_tps": 70.02871956395505,
+          "mean_queue_ms": 1.6224726805881398,
+          "short_goodput_rps": 0.49982978968243824,
+          "short_ttft_p95_ms": 947.1180564996757,
+          "short_mean_itl_ms": 32.673333869570996,
+          "short_request_mean_itl_p95_ms": 94.8765831956774,
+          "long_goodput_rps": 0.48532648876812046,
+          "long_ttft_p95_ms": 1219.219732000056,
+          "long_mean_itl_ms": 26.008381949558448,
+          "long_request_mean_itl_p95_ms": 46.65091029472885
+        },
+        "sum": {
+          "preemptions": 0,
+          "short_offered": 144,
+          "short_slo_met": 72,
+          "short_miss_ttft_only": 37,
+          "short_miss_itl_only": 18,
+          "short_miss_both": 17,
+          "long_offered": 72,
+          "long_slo_met": 71,
+          "long_miss_ttft_only": 1,
+          "long_miss_itl_only": 0,
+          "long_miss_both": 0
+        }
+      },
+      "512": {
+        "median": {
+          "output_tps": 70.17487853945538,
+          "mean_queue_ms": 45.49951466656744,
+          "short_goodput_rps": 0.5283575230181857,
+          "short_ttft_p95_ms": 818.7806059995637,
+          "short_mean_itl_ms": 34.892974919379725,
+          "short_request_mean_itl_p95_ms": 101.24017513044237,
+          "long_goodput_rps": 0.48564391886851566,
+          "long_ttft_p95_ms": 1240.4443429986713,
+          "long_mean_itl_ms": 24.895688147806364,
+          "long_request_mean_itl_p95_ms": 45.099186836829944
+        },
+        "sum": {
+          "preemptions": 0,
+          "short_offered": 144,
+          "short_slo_met": 77,
+          "short_miss_ttft_only": 28,
+          "short_miss_itl_only": 14,
+          "short_miss_both": 25,
+          "long_offered": 72,
+          "long_slo_met": 71,
+          "long_miss_ttft_only": 1,
+          "long_miss_itl_only": 0,
+          "long_miss_both": 0
+        }
+      }
+    },
+    "3.0": {
+      "paired_medians": {
+        "delta_short_goodput_rps": 0.07920126458170328,
+        "delta_long_goodput_rps": 0.08659394976518967,
+        "delta_short_slo_met": 2.0,
+        "delta_long_slo_met": 2.0,
+        "delta_short_ttft_p95_ms": -25.871559000734123,
+        "delta_short_mean_itl_ms": 0.3529738519154151,
+        "delta_short_request_mean_itl_p95_ms": -1.2355884130596309,
+        "delta_long_ttft_p95_ms": -111.12173099718348,
+        "delta_long_mean_itl_ms": -3.675709338814041,
+        "delta_preemptions": 0.0,
+        "delta_mean_queue_ms": -11.520304708533857,
+        "delta_output_tps": 1.5707778613588488
+      },
+      "short_goodput_wins": 5,
+      "long_goodput_guardrail_met": true,
+      "1024": {
+        "median": {
+          "output_tps": 134.26543149803612,
+          "mean_queue_ms": 435.77782190984885,
+          "short_goodput_rps": 0.09799927324840303,
+          "short_ttft_p95_ms": 1937.437405998935,
+          "short_mean_itl_ms": 58.08241934057375,
+          "short_request_mean_itl_p95_ms": 87.95295802179758,
+          "long_goodput_rps": 0.6222362005601931,
+          "long_ttft_p95_ms": 2337.4097185005667,
+          "long_mean_itl_ms": 54.41805461995692,
+          "long_request_mean_itl_p95_ms": 75.6340541684231
+        },
+        "sum": {
+          "preemptions": 1,
+          "short_offered": 288,
+          "short_slo_met": 22,
+          "short_miss_ttft_only": 43,
+          "short_miss_itl_only": 35,
+          "short_miss_both": 188,
+          "long_offered": 144,
+          "long_slo_met": 101,
+          "long_miss_ttft_only": 30,
+          "long_miss_itl_only": 9,
+          "long_miss_both": 4
+        }
+      },
+      "512": {
+        "median": {
+          "output_tps": 133.2415850102729,
+          "mean_queue_ms": 370.1120074166637,
+          "short_goodput_rps": 0.13915803546274946,
+          "short_ttft_p95_ms": 1659.3687575004878,
+          "short_mean_itl_ms": 59.11718261548205,
+          "short_request_mean_itl_p95_ms": 89.81916673909163,
+          "long_goodput_rps": 0.6944159518652187,
+          "long_ttft_p95_ms": 1967.1286060001876,
+          "long_mean_itl_ms": 50.63887258048422,
+          "long_request_mean_itl_p95_ms": 71.6386600157995
+        },
+        "sum": {
+          "preemptions": 0,
+          "short_offered": 288,
+          "short_slo_met": 25,
+          "short_miss_ttft_only": 53,
+          "short_miss_itl_only": 30,
+          "short_miss_both": 180,
+          "long_offered": 144,
+          "long_slo_met": 112,
+          "long_miss_ttft_only": 29,
+          "long_miss_itl_only": 3,
+          "long_miss_both": 0
+        }
+      }
+    }
+  }
+}
