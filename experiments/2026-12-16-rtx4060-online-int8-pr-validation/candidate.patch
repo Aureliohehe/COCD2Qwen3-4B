@@ -1,0 +1,261 @@
+diff --git a/docs/features/quantization/online.md b/docs/features/quantization/online.md
+index 54d3dc6aff..becc0fd5ad 100644
+--- a/docs/features/quantization/online.md
++++ b/docs/features/quantization/online.md
+@@ -304,11 +304,17 @@ example:
+ | `{"weight": "int4_per_group_32_asym"}` | uint4 data, one scale and zero point per 32 input channels, BF16 activations | lm_head only. Weight-only: `"activation"` may be omitted or `null`. Runs on the platform's mixed-precision (W4A16) linear kernel, e.g. `RDNAHybridW4A16LinearKernel` on gfx11/gfx12. |
+ | `{"weight": "int8_per_channel_static"}` | int8 data, per-output-channel scale, BF16 activations | lm_head only, weight-only like `int4_per_group_32_asym`. Twice its bytes, with logits much closer to the BF16 lm_head. Runs on the platform's mixed-precision (W8A16) linear kernel, e.g. `RDNAW8A16LinearKernel` on gfx11/gfx12. |
+ | `{"weight": "int8_per_group_32"}` | int8 data, one scale per 32 input channels, BF16 activations | lm_head only, weight-only. Closer to the BF16 lm_head than `int8_per_channel_static`, for 1/16 more bytes. Same kernels. |
++| `{"weight": "int8_per_group_128"}` | int8 data, one scale per 128 input channels, FP16/BF16 activations | lm_head only, weight-only. Requires a compatible W8A16 mixed-precision kernel (e.g. Marlin on CUDA) and a hidden size divisible by 128. |
+ 
+ ```bash
+ # Quark int4 checkpoint whose lm_head (language_model.lm_head) is left in bf16
+ vllm serve amd/Qwen3.6-35B-A3B-Quark-UINT4-G128 \
+     --quantization-config '{"targets":{"re:.*lm_head$":{"weight":"int4_per_group_32_asym"}}}'
++
++# Unquantized LM head on CUDA (e.g. Qwen3-0.6B)
++vllm serve Qwen/Qwen3-0.6B \
++    --quantization online \
++    --quantization-config '{"targets":{"lm_head":{"weight":"int8_per_group_128"}}}'
+ ```
+ 
+ - The checkpoint must leave the lm_head unquantized: online re-quantization of
+@@ -326,12 +332,13 @@ vllm serve amd/Qwen3.6-35B-A3B-Quark-UINT4-G128 \
+ !!! warning
+     A lm_head tied to the input embeddings (e.g. small Qwen3 and Gemma models)
+     keeps the embeddings' fp16/bf16 weight and adds the lm_head-only
+-    (`int4_per_group_32_asym`, `int8_per_channel_static` or `int8_per_group_32`)
++    (`int4_per_group_32_asym`, `int8_per_channel_static`, `int8_per_group_32`, or
++    `int8_per_group_128`)
+     copy next to it. It reduces the weight bytes read per decode step, but
+     increases memory instead of saving it; the extra size is logged at load.
+     The other online methods reject a tied lm_head.
+ 
+-    A tied `int4_per_group_32_asym` lm_head is not updated by in-place weight
++    A tied weight-only quantized lm_head is not updated by in-place weight
+     reloading (`reload_weights`, RL weight sync): the head keeps the copy
+     quantized at load while the embeddings take the new weights. Do not use it
+     with weight updates.
+@@ -448,7 +455,7 @@ vllm serve Qwen/Qwen3.5-35B-A3B \
+       formats only: `fp8_per_channel` (W8A8), `fp8_per_channel_static` with
+       `"activation": None` (weight-only; CUDA and XPU only, use
+       `fp8_per_channel` on ROCm), `int4_per_group_32_asym`,
+-      `int8_per_channel_static` or `int8_per_group_32`.
++      `int8_per_channel_static`, `int8_per_group_32`, or `int8_per_group_128`.
+       Other schemes, and a lm_head the checkpoint already quantizes, raise an
+       error; so does a tied lm_head, except with the lm_head-only formats. It
+       cannot be combined with `draft_lm_head_quantization` or with models that
+diff --git a/tests/quantization/test_online_lm_head.py b/tests/quantization/test_online_lm_head.py
+index 01d3bb8767..bbd90c1374 100644
+--- a/tests/quantization/test_online_lm_head.py
++++ b/tests/quantization/test_online_lm_head.py
+@@ -3,7 +3,7 @@
+ """Tests for the online weight-only lm_head formats (a
+ `quantization_config.targets` pattern naming the lm_head, with
+ `{"weight": "int4_per_group_32_asym"}`, `{"weight": "int8_per_channel_static"}`
+-or `{"weight": "int8_per_group_32"}`).
++or the int8 group-32 and group-128 formats).
+ 
+ Run `pytest tests/quantization/test_online_lm_head.py`.
+ """
+@@ -39,6 +39,7 @@ from vllm.model_executor.layers.quantization.online.int4 import (
+ from vllm.model_executor.layers.quantization.online.int8 import (
+     Int8PerChannelLMHeadMethod,
+     Int8PerGroup32LMHeadMethod,
++    Int8PerGroup128LMHeadMethod,
+     quantize_int8_per_group_sym,
+     quantize_int8_to_mp_layout,
+ )
+@@ -50,6 +51,7 @@ from vllm.model_executor.layers.quantization.utils.quant_utils import (
+     kFp8DynamicTokenSym,
+     kInt4Static32Asym,
+     kInt8Static32Sym,
++    kInt8Static128Sym,
+     kInt8StaticChannelSym,
+     unpack_quantized_values_into_int32,
+ )
+@@ -119,6 +121,15 @@ SCHEMES = [
+         # Tighter than per-channel scales meet.
+         full_precision_tol=0.0075,
+     ),
++    Scheme(
++        "int8_per_group_128",
++        kInt8Static128Sym,
++        Int8PerGroup128LMHeadMethod,
++        lambda w: (*quantize_int8_per_group_sym(w, 128), None),
++        quantize_int8_to_mp_layout,
++        max_error_steps=0.5,
++        full_precision_tol=0.015,
++    ),
+ ]
+ SCHEME_IDS = [scheme.name for scheme in SCHEMES]
+ parametrize_schemes = pytest.mark.parametrize("scheme", SCHEMES, ids=SCHEME_IDS)
+@@ -311,7 +322,7 @@ def test_quantizer_error_bound(scheme):
+ 
+ @parametrize_schemes
+ def test_quantizer_keeps_exact_zero(scheme):
+-    weight = torch.zeros(8, 64, dtype=torch.float16)
++    weight = torch.zeros(8, 256, dtype=torch.float16)
+     weight[0, 0] = 1.0
+     deq = _dequantize(*scheme.quantize(weight))
+     assert torch.all(deq[weight == 0] == 0)
+@@ -448,3 +459,14 @@ def test_tied_head_keeps_the_embedding(online_head_config, scheme, monkeypatch):
+     out = head.quant_method.apply(head, x)
+     err = _rel_err(out[:, :VOCAB], _reference_logits(scheme, x, original[:VOCAB]))
+     assert err < 1e-2, err
++
++
++def test_online_group128_recipe_is_weight_only():
++    spec = QuantSpec(weight="int8_per_group_128")
++    config = OnlineQuantizationConfig(QuantizationConfigArgs(targets={"lm_head": spec}))
++    resolved = config.resolve_quant_method_cls(ParallelLMHead, "lm_head")
++    assert resolved is not None
++    method = resolved[-1]
++    assert issubclass(method, OnlineLMHeadMethodBase)
++    assert method.group_size == 128
++    assert method.activation_quant_key is None
+diff --git a/vllm/config/quantization.py b/vllm/config/quantization.py
+index c38aa03a8b..a4171a1f50 100644
+--- a/vllm/config/quantization.py
++++ b/vllm/config/quantization.py
+@@ -31,6 +31,7 @@ from vllm.model_executor.layers.quantization.utils.quant_utils import (
+     kInt4Static32Asym,
+     kInt8Dynamic32Sym,
+     kInt8Static32Sym,
++    kInt8Static128Sym,
+     kInt8StaticChannelSym,
+     kLutBStatic,
+     kMxfp4Dynamic,
+@@ -53,6 +54,7 @@ QUANT_KEY_NAMES: dict[str, QuantKey] = {
+     "mxfp4": kMxfp4Dynamic,
+     "nvfp4_per_token": kNvfp4DynamicToken,
+     "int8_per_channel_static": kInt8StaticChannelSym,
++    "int8_per_group_128": kInt8Static128Sym,
+     "lut_b": kLutBStatic,
+     # Dynamic per-32-element int8 activations (RDNA3 MXFP4 W4A8 GEMV and
+     # int4 MoE decode).
+diff --git a/vllm/model_executor/layers/quantization/online/base.py b/vllm/model_executor/layers/quantization/online/base.py
+index 92bb4fb90f..a6da7dd3f3 100644
+--- a/vllm/model_executor/layers/quantization/online/base.py
++++ b/vllm/model_executor/layers/quantization/online/base.py
+@@ -53,6 +53,7 @@ from vllm.model_executor.layers.quantization.online.int8 import (
+     Int8OnlineMoEMethod,
+     Int8PerChannelLMHeadMethod,
+     Int8PerGroup32LMHeadMethod,
++    Int8PerGroup128LMHeadMethod,
+ )
+ from vllm.model_executor.layers.quantization.online.lm_head import (
+     OnlineLMHeadMethodBase,
+@@ -92,6 +93,7 @@ from vllm.model_executor.layers.quantization.utils.quant_utils import (
+     kInt4Static32,
+     kInt4Static32Asym,
+     kInt8Static32Sym,
++    kInt8Static128Sym,
+     kInt8StaticChannelSym,
+     kLutBStatic,
+     kMxfp4Static,
+@@ -121,6 +123,7 @@ _ONLINE_LINEAR_METHODS: dict[QuantKey, type] = {
+     kInt4Static32Asym: Int4PerGroup32AsymLMHeadMethod,
+     kInt8StaticChannelSym: Int8PerChannelLMHeadMethod,
+     kInt8Static32Sym: Int8PerGroup32LMHeadMethod,
++    kInt8Static128Sym: Int8PerGroup128LMHeadMethod,
+ }
+ 
+ # Online linear methods validated with `QuantSpec.hadamard_size`.
+@@ -419,7 +422,8 @@ class OnlineQuantizationConfig(QuantizationConfig):
+                 f"{prefix}: {quant_method_cls.__name__} does not support the "
+                 "lm_head, use `fp8_per_channel` (or `fp8_per_channel_static` "
+                 "with `activation: null`), `int4_per_group_32_asym`, "
+-                "`int8_per_channel_static` or `int8_per_group_32`."
++                "`int8_per_channel_static`, `int8_per_group_32` or "
++                "`int8_per_group_128`."
+             )
+         explicit = "activation" in quant_spec.fields_set
+         quant_spec = QuantSpec(
+diff --git a/vllm/model_executor/layers/quantization/online/int8.py b/vllm/model_executor/layers/quantization/online/int8.py
+index 3921bc458e..307eae602d 100644
+--- a/vllm/model_executor/layers/quantization/online/int8.py
++++ b/vllm/model_executor/layers/quantization/online/int8.py
+@@ -29,6 +29,7 @@ from vllm.model_executor.layers.quantization.utils.quant_utils import (
+     amax_for_moe_weight_quant,
+     kInt8DynamicTokenSym,
+     kInt8Static32Sym,
++    kInt8Static128Sym,
+     kInt8StaticChannelSym,
+     pack_quantized_values_into_int32,
+     weight_amax,
+@@ -225,3 +226,12 @@ class Int8PerGroup32LMHeadMethod(Int8PerChannelLMHeadMethod):
+     weight_quant_key = kInt8Static32Sym
+     group_size = 32
+     k_align = group_size
++
++
++class Int8PerGroup128LMHeadMethod(Int8PerChannelLMHeadMethod):
++    """Weight-only symmetric int8 lm_head, one scale per 128 input channels."""
++
++    scheme = "int8_per_group_128"
++    weight_quant_key = kInt8Static128Sym
++    group_size = 128
++    k_align = group_size
+diff --git a/vllm/model_executor/layers/quantization/utils/quant_utils.py b/vllm/model_executor/layers/quantization/utils/quant_utils.py
+index 49320fed92..b4621414a4 100644
+--- a/vllm/model_executor/layers/quantization/utils/quant_utils.py
++++ b/vllm/model_executor/layers/quantization/utils/quant_utils.py
+@@ -316,6 +316,9 @@ kDynamic32Scale = ScaleDesc(torch.float32, False, GroupShape(1, 32))
+ kInt8Dynamic32Sym = QuantKey(torch.int8, kDynamic32Scale, symmetric=True)
+ kStatic32Scale = ScaleDesc(torch.float32, True, GroupShape(1, 32))
+ kInt8Static32Sym = QuantKey(torch.int8, kStatic32Scale, symmetric=True)
++kInt8Static128Sym = QuantKey(
++    torch.int8, ScaleDesc(torch.float16, True, GroupShape(1, 128)), symmetric=True
++)
+ 
+ # LUT-B: 3-bit indices into an E4M3 codebook per 8x64 weight tile (Rubin).
+ kLutBStaticCodebook = ScaleDesc(torch.float8_e4m3fn, True, GroupShape(8, 64))
+diff --git a/tests/models/quantization/test_online_int8_lm_head.py b/tests/models/quantization/test_online_int8_lm_head.py
+new file mode 100644
+index 0000000000..b6f9908772
+--- /dev/null
++++ b/tests/models/quantization/test_online_int8_lm_head.py
+@@ -0,0 +1,42 @@
++# SPDX-License-Identifier: Apache-2.0
++# SPDX-FileCopyrightText: Copyright contributors to the vLLM project
++
++from tests.models.utils import check_logprobs_close
++
++MODEL = "Qwen/Qwen3-0.6B"
++REVISION = "c1899de289a04d12100db370d81485cdf75e47ca"
++
++
++def _head_method_name(model):
++    return type(model.lm_head.quant_method).__name__
++
++
++def test_online_int8_group128_preserves_greedy_logprobs(
++    vllm_runner, example_prompts, monkeypatch
++):
++    monkeypatch.setenv("VLLM_ENABLE_V1_MULTIPROCESSING", "0")
++    options = dict(
++        revision=REVISION,
++        max_model_len=512,
++        enforce_eager=True,
++        gpu_memory_utilization=0.60,
++    )
++    quantization_config = {"targets": {"lm_head": {"weight": "int8_per_group_128"}}}
++    with vllm_runner(
++        MODEL,
++        quantization="online",
++        quantization_config=quantization_config,
++        **options,
++    ) as candidate:
++        assert candidate.apply_model(_head_method_name) == [
++            "Int8PerGroup128LMHeadMethod"
++        ]
++        quantized = candidate.generate_greedy_logprobs(example_prompts[:2], 16, 5)
++    with vllm_runner(MODEL, **options) as baseline:
++        reference = baseline.generate_greedy_logprobs(example_prompts[:2], 16, 5)
++    check_logprobs_close(
++        outputs_0_lst=reference,
++        outputs_1_lst=quantized,
++        name_0="bf16",
++        name_1="online int8 group-128",
++    )

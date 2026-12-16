@@ -1,0 +1,3 @@
+715b63ab840ba2b0c272b4132e04fa7d1613949c50c906ce0d2fbfcddc0d94d2  experiments/2026-12-16-rtx4060-exact-shared-fp16-b512/run.sh
+d0473f61f838425328db4d44cf6642a8671bc69eac04988d816ed3751ac913e7  experiments/2026-12-16-rtx4060-exact-shared-fp16-b512/replay_paired.py
+412596702eada9472690f16d4d1a7acc7591cc9cd4524ec97d98a5b717ade750  experiments/2026-12-16-rtx4060-exact-shared-fp16-b512/serve_paired.py

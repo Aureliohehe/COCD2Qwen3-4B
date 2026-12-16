@@ -9,10 +9,10 @@
     \toprule
     对象 & 来源 & 许可证或声明 & 使用范围 \\
     \midrule
-    vLLM & vLLM 0.34.0，源码参考 \texttt{c98998bb4e} & Apache 2.0，项目 LICENSE & 引擎、投影和 Marlin 接口 \\
-    模型与 tokenizer & Qwen/Qwen3-4B-AWQ，本地固定快照 & Apache 2.0，模型快照 LICENSE & 权重和分词器在本地加载 \\
+    vLLM & vLLM 0.34.0，归档运行构建 \texttt{g62d4bc3c7} & Apache 2.0，项目 LICENSE & 引擎、投影和 Marlin 接口 \\
+    模型与 tokenizer & Qwen/Qwen3-4B-AWQ，固定快照 \texttt{74d4bd2bd4bf} & Apache 2.0，模型快照 LICENSE & 权重和分词器在本地加载 \\
     ARC-Challenge & AI2，固定 test 四选一子集 & CC BY-SA 4.0，数据卡 & 复跑时下载，随项目归档题目 ID 与预测 \\
     \bottomrule
   \end{tabularx}
 \end{table}
-数据卡与修订版本见 \url{https://huggingface.co/datasets/allenai/ai2_arc/tree/210d026faf9955653af8916fad021475a3f00453}。
+ARC 文件的 SHA-256 记录在复现脚本 \path{prepare-arc.sh}。数据卡与修订版本见 \url{https://huggingface.co/datasets/allenai/ai2_arc/tree/210d026faf9955653af8916fad021475a3f00453}。

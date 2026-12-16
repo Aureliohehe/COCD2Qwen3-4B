@@ -1,0 +1,4 @@
+61485416db5867160521a1bb73645d8dfa6da394eba2fea39c1ec1a23c7d2332  experiments/2026-12-03-rtx4060-shared-int8-head/packed_lookup.py
+ab84cc275207ac2303d8108d1c9266bcd1db060cfb800e688a0cd60c978d79b6  experiments/2026-12-03-rtx4060-shared-int8-head/exact_lookup.py
+3a092c1205efd4e347a0029c1c25bd151200099609b22d7857e56d5b3f5947b4  experiments/2026-12-03-rtx4060-shared-int8-head/model_shared.py
+d2dccece54a1d072faedeb87b8eb8f5222e21d84dd6e3ea8d3feee5c297a978c  experiments/2026-12-03-rtx4060-shared-int8-head/serve_shared.py

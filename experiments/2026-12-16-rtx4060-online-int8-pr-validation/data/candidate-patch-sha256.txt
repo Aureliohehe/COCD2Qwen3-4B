@@ -1,0 +1,1 @@
+b1cec8b992ed661ae9de65f545725f34d088de1ef057ef71be9eed0983e72dbc  experiments/2026-12-16-rtx4060-online-int8-pr-validation/candidate.patch

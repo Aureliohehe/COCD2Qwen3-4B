@@ -32,3 +32,16 @@ make -C report
 | 上游 PR 合并 | +10% | 额外加分项 |
 
 定稿前核对封面个人信息、图表口径、数据链接和参考文献。
+
+## 答辩演示
+
+中文演示源文件为 [slides.md](slides.md)，第 10 页对应最终对照。可使用 Pandoc 生成 PowerPoint 文件。
+
+```bash
+mkdir -p report/build
+pandoc report/slides.md --slide-level=1 -o report/build/qwen3-4b-awq.pptx
+```
+
+## 本次交付状态
+
+最终混合流量对照与上游候选验证均已归档。在同 KV、同调度预算下，报告记录短请求收益与长请求尾延迟代价。上游 PR 按贡献门槛保留缺项，候选补丁、测试日志和逐题预测可从根目录实验索引核对。封面班级和实际提交日期留待填写。

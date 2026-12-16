@@ -1,0 +1,7 @@
+ M docs/features/quantization/online.md
+ M tests/quantization/test_online_lm_head.py
+ M vllm/config/quantization.py
+ M vllm/model_executor/layers/quantization/online/base.py
+ M vllm/model_executor/layers/quantization/online/int8.py
+ M vllm/model_executor/layers/quantization/utils/quant_utils.py
+?? tests/models/quantization/test_online_int8_lm_head.py

@@ -1,0 +1,50 @@
+{
+  "arc_sha256": "62f03257e737aed263f55c6abf87c7bb0028a44a6bdd2a26eb1279eb42c1d1e9",
+  "model": "/root/.cache/huggingface/hub/models--Qwen--Qwen3-4B-AWQ/snapshots/74d4bd2bd4bff9cafc9345221320bffb08b406a3",
+  "int8_head": true,
+  "correct": 6,
+  "total": 8,
+  "seconds": 67.93640168500133,
+  "predictions": [
+    {
+      "id": "Mercury_7175875",
+      "answer": "C",
+      "prediction": "C"
+    },
+    {
+      "id": "Mercury_SC_409171",
+      "answer": "B",
+      "prediction": "B"
+    },
+    {
+      "id": "Mercury_SC_408547",
+      "answer": "C",
+      "prediction": "C"
+    },
+    {
+      "id": "Mercury_407327",
+      "answer": "D",
+      "prediction": "D"
+    },
+    {
+      "id": "MCAS_2006_9_44",
+      "answer": "D",
+      "prediction": "B"
+    },
+    {
+      "id": "Mercury_7270393",
+      "answer": "B",
+      "prediction": "D"
+    },
+    {
+      "id": "MCAS_2014_5_7",
+      "answer": "C",
+      "prediction": "C"
+    },
+    {
+      "id": "Mercury_7086660",
+      "answer": "C",
+      "prediction": "C"
+    }
+  ]
+}

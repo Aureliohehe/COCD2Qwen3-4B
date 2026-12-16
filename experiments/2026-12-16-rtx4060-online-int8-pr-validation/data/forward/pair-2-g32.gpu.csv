@@ -1,0 +1,2 @@
+timestamp, name, driver_version, memory.used [MiB], memory.free [MiB], temperature.gpu
+2026/12/16 17:39:11.069, NVIDIA GeForce RTX 4060 Laptop GPU, 616.56, 1907 MiB, 6050 MiB, 61

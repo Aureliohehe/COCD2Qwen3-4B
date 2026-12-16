@@ -37,3 +37,7 @@
 无损输入版的同容量对照见 \path{experiments/2026-12-06-rtx4060-exact-head-equal-kv/}。两种启动顺序的逐请求记录、服务日志与汇总分别保存在 \path{data/pair-1/}、\path{data/pair-2/} 和 \path{data/summary.json}。
 
 无损输入版的同日三配置消融见 \path{experiments/2026-12-06-rtx4060-exact-head-kv-ablation/}。每组记录在 \path{data/group-1/} 至 \path{data/group-3/}，配对结果见 \path{data/summary.json}。
+
+混合流量 SLO 扫描见 \path{experiments/2026-12-07-rtx4060-mixed-slo-goodput/}，512/1024 调度预算对照见 \path{experiments/2026-12-07-rtx4060-chunked-prefill-budget/}。最终同容量 FP16 对照见 \path{experiments/2026-12-16-rtx4060-exact-shared-fp16-b512/}，其中 \path{data/} 保存逐请求记录和启动日志，\path{results/paired.csv} 保存配对差值，\path{results/summary.json} 保存用于表~\ref{tab:final-fp16} 的统计结果。
+
+上游独立 INT8 候选单独归档在 \path{experiments/2026-12-16-rtx4060-online-int8-pr-validation/}。该目录包含基线提交、候选补丁、逐轮 Forward 结果、ARC 逐题预测以及未提交上游的判定。

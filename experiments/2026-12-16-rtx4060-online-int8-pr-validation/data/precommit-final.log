@@ -1,0 +1,90 @@
+ruff check..........................................................................................Passed
+ruff format.........................................................................................Passed
+typos...............................................................................................Passed
+clang-format....................................................................(no files to check)Skipped
+markdownlint-cli2...................................................................................Passed
+Lint GitHub Actions workflow files..............................................(no files to check)Skipped
+shellcheck......................................................................(no files to check)Skipped
+ty..................................................................................................Passed
+pip-compile.....................................................................(no files to check)Skipped
+pip-compile-kv-connectors.......................................................(no files to check)Skipped
+pip-compile-quantization-deps...................................................(no files to check)Skipped
+pip-compile-quantization-deps-rocm..............................................(no files to check)Skipped
+pip-compile-rocm................................................................(no files to check)Skipped
+pip-compile-xpu.................................................................(no files to check)Skipped
+pip-compile-cpu.................................................................(no files to check)Skipped
+pip-compile-docs................................................................(no files to check)Skipped
+check json......................................................................(no files to check)Skipped
+Check GitHub Actions use immutable references...................................(no files to check)Skipped
+reformat test/nightly-torch.txt to be in sync with test/cuda.in.................(no files to check)Skipped
+Check auto-label rules still match real files.......................................................Passed
+Check issue model label examples................................................(no files to check)Skipped
+Check agent instruction files and skills........................................(no files to check)Skipped
+- hook id: check-agent-files
+Check every Buildkite step declares an explicit key.............................(no files to check)Skipped
+Check new tests are wired into Buildkite CI.........................................................Passed
+- hook id: check-test-tethering
+- duration: 1.76s
+Lint PNG exports from excalidraw................................................(no files to check)Skipped
+Check SPDX headers..................................................................................Passed
+Check root lazy imports.............................................................................Passed
+Check for spaces in all filenames...................................................................Passed
+Update Dockerfile dependency graph..................................................................Passed
+Test non-root entrypoint wrapper................................................(no files to check)Skipped
+Check for forbidden strings.........................................................................Passed
+Validate configuration has default values and that each field has a docstring.......................Passed
+Validate docker/versions.json matches Dockerfile................................(no files to check)Skipped
+Check the CI KV connector lock matches requirements/kv_connectors.txt...........(no files to check)Skipped
+Check .dockerignore does not exclude tracked files..................................................Passed
+Check for boolean ops in with-statements............................................................Passed
+Check docstring Markdown style......................................................................Passed
+Check for hardcoded trust_remote_code=True..........................................................Passed
+Check API server tests live under tests/entrypoints/e2e.........................(no files to check)Skipped
+Check for unused Python code (unref)................................................................Failed
+- hook id: check-dead-code
+- duration: 7.85s
+- exit code: 1
+
+error: vllm/model_executor/layers/interp_pos_embed.py:51:18: unused-ignore-comment 'unref: ignore[unused-method]'
+error: vllm/model_executor/models/opencua.py:86:44: unused-ignore-comment 'unref: ignore[unused-method]'
+error: vllm/model_executor/models/opencua.py:90:43: unused-ignore-comment 'unref: ignore[unused-method]'
+error: vllm/models/mistral/clipstral/processing.py:194:27: unused-ignore-comment 'unref: ignore[unused-attribute]'
+error: vllm/models/mistral/clipstral/processing.py:305:27: unused-ignore-comment 'unref: ignore[unused-attribute]'
+error: vllm/models/mistral/clipstral/processing.py:507:23: unused-ignore-comment 'unref: ignore[unused-attribute]'
+error: vllm/models/mistral/clipstral/processing.py:510:23: unused-ignore-comment 'unref: ignore[unused-attribute]'
+error: vllm/models/nemotron_shortcut/nvidia/kernels/nemotron_shortcut_fc1_relu2q_sm100.py:590:35: unused-ignore-comment 'unref: ignore[unused-method]'
+note: stale allowlist entry `vllm/_aiter_ops.py:unused-method:rocm_aiter_ops.fused_topk` - remove from tools/pre_commit/dead_code_allowlist.txt
+note: stale allowlist entry `vllm/assets/video.py:unused-method:VideoAsset.pil_images` - remove from tools/pre_commit/dead_code_allowlist.txt
+note: stale allowlist entry `vllm/compilation/backends.py:unused-attribute:PiecewiseCompileInterpreter.extra_traceback` - remove from tools/pre_commit/dead_code_allowlist.txt
+note: stale allowlist entry `vllm/config/model.py:unused-method:ModelConfig.is_multimodal_raw_input_only_model` - remove from tools/pre_commit/dead_code_allowlist.txt
+note: stale allowlist entry `vllm/distributed/device_communicators/mnnvl_compat.py:unused-method:CustomCommunicator.Get_rank` - remove from tools/pre_commit/dead_code_allowlist.txt
+note: stale allowlist entry `vllm/distributed/device_communicators/mnnvl_compat.py:unused-method:CustomCommunicator.allgather` - remove from tools/pre_commit/dead_code_allowlist.txt
+note: stale allowlist entry `vllm/distributed/device_communicators/mnnvl_compat.py:unused-method:CustomCommunicator.bcast` - remove from tools/pre_commit/dead_code_allowlist.txt
+note: stale allowlist entry `vllm/entrypoints/speech_to_text/realtime/protocol.py:unused-class:SessionUpdate` - remove from tools/pre_commit/dead_code_allowlist.txt
+note: stale allowlist entry `vllm/model_executor/layers/fused_moe/expert_map_manager.py:unused-method:ExpertMapManager.is_local_expert` - remove from tools/pre_commit/dead_code_allowlist.txt
+note: stale allowlist entry `vllm/model_executor/models/registry.py:unused-method:_ModelRegistry.is_multimodal_raw_input_only_model` - remove from tools/pre_commit/dead_code_allowlist.txt
+note: stale allowlist entry `vllm/models/inkling2/nvidia/ops/allreduce.py:unused-attribute:MinimumGranularityMemory.allocation_size` - remove from tools/pre_commit/dead_code_allowlist.txt
+note: stale allowlist entry `vllm/models/inkling2/nvidia/ops/allreduce.py:unused-method:_multicast_memory.MinimumGranularityMemory._get_allocation_prop` - remove from tools/pre_commit/dead_code_allowlist.txt
+note: stale allowlist entry `vllm/models/kimi_k3/nvidia/kv_balanced_mla/helpers.py:unused-function:get_mla_decode_fold_sq_factor` - remove from tools/pre_commit/dead_code_allowlist.txt
+note: stale allowlist entry `vllm/models/minimax_m3/amd/glue/kernel.py:unused-function:tl_participants` - remove from tools/pre_commit/dead_code_allowlist.txt
+note: stale allowlist entry `vllm/models/muse_spark/nvidia/ops/all_reduce_dual_norm.py:unused-attribute:AllReduceDualNorm._collectives` - remove from tools/pre_commit/dead_code_allowlist.txt
+note: stale allowlist entry `vllm/models/muse_spark/nvidia/ops/all_reduce_dual_norm.py:unused-attribute:AllReduceDualNorm._mailbox_multicast` - remove from tools/pre_commit/dead_code_allowlist.txt
+note: stale allowlist entry `vllm/models/muse_spark/nvidia/ops/all_reduce_dual_norm.py:unused-attribute:AllReduceDualNorm._publisher` - remove from tools/pre_commit/dead_code_allowlist.txt
+note: stale allowlist entry `vllm/models/muse_spark/nvidia/ops/all_reduce_dual_norm.py:unused-attribute:AllReduceDualNorm.hidden_local` - remove from tools/pre_commit/dead_code_allowlist.txt
+note: stale allowlist entry `vllm/usage/usage_lib.py:unused-attribute:UsageMessage.gpu_count` - remove from tools/pre_commit/dead_code_allowlist.txt
+note: stale allowlist entry `vllm/v1/fault_tolerance/engine_core_sentinel.py:unused-method:EngineCoreSentinel.retry` - remove from tools/pre_commit/dead_code_allowlist.txt
+note: ... and 5 more stale entries in tools/pre_commit/dead_code_allowlist.txt
+note: run `uvx --from unref --with regex python tools/pre_commit/check_dead_code.py --prune-allowlist` to clean up stale entries.
+
+Found 8 unused Python definition(s) under vllm/.
+Remove the unused code, or add an inline `# unref: ignore[<code>]` comment if it is intentionally kept (e.g. external plugin API or GC reference pin).
+
+Rust - Normalize Cargo manifests with autoinherit...............................(no files to check)Skipped
+Rust - Sort Cargo manifest sections.............................................(no files to check)Skipped
+Rust - Format code..............................................................(no files to check)Skipped
+Suggestion..........................................................................................Passed
+- hook id: suggestion
+- duration: 0s
+
+To bypass all the pre-commit hooks, add --no-verify to git commit. To skip a specific hook, prefix the commit command with SKIP=<hook-id>.
+

@@ -1,0 +1,91 @@
+/tmp/qwen3-closure-vllm/.venv/lib/python3.14/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____________ test_online_int8_group128_preserves_greedy_logprobs ______________
+
+vllm_runner = <class 'tests.conftest.VllmRunner'>
+example_prompts = ['vLLM is a high-throughput and memory-efficient inference and serving engine for LLMs.\n', 'Briefly describe the majo...me.\n', 'Analyze the impact of the COVID-19 pandemic on global economic structures and future business models.\n', ...]
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7253645010f0>
+
+    def test_online_int8_group128_preserves_greedy_logprobs(
+        vllm_runner, example_prompts, monkeypatch
+    ):
+        monkeypatch.setenv("VLLM_ENABLE_V1_MULTIPROCESSING", "0")
+        options = dict(
+            revision=REVISION,
+            max_model_len=512,
+            enforce_eager=True,
+            gpu_memory_utilization=0.60,
+        )
+        quantization_config = {"targets": {"lm_head": {"weight": "int8_per_group_128"}}}
+>       with vllm_runner(
+            MODEL,
+            quantization="online",
+            quantization_config=quantization_config,
+            **options,
+        ) as candidate:
+
+tests/models/quantization/test_online_int8_lm_head.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/conftest.py:1148: in __init__
+    self.llm = LLM(
+vllm/entrypoints/llm.py:322: in __init__
+    engine_args = EngineArgs(
+<string>:285: in __init__
+    ???
+vllm/engine/arg_utils.py:951: in __post_init__
+    self.quantization_config = resolve_quantization_config(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+quantization = 'online'
+quantization_config = {'targets': {'lm_head': {'weight': 'int8_per_group_128'}}}
+
+    def resolve_quantization_config(
+        quantization: str | None,
+        quantization_config: dict[str, Any] | QuantizationConfigArgs | None,
+    ) -> QuantizationConfigArgs | None:
+        """Resolve `--quantization` shorthand and `--quantization-config` into a
+        QuantizationConfigArgs.
+    
+        `quantization` is a CLI shorthand that desugars into a base config via
+        `_ONLINE_SHORTHANDS`. `quantization_config` is a dict or pre-built args
+        object. When both are given, fields explicitly set in `quantization_config`
+        take precedence over the shorthand.
+        """
+        if quantization is not None and quantization not in ONLINE_QUANT_SHORTHAND_NAMES:
+            # Pre-quantized checkpoints can be composed with online quantization
+            # for layers that the base quant_method leaves unquantized. The
+            # checkpoint quant_method remains the primary quantization method; composition
+            # is performed after its config has been loaded.
+            if quantization_config is None:
+                return None
+    
+            # `quantization_config` may hold both:
+            # 1. Base quantization method activation key override,
+            # 2. online quantization config to apply on top of the base quant_method.
+            if isinstance(quantization_config, dict):
+                return QuantizationConfigArgs(**quantization_config)
+            return quantization_config
+    
+        base = _ONLINE_SHORTHANDS.get(quantization) if quantization else None
+    
+        if quantization_config is None:
+            if quantization in _DEFERRED_ONLINE_SHORTHANDS:
+                return None
+            return base
+    
+        if isinstance(quantization_config, dict):
+>           quantization_config = QuantizationConfigArgs(**quantization_config)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           pydantic_core._pydantic_core.ValidationError: 1 validation error for QuantizationConfigArgs
+E           targets.weight
+E             Value error, unknown quantization name 'int8_per_group_128'; expected one of ['fp8_per_block_dynamic', 'fp8_per_block_static', 'fp8_per_channel_static', 'fp8_per_tensor_dynamic', 'fp8_per_tensor_static', 'fp8_per_token', 'int4_per_group_32', 'int4_per_group_32_asym', 'int8_per_channel_static', 'int8_per_group_32', 'lut_b', 'mxfp4', 'mxfp8', 'nvfp4_per_token'] [type=value_error, input_value='int8_per_group_128', input_type=str]
+E               For further information visit https://errors.pydantic.dev/2.14/v/value_error
+
+vllm/config/quantization.py:376: ValidationError
+=========================== short test summary info ============================
+FAILED tests/models/quantization/test_online_int8_lm_head.py::test_online_int8_group128_preserves_greedy_logprobs
+1 failed in 0.33s

@@ -1,0 +1,34 @@
+/tmp/qwen3-closure-vllm/.venv/lib/python3.14/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+....................................................................     [100%]
+=============================== warnings summary ===============================
+tests/models/quantization/test_online_int8_lm_head.py::test_online_int8_group128_preserves_greedy_logprobs
+  /tmp/qwen3-closure-vllm/.venv/lib/python3.14/site-packages/flashinfer/gemm/kernels/cute_dsl/low_latency_blockscaled_gemm.py:120: DeprecationWarning: cutlass.utils.smem_allocator.get_smem_capacity_in_bytes is deprecated; use cutlass.memory.get_smem_capacity_in_bytes instead. It will be removed in a future release.
+    _SMEM_CAPACITY_BYTES = cutlass.utils.get_smem_capacity_in_bytes("sm_100")
+
+tests/models/quantization/test_online_int8_lm_head.py::test_online_int8_group128_preserves_greedy_logprobs
+tests/models/quantization/test_online_int8_lm_head.py::test_online_int8_group128_preserves_greedy_logprobs
+  /tmp/qwen3-closure-vllm/.venv/lib/python3.14/site-packages/flashinfer/gdn_kernels/blackwell/gated_delta_net_chunked.py:95: DeprecationWarning: cutlass.utils.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+    from cutlass.utils import TensorMapManager, TensorMapUpdateMode
+
+tests/models/quantization/test_online_int8_lm_head.py::test_online_int8_group128_preserves_greedy_logprobs
+  /tmp/qwen3-closure-vllm/.venv/lib/python3.14/site-packages/flashinfer/gdn_kernels/delta_rule_dsl/collective_store_tma.py:6: DeprecationWarning: cutlass.utils.tensormap_manager.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+    from cutlass.utils.tensormap_manager import TensorMapManager, TensorMapUpdateMode
+
+tests/models/quantization/test_online_int8_lm_head.py::test_online_int8_group128_preserves_greedy_logprobs
+  /tmp/qwen3-closure-vllm/.venv/lib/python3.14/site-packages/flashinfer/gdn_kernels/delta_rule_dsl/delta_rule_sm120.py:9: DeprecationWarning: cutlass.utils.tensormap_manager.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+    from cutlass.utils.tensormap_manager import TensorMapManager, TensorMapUpdateMode
+
+tests/models/quantization/test_online_int8_lm_head.py::test_online_int8_group128_preserves_greedy_logprobs
+tests/models/quantization/test_online_int8_lm_head.py::test_online_int8_group128_preserves_greedy_logprobs
+  /tmp/qwen3-closure-vllm/.venv/lib/python3.14/site-packages/flashinfer/gdn_kernels/blackwell/gated_delta_net_cp_prefill.py:55: DeprecationWarning: cutlass.utils.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+    from cutlass.utils import TensorMapManager, TensorMapUpdateMode
+
+tests/models/quantization/test_online_int8_lm_head.py::test_online_int8_group128_preserves_greedy_logprobs
+  /tmp/qwen3-closure-vllm/.venv/lib/python3.14/site-packages/flashinfer/cute_dsl/availability.py:136: DeprecationWarning: Arch from arch.py is deprecated. Use Arch from enums.py instead.
+    from cutlass.base_dsl.arch import Arch
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+68 passed, 8 warnings in 46.63s

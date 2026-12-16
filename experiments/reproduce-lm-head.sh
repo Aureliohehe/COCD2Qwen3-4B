@@ -12,6 +12,11 @@ threshold="$src/2026-12-03-rtx4060-int8-head-rows12"
 mixed="$src/2026-12-03-rtx4060-int8-head-mixed"
 kv="$src/2026-12-03-rtx4060-lm-head-kv-ablation"
 shared="$src/2026-12-03-rtx4060-shared-int8-head"
+equal_kv="$src/2026-12-06-rtx4060-exact-head-equal-kv"
+exact_kv="$src/2026-12-06-rtx4060-exact-head-kv-ablation"
+goodput="$src/2026-12-07-rtx4060-mixed-slo-goodput"
+prefill="$src/2026-12-07-rtx4060-chunked-prefill-budget"
+final_fp16="$src/2026-12-16-rtx4060-exact-shared-fp16-b512"
 py=(uv run --no-project --python "$venv/bin/python" "$venv/bin/python")
 export PYTHONDONTWRITEBYTECODE=1
 
@@ -31,6 +36,11 @@ case "$step" in
     "${py[@]}" "$shared/summarize.py" "$shared/data" > "$out/shared.json"
     "${py[@]}" "$shared/summarize.py" "$shared/data/exact-online" --serving-only \
       > "$out/exact-online.json"
+    "${py[@]}" "$equal_kv/summarize.py" "$equal_kv/data" "$shared/data/exact-online/separate/results.json.gz" > "$out/exact-equal-kv.json"
+    "${py[@]}" "$exact_kv/summarize.py" "$exact_kv/data" "$shared/data/exact-online/separate/results.json.gz" > "$out/exact-kv-ablation.json"
+    "${py[@]}" "$goodput/summarize.py" "$goodput/data" "$out/mixed-slo-goodput"
+    "${py[@]}" "$prefill/summarize.py" "$prefill/data" "$out/chunked-prefill-budget"
+    "${py[@]}" "$final_fp16/summarize.py" "$final_fp16/data" "$out/final-fp16"
     ;;
   kernel)
     if [[ -z "${CUPTI_BINDINGS:-}" ]]; then
@@ -75,8 +85,12 @@ case "$step" in
     bash "$shared/run-serving.sh" "$out/serving"
     "${py[@]}" "$shared/summarize.py" "$out" > "$out/summary.json"
     ;;
+  final-fp16)
+    bash "$final_fp16/run.sh" "$out/data"
+    "${py[@]}" "$final_fp16/summarize.py" "$out/data" "$out/results"
+    ;;
   *)
-    echo "Usage: $0 {summary|kernel|model|threshold|mixed|kv|shared} [output-directory]" >&2
+    echo "Usage: $0 {summary|kernel|model|threshold|mixed|kv|shared|final-fp16} [output-directory]" >&2
     exit 2
     ;;
 esac
