@@ -3,6 +3,7 @@
   "completed_requests": 1296,
   "rates": {
     "1.5": {
+      "paired_rounds": 6,
       "paired_medians": {
         "delta_short_goodput_rps": 0.10373036702105315,
         "delta_long_goodput_rps": 0.002987939015781149,
@@ -75,6 +76,7 @@
       }
     },
     "3.0": {
+      "paired_rounds": 6,
       "paired_medians": {
         "delta_short_goodput_rps": 0.08054847255815911,
         "delta_long_goodput_rps": -0.03857555573781607,

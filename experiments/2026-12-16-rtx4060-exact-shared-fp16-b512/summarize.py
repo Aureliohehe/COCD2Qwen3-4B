@@ -137,6 +137,7 @@ def report(trials, pairs):
         selected = [r for r in pairs if r["rate_rps"] == rate]
         metric = "delta_short_goodput_rps"
         rates[rate] = {
+            "paired_rounds": len(selected),
             "paired_medians": {
                 key: median(row[key] for row in selected)
                 for key in selected[0] if key.startswith("delta_")

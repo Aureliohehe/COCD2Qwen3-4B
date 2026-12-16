@@ -56,10 +56,14 @@ lang: zh-CN
 # 最终对照：无损共享 INT8 相对 FP16
 
 
+<!-- begin generated final comparison -->
+
 | 到达率 | 短达标吞吐 | 长达标吞吐 | 长 P95 TTFT |
 |---|---:|---:|---:|
 | 1.5 请求/秒 | +0.104 请求/秒 | +0.003 请求/秒 | −15.6 ms |
 | 3 请求/秒 | +0.081 请求/秒 | −0.039 请求/秒 | +85.0 ms |
+
+<!-- end generated final comparison -->
 
 # 复现与代码
 
