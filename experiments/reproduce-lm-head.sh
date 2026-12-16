@@ -20,8 +20,15 @@ final_fp16="$src/2026-12-16-rtx4060-exact-shared-fp16-b512"
 py=(uv run --no-project --python "$venv/bin/python" "$venv/bin/python")
 export PYTHONDONTWRITEBYTECODE=1
 
+verify_results() {
+  local archived=$1 generated=$2 file
+  for file in "$archived"/*.csv "$archived"/*.json; do
+    cmp "$file" "$generated/${file##*/}"
+  done
+}
+
 case "$step" in
-  summary)
+  summary|verify-summary)
     TZ=Asia/Shanghai "${py[@]}" "$base/summarize.py" > "$out/baseline.txt"
     "${py[@]}" "$head/summarize.py" "$head"/model/pair* > "$out/model.json"
     mkdir -p "$out/threshold" "$out/mixed"
@@ -41,6 +48,12 @@ case "$step" in
     "${py[@]}" "$goodput/summarize.py" "$goodput/data" "$out/mixed-slo-goodput"
     "${py[@]}" "$prefill/summarize.py" "$prefill/data" "$out/chunked-prefill-budget"
     "${py[@]}" "$final_fp16/summarize.py" "$final_fp16/data" "$out/final-fp16"
+    if [[ "$step" == verify-summary ]]; then
+      verify_results "$goodput/results" "$out/mixed-slo-goodput"
+      verify_results "$prefill/results" "$out/chunked-prefill-budget"
+      verify_results "$final_fp16/results" "$out/final-fp16"
+      echo "Verified archived CSV and JSON results for all three serving comparisons."
+    fi
     ;;
   kernel)
     if [[ -z "${CUPTI_BINDINGS:-}" ]]; then
@@ -90,7 +103,7 @@ case "$step" in
     "${py[@]}" "$final_fp16/summarize.py" "$out/data" "$out/results"
     ;;
   *)
-    echo "Usage: $0 {summary|kernel|model|threshold|mixed|kv|shared|final-fp16} [output-directory]" >&2
+    echo "Usage: $0 {summary|verify-summary|kernel|model|threshold|mixed|kv|shared|final-fp16} [output-directory]" >&2
     exit 2
     ;;
 esac
