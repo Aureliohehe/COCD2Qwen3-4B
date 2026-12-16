@@ -1,0 +1,41 @@
+name: Build public course artifacts
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'course-evidence-*'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build public PDF and slides
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install report dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends \
+            jq pandoc latexmk lmodern fonts-texgyre \
+            texlive-xetex texlive-lang-chinese texlive-latex-extra \
+            texlive-pictures texlive-fonts-recommended texlive-bibtex-extra
+      - name: Build and verify public deliverables
+        run: |
+          output="$RUNNER_TEMP/qwen3-public-report"
+          make -C report public-deliverables BUILD_DIR="$output"
+          cd "$output"
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: qwen3-public-course-artifacts
+          path: |
+            ${{ runner.temp }}/qwen3-public-report/main.pdf
+            ${{ runner.temp }}/qwen3-public-report/qwen3-4b-awq.pptx
+            ${{ runner.temp }}/qwen3-public-report/SHA256SUMS
+          if-no-files-found: error

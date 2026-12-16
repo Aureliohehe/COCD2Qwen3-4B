@@ -47,6 +47,8 @@ make -C report slides
 
 在 Linux 上安装 Pandoc 和 jq 后，运行 `make -C report public-deliverables`。构建前会校验封面姓名和学号为空，并检查演示文稿的作者元数据。构建目录会另外生成 `SHA256SUMS`。
 
+在 GitHub Actions 中可手动运行 **Build public course artifacts**，推送匹配 `course-evidence-*` 的新标签时也会触发。PDF、PPTX 与校验文件保存在该次运行的 `qwen3-public-course-artifacts` 产物中。
+
 ## 本次交付状态
 
 最终混合流量对照与上游候选验证均已归档。在同 KV、同调度预算下，报告记录短请求收益与长请求尾延迟代价。上游 PR 按贡献门槛保留缺项，候选补丁、测试日志和逐题预测可从根目录实验索引核对。封面班级和实际提交日期留待填写。
