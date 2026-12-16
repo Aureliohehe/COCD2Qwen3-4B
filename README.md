@@ -4,11 +4,13 @@
 
 ## 校验归档结果
 
-从仓库根目录运行以下命令，无需 GPU。脚本重算汇总，并逐文件比较混合流量 SLO 扫描、分块 prefill 预算对照和最终 FP16 对照的归档 CSV 与 JSON。遇到缺失或不一致的文件时，脚本会报出文件路径并以非零状态退出。
+在 Linux 上安装 `uv` 后，从仓库根目录运行以下命令。汇总校验使用 Python 3.12 标准库，无需 GPU、模型权重或 vLLM 安装。若本机缺少 Python 3.12，`uv` 会自动安装。
 
 ```bash
 bash experiments/reproduce-lm-head.sh verify-summary
 ```
+
+脚本重算汇总，并逐文件比较混合流量 SLO 扫描、分块 prefill 预算对照和最终 FP16 对照的归档 CSV 与 JSON。遇到缺失或不一致的文件时，脚本会报出文件路径并以非零状态退出。如需使用已有的虚拟环境，可将 `VLLM_BENCH_ENV` 指向该环境。
 
 ## 实验记录
 

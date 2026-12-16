@@ -29,6 +29,9 @@ verify_results() {
 
 case "$step" in
   summary|verify-summary)
+    if [[ -z "${VLLM_BENCH_ENV:-}" ]]; then
+      py=(uv run --no-project --python 3.12 python)
+    fi
     TZ=Asia/Shanghai "${py[@]}" "$base/summarize.py" > "$out/baseline.txt"
     "${py[@]}" "$head/summarize.py" "$head"/model/pair* > "$out/model.json"
     mkdir -p "$out/threshold" "$out/mixed"
