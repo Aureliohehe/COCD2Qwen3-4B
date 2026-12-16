@@ -4,12 +4,18 @@ on:
   pull_request:
     paths:
       - experiments/**
+      - report/render-final-comparison.py
+      - report/slides.md
+      - report/tables/final-comparison.tex
       - .github/workflows/verify-experiment-summaries.yml
   push:
     branches:
       - main
     paths:
       - experiments/**
+      - report/render-final-comparison.py
+      - report/slides.md
+      - report/tables/final-comparison.tex
       - .github/workflows/verify-experiment-summaries.yml
 
 permissions:
@@ -28,5 +34,7 @@ jobs:
         with:
           version: "0.13.10"
           enable-cache: false
+      - name: Verify report and slide comparison tables
+        run: uv run --no-project --python 3.12 python report/render-final-comparison.py --check
       - name: Verify archived CSV and JSON
         run: bash experiments/reproduce-lm-head.sh verify-summary "$RUNNER_TEMP/qwen3-archive-summary"
