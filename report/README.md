@@ -21,6 +21,15 @@ make -C report
 - [第 6 章](chapters/06_evaluation.tex)报告数值检查、算子计时、在线回放、固定显存边界与同容量对照。[数据附录](appendix/B_data.tex)索引原始数据。
 - [复现附录](appendix/A_reproduction.tex)使用统一脚本 [reproduce-lm-head.sh](../experiments/reproduce-lm-head.sh)。从仓库根目录运行 `bash experiments/reproduce-lm-head.sh summary` 可在无需 GPU 的情况下重新生成归档汇总。
 
+最终 FP16 对照的报告和演示表格共用[归档汇总](../experiments/2026-12-16-rtx4060-exact-shared-fp16-b512/results/summary.json)。更新归档汇总后，从仓库根目录重新生成 LaTeX 表格和 `slides.md` 中标记的表格，再构建 PDF 和 PPTX。
+
+```bash
+uv run --no-project --python 3.12 python report/render-final-comparison.py
+make -C report deliverables
+```
+
+追加 `--check` 可检查两份表格而不写入文件。
+
 ## 评分项与材料
 
 | 评分项 | 占比 | 报告及材料 |

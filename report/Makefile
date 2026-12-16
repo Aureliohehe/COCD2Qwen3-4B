@@ -22,7 +22,7 @@ public-deliverables: check-public
 	cd "$(BUILD_DIR)" && sha256sum main.pdf qwen3-4b-awq.pptx > SHA256SUMS
 
 $(SLIDES): slides.md | $(BUILD_DIR)
-	$(PANDOC) $< --slide-level=1 -o $@
+	$(PANDOC) $< --strip-comments --slide-level=1 -o $@
 
 $(BUILD_DIR):
 	mkdir -p "$@"
