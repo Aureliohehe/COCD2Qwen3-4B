@@ -47,11 +47,8 @@
 \usepackage{listings}
 \lstset{basicstyle=\small\ttfamily,breaklines=true,columns=fullflexible,
         keepspaces=true,showstringspaces=false,frame=single}
+% numbers 由 gbt7714 选择顺序编码样式。
 \usepackage[numbers,sort&compress]{gbt7714}
-\makeatletter
-% 旧版 gbt7714 自动为顺序编码制选择 gbt7714-unsrt。
-\@ifpackagelater{gbt7714}{2020/01/01}{\bibliographystyle{gbt7714-numerical}}{}
-\makeatother
 \renewcommand{\bibsection}{%
   \chapter*{\bibname}%
   \addcontentsline{toc}{chapter}{\bibname}}
