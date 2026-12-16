@@ -35,12 +35,13 @@ make -C report
 
 ## 答辩演示
 
-中文演示源文件为 [slides.md](slides.md)，第 10 页对应最终对照。可使用 Pandoc 生成 PowerPoint 文件。
+中文演示源文件为 [slides.md](slides.md)，第 10 页对应最终对照。安装 Pandoc 后即可构建 PowerPoint。
 
 ```bash
-mkdir -p report/build
-pandoc report/slides.md --slide-level=1 -o report/build/qwen3-4b-awq.pptx
+make -C report slides
 ```
+
+使用 `make -C report deliverables` 同时生成 PDF 和 PPTX。两份文件默认写入 `report/build/`。可用 `BUILD_DIR=/tmp/qwen3-report` 指定输出目录。
 
 ## 本次交付状态
 
