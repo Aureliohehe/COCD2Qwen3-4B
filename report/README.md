@@ -43,6 +43,10 @@ make -C report slides
 
 使用 `make -C report deliverables` 同时生成 PDF 和 PPTX。两份文件默认写入 `report/build/`。可用 `BUILD_DIR=/tmp/qwen3-report` 指定输出目录。
 
+## 公开版
+
+在 Linux 上安装 Pandoc 和 jq 后，运行 `make -C report public-deliverables`。构建前会校验封面姓名和学号为空，并检查演示文稿的作者元数据。构建目录会另外生成 `SHA256SUMS`。
+
 ## 本次交付状态
 
 最终混合流量对照与上游候选验证均已归档。在同 KV、同调度预算下，报告记录短请求收益与长请求尾延迟代价。上游 PR 按贡献门槛保留缺项，候选补丁、测试日志和逐题预测可从根目录实验索引核对。封面班级和实际提交日期留待填写。
