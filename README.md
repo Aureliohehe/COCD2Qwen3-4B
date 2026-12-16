@@ -2,6 +2,14 @@
 
 这里归档课程项目的文档、参考资料、演示文稿、讨论记录、数据来源和实验日志。
 
+## 校验归档结果
+
+从仓库根目录运行以下命令，无需 GPU。脚本重算汇总，并逐文件比较混合流量 SLO 扫描、分块 prefill 预算对照和最终 FP16 对照的归档 CSV 与 JSON。遇到缺失或不一致的文件时，脚本会报出文件路径并以非零状态退出。
+
+```bash
+bash experiments/reproduce-lm-head.sh verify-summary
+```
+
 ## 实验记录
 
 - [2026-12-02 · RTX 4060 上的 Qwen3-4B-AWQ 推理基线与 CUDA profiling](experiments/2026-12-02-rtx4060-qwen3-4b-awq/README.md)
