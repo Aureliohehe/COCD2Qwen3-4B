@@ -14,6 +14,8 @@ bash experiments/reproduce-lm-head.sh verify-summary
 
 ## 实验记录
 
+- [2026-12-23 · RTX 4060 上 Qwen3-4B-AWQ 的 Phase 1 端到端基线](experiments/2026-12-23-rtx4060-phase1-baseline/README.md)
+
 - [2026-12-02 · RTX 4060 上的 Qwen3-4B-AWQ 推理基线与 CUDA profiling](experiments/2026-12-02-rtx4060-qwen3-4b-awq/README.md)
 - [2026-12-02 · RTX 4060 上的 FlashAttention 2 decode 上下文长度扫描](experiments/2026-12-02-rtx4060-attention-decode/README.md)
 - [2026-12-02 · RTX 4060 上 FlashAttention 2 与 Triton Attention 的配对 A/B](experiments/2026-12-02-rtx4060-attention-backend-ab/README.md)

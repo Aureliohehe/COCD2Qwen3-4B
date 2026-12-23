@@ -1,0 +1,3 @@
+Client stopped before the warmup HTTP requests.
+phase1.py, run(): combined an aiohttp.ClientSession and a filesystem file handle in one async with.
+TypeError: '_io.TextIOWrapper' object does not support the asynchronous context manager protocol
