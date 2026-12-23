@@ -1,0 +1,11 @@
+W1223 13:54:43.943000 22764 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1223 13:54:43.944000 22764 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1223 13:54:43.945000 22764 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+test_exception_restores_original_budget (__main__.BudgetCheck.test_exception_restores_original_budget) ... ok
+test_only_caps_competing_long_prefill (__main__.BudgetCheck.test_only_caps_competing_long_prefill) ... ok
+test_preserves_lower_budget (__main__.BudgetCheck.test_preserves_lower_budget) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK

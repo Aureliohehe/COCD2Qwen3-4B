@@ -1,0 +1,793 @@
+W1223 13:45:22.004000 15555 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1223 13:45:22.004000 15555 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1223 13:45:22.005000 15555 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+(APIServer pid=15555) INFO 12-23 13:45:28 [startup.py:38] 
+(APIServer pid=15555) INFO 12-23 13:45:28 [startup.py:38]        █     █     █▄   ▄█
+(APIServer pid=15555) INFO 12-23 13:45:28 [startup.py:38]  ▄▄ ▄█ █     █     █ ▀▄▀ █  version 0.34.0
+(APIServer pid=15555) INFO 12-23 13:45:28 [startup.py:38]   █▄█▀ █     █     █     █  model   /root/.cache/huggingface/hub/models--Qwen--Qwen3-4B-AWQ/snapshots/74d4bd2bd4bff9cafc9345221320bffb08b406a3
+(APIServer pid=15555) INFO 12-23 13:45:28 [startup.py:38]    ▀▀  ▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀
+(APIServer pid=15555) INFO 12-23 13:45:28 [startup.py:38] 
+(APIServer pid=15555) INFO 12-23 13:45:28 [startup.py:96] non-default args: {'model_tag': '/root/.cache/huggingface/hub/models--Qwen--Qwen3-4B-AWQ/snapshots/74d4bd2bd4bff9cafc9345221320bffb08b406a3', 'enable_per_request_metrics': True, 'host': '127.0.0.1', 'port': 8127, 'model': '/root/.cache/huggingface/hub/models--Qwen--Qwen3-4B-AWQ/snapshots/74d4bd2bd4bff9cafc9345221320bffb08b406a3', 'dtype': 'half', 'seed': 617, 'max_model_len': 4096, 'served_model_name': ['qwen3'], 'generation_config': 'vllm', 'gpu_memory_utilization': 0.65, 'kv_cache_memory_bytes': 1434451968, 'enable_prefix_caching': False, 'max_num_batched_tokens': 1024, 'max_num_seqs': 12, 'enable_chunked_prefill': True, 'profiler_config': ProfilerConfig(profiler='torch', torch_profiler_dir='/tmp/qwen3-phase2.Ig22Ur/profile/traces', torch_profiler_activities=None, proton_profiler_dir='', proton_context='shadow', proton_data='tree', proton_backend=None, proton_mode=None, proton_hook=None, proton_output_format=None, proton_graph_attribution=False, torch_profiler_with_stack=False, torch_profiler_with_flops=False, torch_profiler_use_gzip=True, torch_profiler_dump_cuda_time_total=True, torch_profiler_record_shapes=False, torch_profiler_with_memory=False, capture_torch_profiler=False, detailed_trace_annotation=True, ignore_frontend=True, delay_iterations=0, max_iterations=0, warmup_iterations=0, active_iterations=5, wait_iterations=0)}
+(APIServer pid=15555) INFO 12-23 13:45:28 [model.py:761] Resolved architecture: Qwen3ForCausalLM
+(APIServer pid=15555) INFO 12-23 13:45:28 [model.py:2214] Using max model len 4096
+(APIServer pid=15555) INFO 12-23 13:45:29 [scheduler.py:354] Chunked prefill is enabled with max_num_batched_tokens=1024.
+(APIServer pid=15555) INFO 12-23 13:45:29 [kernel.py:517] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(APIServer pid=15555) INFO 12-23 13:45:31 [numa_utils.py:575] Automatic NUMA binding unavailable on this host; starting unbound. Enable debug logging for the skip reason.
+W1223 13:45:33.033000 15801 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1223 13:45:33.033000 15801 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1223 13:45:33.034000 15801 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+(EngineCore pid=15801) INFO 12-23 13:45:37 [core.py:153] Initializing a V1 LLM engine (v0.34.0) with config: model='/root/.cache/huggingface/hub/models--Qwen--Qwen3-4B-AWQ/snapshots/74d4bd2bd4bff9cafc9345221320bffb08b406a3', speculative_config=None, tokenizer='/root/.cache/huggingface/hub/models--Qwen--Qwen3-4B-AWQ/snapshots/74d4bd2bd4bff9cafc9345221320bffb08b406a3', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.float16, max_seq_len=4096, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=auto_awq, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=617, served_model_name=qwen3, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::zaya_cca', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::qwen4_exp_qsa_prepare_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::step5_csa_attention', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_token_budget': 5120, 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [1024], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'use_breakable_cudagraph': False, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 12, 16, 24], 'prefill_cudagraph_capture_token_sizes': [1, 2, 4, 8, 12, 16, 24], 'max_prefill_cudagraph_capture_tokens': 24, 'decode_cudagraph_capture_request_sizes': [1, 2, 4, 8, 12], 'max_decode_cudagraph_capture_requests': 12, 'max_decode_cudagraph_capture_tokens': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 24, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, monokernel=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable')
+(EngineCore pid=15801) INFO 12-23 13:45:38 [parallel_state.py:1935] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_0f7d81b4b6654a3eb2686ebcdc8b53d1 backend=nccl
+(EngineCore pid=15801) INFO 12-23 13:45:38 [parallel_state.py:2394] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+(EngineCore pid=15801) INFO 12-23 13:45:39 [cuda.py:237] NVIDIA Confidential Computing not detected: NVML failed: NVMLError_NotSupported(3)
+(EngineCore pid=15801) WARNING 12-23 13:45:39 [buffer_utils.py:69] Pinned host memory is not available on this platform; UVA buffers fall back to pageable host memory with explicit host-to-device copies.
+(EngineCore pid=15801) INFO 12-23 13:45:39 [model_runner.py:412] Loading model from scratch...
+(EngineCore pid=15801) INFO 12-23 13:45:39 [__init__.py:949] Using MarlinLinearKernel for mixed-precision linear
+(EngineCore pid=15801) INFO 12-23 13:45:39 [auto_awq.py:457] Using MarlinLinearKernel for AutoAWQMarlinLinearMethod
+(EngineCore pid=15801) INFO 12-23 13:45:40 [cuda.py:549] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+(EngineCore pid=15801) INFO 12-23 13:45:40 [flash_attn.py:1131] Using FlashAttention version 2
+(EngineCore pid=15801) INFO 12-23 13:45:40 [base_loader.py:95] Initializing model took 1.504560 seconds
+(EngineCore pid=15801) INFO 12-23 13:45:40 [weight_utils.py:1154] Filesystem type for checkpoints: EXT4. Checkpoint size: 2.48 GiB. Available RAM: 4.13 GiB.
+(EngineCore pid=15801) INFO 12-23 13:45:40 [weight_utils.py:1177] Auto-prefetch is disabled because the filesystem (EXT4) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+(EngineCore pid=15801) WARNING 12-23 13:45:40 [utils.py:345] Attempted to load weight embed_tokens.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:42 [utils.py:345] Attempted to load weight layers.0.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:42 [utils.py:345] Attempted to load weight layers.0.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:42 [utils.py:345] Attempted to load weight layers.0.self_attn.k_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:42 [utils.py:345] Attempted to load weight layers.0.self_attn.q_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:42 [utils.py:345] Attempted to load weight layers.1.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:42 [utils.py:345] Attempted to load weight layers.1.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:42 [utils.py:345] Attempted to load weight layers.1.self_attn.k_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:42 [utils.py:345] Attempted to load weight layers.1.self_attn.q_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:42 [utils.py:345] Attempted to load weight layers.10.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:42 [utils.py:345] Attempted to load weight layers.10.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:42 [utils.py:345] Attempted to load weight layers.10.self_attn.k_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:42 [utils.py:345] Attempted to load weight layers.10.self_attn.q_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:42 [utils.py:345] Attempted to load weight layers.11.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:42 [utils.py:345] Attempted to load weight layers.11.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:42 [utils.py:345] Attempted to load weight layers.11.self_attn.k_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:42 [utils.py:345] Attempted to load weight layers.11.self_attn.q_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:42 [utils.py:345] Attempted to load weight layers.12.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:42 [utils.py:345] Attempted to load weight layers.12.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:42 [utils.py:345] Attempted to load weight layers.12.self_attn.k_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:42 [utils.py:345] Attempted to load weight layers.12.self_attn.q_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:42 [utils.py:345] Attempted to load weight layers.13.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:42 [utils.py:345] Attempted to load weight layers.13.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:42 [utils.py:345] Attempted to load weight layers.13.self_attn.k_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:42 [utils.py:345] Attempted to load weight layers.13.self_attn.q_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:42 [utils.py:345] Attempted to load weight layers.14.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:42 [utils.py:345] Attempted to load weight layers.14.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:42 [utils.py:345] Attempted to load weight layers.14.self_attn.k_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:42 [utils.py:345] Attempted to load weight layers.14.self_attn.q_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:42 [utils.py:345] Attempted to load weight layers.15.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:43 [utils.py:345] Attempted to load weight layers.15.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:43 [utils.py:345] Attempted to load weight layers.15.self_attn.k_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:43 [utils.py:345] Attempted to load weight layers.15.self_attn.q_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:43 [utils.py:345] Attempted to load weight layers.16.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:43 [utils.py:345] Attempted to load weight layers.16.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:43 [utils.py:345] Attempted to load weight layers.16.self_attn.k_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:43 [utils.py:345] Attempted to load weight layers.16.self_attn.q_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:43 [utils.py:345] Attempted to load weight layers.17.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:43 [utils.py:345] Attempted to load weight layers.17.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:43 [utils.py:345] Attempted to load weight layers.17.self_attn.k_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:43 [utils.py:345] Attempted to load weight layers.17.self_attn.q_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:43 [utils.py:345] Attempted to load weight layers.18.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:43 [utils.py:345] Attempted to load weight layers.18.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:43 [utils.py:345] Attempted to load weight layers.18.self_attn.k_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:43 [utils.py:345] Attempted to load weight layers.18.self_attn.q_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:43 [utils.py:345] Attempted to load weight layers.19.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:43 [utils.py:345] Attempted to load weight layers.19.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:43 [utils.py:345] Attempted to load weight layers.19.self_attn.k_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:43 [utils.py:345] Attempted to load weight layers.19.self_attn.q_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:43 [utils.py:345] Attempted to load weight layers.2.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:43 [utils.py:345] Attempted to load weight layers.2.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:43 [utils.py:345] Attempted to load weight layers.2.self_attn.k_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:43 [utils.py:345] Attempted to load weight layers.2.self_attn.q_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:43 [utils.py:345] Attempted to load weight layers.20.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:43 [utils.py:345] Attempted to load weight layers.20.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:43 [utils.py:345] Attempted to load weight layers.20.self_attn.k_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:43 [utils.py:345] Attempted to load weight layers.20.self_attn.q_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:43 [utils.py:345] Attempted to load weight layers.21.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:43 [utils.py:345] Attempted to load weight layers.21.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:43 [utils.py:345] Attempted to load weight layers.21.self_attn.k_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:43 [utils.py:345] Attempted to load weight layers.21.self_attn.q_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:43 [utils.py:345] Attempted to load weight layers.22.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:43 [utils.py:345] Attempted to load weight layers.22.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:43 [utils.py:345] Attempted to load weight layers.22.self_attn.k_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:43 [utils.py:345] Attempted to load weight layers.22.self_attn.q_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:43 [utils.py:345] Attempted to load weight layers.23.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:43 [utils.py:345] Attempted to load weight layers.23.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:43 [utils.py:345] Attempted to load weight layers.23.self_attn.k_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:43 [utils.py:345] Attempted to load weight layers.23.self_attn.q_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:43 [utils.py:345] Attempted to load weight layers.24.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:44 [utils.py:345] Attempted to load weight layers.24.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:44 [utils.py:345] Attempted to load weight layers.24.self_attn.k_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:44 [utils.py:345] Attempted to load weight layers.24.self_attn.q_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:44 [utils.py:345] Attempted to load weight layers.25.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:44 [utils.py:345] Attempted to load weight layers.25.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:44 [utils.py:345] Attempted to load weight layers.25.self_attn.k_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:44 [utils.py:345] Attempted to load weight layers.25.self_attn.q_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:44 [utils.py:345] Attempted to load weight layers.26.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:44 [utils.py:345] Attempted to load weight layers.26.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:44 [utils.py:345] Attempted to load weight layers.26.self_attn.k_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:44 [utils.py:345] Attempted to load weight layers.26.self_attn.q_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:44 [utils.py:345] Attempted to load weight layers.27.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:44 [utils.py:345] Attempted to load weight layers.27.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:44 [utils.py:345] Attempted to load weight layers.27.self_attn.k_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:44 [utils.py:345] Attempted to load weight layers.27.self_attn.q_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:44 [utils.py:345] Attempted to load weight layers.28.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:44 [utils.py:345] Attempted to load weight layers.28.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:44 [utils.py:345] Attempted to load weight layers.28.self_attn.k_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:44 [utils.py:345] Attempted to load weight layers.28.self_attn.q_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:44 [utils.py:345] Attempted to load weight layers.29.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:44 [utils.py:345] Attempted to load weight layers.29.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:44 [utils.py:345] Attempted to load weight layers.29.self_attn.k_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:44 [utils.py:345] Attempted to load weight layers.29.self_attn.q_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:44 [utils.py:345] Attempted to load weight layers.3.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:45 [utils.py:345] Attempted to load weight layers.3.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:45 [utils.py:345] Attempted to load weight layers.3.self_attn.k_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:45 [utils.py:345] Attempted to load weight layers.3.self_attn.q_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:45 [utils.py:345] Attempted to load weight layers.30.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:45 [utils.py:345] Attempted to load weight layers.30.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:45 [utils.py:345] Attempted to load weight layers.30.self_attn.k_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:45 [utils.py:345] Attempted to load weight layers.30.self_attn.q_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:45 [utils.py:345] Attempted to load weight layers.31.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:45 [utils.py:345] Attempted to load weight layers.31.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:45 [utils.py:345] Attempted to load weight layers.31.self_attn.k_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:45 [utils.py:345] Attempted to load weight layers.31.self_attn.q_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:45 [utils.py:345] Attempted to load weight layers.32.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:45 [utils.py:345] Attempted to load weight layers.32.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:45 [utils.py:345] Attempted to load weight layers.32.self_attn.k_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:45 [utils.py:345] Attempted to load weight layers.32.self_attn.q_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:45 [utils.py:345] Attempted to load weight layers.33.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:45 [utils.py:345] Attempted to load weight layers.33.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:45 [utils.py:345] Attempted to load weight layers.33.self_attn.k_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:45 [utils.py:345] Attempted to load weight layers.33.self_attn.q_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:45 [utils.py:345] Attempted to load weight layers.34.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:45 [utils.py:345] Attempted to load weight layers.34.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:45 [utils.py:345] Attempted to load weight layers.34.self_attn.k_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:45 [utils.py:345] Attempted to load weight layers.34.self_attn.q_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:45 [utils.py:345] Attempted to load weight layers.35.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:46 [utils.py:345] Attempted to load weight layers.35.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:46 [utils.py:345] Attempted to load weight layers.35.self_attn.k_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:46 [utils.py:345] Attempted to load weight layers.35.self_attn.q_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:46 [utils.py:345] Attempted to load weight layers.4.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:46 [utils.py:345] Attempted to load weight layers.4.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:46 [utils.py:345] Attempted to load weight layers.4.self_attn.k_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:46 [utils.py:345] Attempted to load weight layers.4.self_attn.q_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:46 [utils.py:345] Attempted to load weight layers.5.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:46 [utils.py:345] Attempted to load weight layers.5.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:46 [utils.py:345] Attempted to load weight layers.5.self_attn.k_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:46 [utils.py:345] Attempted to load weight layers.5.self_attn.q_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:46 [utils.py:345] Attempted to load weight layers.6.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:46 [utils.py:345] Attempted to load weight layers.6.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:46 [utils.py:345] Attempted to load weight layers.6.self_attn.k_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:46 [utils.py:345] Attempted to load weight layers.6.self_attn.q_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:46 [utils.py:345] Attempted to load weight layers.7.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:46 [utils.py:345] Attempted to load weight layers.7.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:46 [utils.py:345] Attempted to load weight layers.7.self_attn.k_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:46 [utils.py:345] Attempted to load weight layers.7.self_attn.q_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:46 [utils.py:345] Attempted to load weight layers.8.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:46 [utils.py:345] Attempted to load weight layers.8.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:46 [utils.py:345] Attempted to load weight layers.8.self_attn.k_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:46 [utils.py:345] Attempted to load weight layers.8.self_attn.q_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:46 [utils.py:345] Attempted to load weight layers.9.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:47 [utils.py:345] Attempted to load weight layers.9.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:47 [utils.py:345] Attempted to load weight layers.9.self_attn.k_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:47 [utils.py:345] Attempted to load weight layers.9.self_attn.q_norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=15801) WARNING 12-23 13:45:47 [utils.py:345] Attempted to load weight norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:06<00:00,  6.26s/it]
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:06<00:00,  6.26s/it]
+
+(EngineCore pid=15801) INFO 12-23 13:45:47 [default_loader.py:543] Loading weights took 6.30 seconds
+(EngineCore pid=15801) INFO 12-23 13:45:49 [model_runner.py:441] Model loading took 2.5 GiB memory and 10.184271 seconds
+(EngineCore pid=15801) WARNING 12-23 13:45:49 [topk_topp_sampler.py:126] FlashInfer top-p/top-k sampling unavailable: FlashInfer kernels are disabled; falling back. Set VLLM_USE_FLASHINFER_SAMPLER=0 to silence.
+(EngineCore pid=15801) INFO 12-23 13:45:49 [torch_utils.py:301] Reducing Torch threads from 12 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(EngineCore pid=15801) INFO 12-23 13:45:49 [utils.py:419] Using LBNHC KV cache layout.
+(EngineCore pid=15801) INFO 12-23 13:45:52 [caching.py:368] reconstructed serializable fn from standalone compile artifacts. num_artifacts=3 num_submods=37
+(EngineCore pid=15801) INFO 12-23 13:45:52 [decorators.py:326] [backbone] Directly load AOT compilation from path /root/.cache/vllm/torch_compile_cache/torch_aot_compile/958624fd966a21a4851cfca7e12ff71fbece49f967b174a30439abefa58e4079/rank_0_0/model
+(EngineCore pid=15801) INFO 12-23 13:45:52 [monitor.py:62] [backbone] torch.compile took 0.50 s in total
+(EngineCore pid=15801) INFO 12-23 13:45:52 [monitor.py:91] [backbone] Initial profiling/warmup run took 0.03 s
+(EngineCore pid=15801) INFO 12-23 13:45:53 [gpu_worker.py:708] Initial free memory 6.88 GiB, reserved 1.34 GiB memory for KV Cache as specified by kv_cache_memory_bytes config and skipped memory profiling. This does not respect the gpu_memory_utilization config. Only use kv_cache_memory_bytes config when you want manual control of KV cache memory size. If OOM'ed, check the difference of initial free memory between the current run and the previous run where kv_cache_memory_bytes is suggested and update it correspondingly.
+(EngineCore pid=15801) INFO 12-23 13:45:53 [kv_cache_utils.py:1168] GPU KV cache size: 9,728 tokens, Maximum concurrency for 4,096 tokens per request: 2.38x
+(EngineCore pid=15801) INFO 12-23 13:45:53 [kernel_warmup.py:294] JIT kernel warmup starting.
+(EngineCore pid=15801) INFO 12-23 13:45:53 [kernel_warmup.py:304] JIT kernel warmup finished in 0.00s.
+Capturing CUDA graphs (PIECEWISE):   0%|          | 0/7 [00:00<?, ?it/s]Capturing CUDA graphs (PIECEWISE):  43%|████▎     | 3/7 [00:00<00:00, 20.49it/s]Capturing CUDA graphs (PIECEWISE):  86%|████████▌ | 6/7 [00:00<00:00, 18.91it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 7/7 [00:00<00:00, 18.93it/s]
+Capturing CUDA graphs (FULL):   0%|          | 0/5 [00:00<?, ?it/s]Capturing CUDA graphs (FULL):  60%|██████    | 3/5 [00:00<00:00, 20.88it/s]Capturing CUDA graphs (FULL): 100%|██████████| 5/5 [00:00<00:00, 21.63it/s]
+(EngineCore pid=15801) INFO 12-23 13:45:54 [model_runner.py:1216] Graph capturing finished in 1 secs, took 0.06 GiB
+(EngineCore pid=15801) INFO 12-23 13:45:55 [jit_monitor.py:87] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(EngineCore pid=15801) INFO 12-23 13:45:56 [core.py:451] init engine (profile, create kv cache, warmup model) took 6.76 s (compilation: 0.50 s)
+(EngineCore pid=15801) INFO 12-23 13:45:56 [kernel.py:517] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(APIServer pid=15555) INFO 12-23 13:45:56 [entry.py:135] Supported tasks: ['generate']
+(APIServer pid=15555) WARNING 12-23 13:45:56 [api_router.py:63] Profiler with mode 'torch' is enabled in the API server. This should ONLY be used for local development!
+(APIServer pid=15555) INFO 12-23 13:45:56 [factories.py:105] Scale-out endpoints are disabled. Restart vllm serve with --enable-scale-out to enable them.
+(APIServer pid=15555) INFO 12-23 13:45:57 [hf.py:743] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+(APIServer pid=15555) INFO 12-23 13:45:57 [entry.py:139] Starting vLLM server on http://127.0.0.1:8127
+(APIServer pid=15555) INFO 12-23 13:45:57 [launcher.py:188] Available routes are:
+(APIServer pid=15555) INFO 12-23 13:45:57 [launcher.py:197] Route: /openapi.json, Methods: HEAD, GET
+(APIServer pid=15555) INFO 12-23 13:45:57 [launcher.py:197] Route: /docs, Methods: HEAD, GET
+(APIServer pid=15555) INFO 12-23 13:45:57 [launcher.py:197] Route: /docs/oauth2-redirect, Methods: HEAD, GET
+(APIServer pid=15555) INFO 12-23 13:45:57 [launcher.py:197] Route: /redoc, Methods: HEAD, GET
+(APIServer pid=15555) INFO 12-23 13:45:57 [launcher.py:197] Route: /load, Methods: GET
+(APIServer pid=15555) INFO 12-23 13:45:57 [launcher.py:197] Route: /version, Methods: GET
+(APIServer pid=15555) INFO 12-23 13:45:57 [launcher.py:197] Route: /kv_event_sources, Methods: GET
+(APIServer pid=15555) INFO 12-23 13:45:57 [launcher.py:197] Route: /health, Methods: GET
+(APIServer pid=15555) INFO 12-23 13:45:57 [launcher.py:197] Route: /metrics, Methods: GET
+(APIServer pid=15555) INFO 12-23 13:45:57 [launcher.py:197] Route: /start_profile, Methods: POST
+(APIServer pid=15555) INFO 12-23 13:45:57 [launcher.py:197] Route: /stop_profile, Methods: POST
+(APIServer pid=15555) INFO 12-23 13:45:57 [launcher.py:197] Route: /tokenize, Methods: POST
+(APIServer pid=15555) INFO 12-23 13:45:57 [launcher.py:197] Route: /detokenize, Methods: POST
+(APIServer pid=15555) INFO 12-23 13:45:57 [launcher.py:197] Route: /v1/models, Methods: GET
+(APIServer pid=15555) INFO 12-23 13:45:57 [launcher.py:197] Route: /v1/systemone, Methods: POST
+(APIServer pid=15555) INFO 12-23 13:45:57 [launcher.py:197] Route: /v1/decisions, Methods: POST
+(APIServer pid=15555) INFO 12-23 13:45:57 [launcher.py:197] Route: /ping, Methods: GET
+(APIServer pid=15555) INFO 12-23 13:45:57 [launcher.py:197] Route: /ping, Methods: POST
+(APIServer pid=15555) INFO 12-23 13:45:57 [launcher.py:197] Route: /invocations, Methods: POST
+(APIServer pid=15555) INFO 12-23 13:45:57 [launcher.py:197] Route: /v1/chat/completions, Methods: POST
+(APIServer pid=15555) INFO 12-23 13:45:57 [launcher.py:197] Route: /v1/chat/completions/batch, Methods: POST
+(APIServer pid=15555) INFO 12-23 13:45:57 [launcher.py:197] Route: /v1/responses, Methods: POST
+(APIServer pid=15555) INFO 12-23 13:45:57 [launcher.py:197] Route: /v1/responses/{response_id}, Methods: GET
+(APIServer pid=15555) INFO 12-23 13:45:57 [launcher.py:197] Route: /v1/responses/{response_id}/cancel, Methods: POST
+(APIServer pid=15555) INFO 12-23 13:45:57 [launcher.py:197] Route: /v1/completions, Methods: POST
+(APIServer pid=15555) INFO 12-23 13:45:57 [launcher.py:197] Route: /v1/messages, Methods: POST
+(APIServer pid=15555) INFO 12-23 13:45:57 [launcher.py:197] Route: /v1/messages/count_tokens, Methods: POST
+(APIServer pid=15555) INFO 12-23 13:45:57 [launcher.py:197] Route: /generative_scoring, Methods: POST
+(APIServer pid=15555) INFO 12-23 13:45:57 [launcher.py:197] Route: /scale_elastic_ep, Methods: POST
+(APIServer pid=15555) INFO 12-23 13:45:57 [launcher.py:197] Route: /is_scaling_elastic_ep, Methods: POST
+(APIServer pid=15555) INFO 12-23 13:45:57 [launcher.py:197] Route: /v1/chat/completions/render, Methods: POST
+(APIServer pid=15555) INFO 12-23 13:45:57 [launcher.py:197] Route: /v1/messages/render, Methods: POST
+(APIServer pid=15555) INFO 12-23 13:45:57 [launcher.py:197] Route: /v1/completions/render, Methods: POST
+(APIServer pid=15555) INFO 12-23 13:45:57 [launcher.py:197] Route: /v1/responses/render, Methods: POST
+(APIServer pid=15555) INFO 12-23 13:45:57 [launcher.py:197] Route: /v1/chat/completions/derender, Methods: POST
+(APIServer pid=15555) INFO 12-23 13:45:57 [launcher.py:197] Route: /v1/completions/derender, Methods: POST
+(APIServer pid=15555) INFO 12-23 13:45:57 [launcher.py:197] Route: /inference/v1/generate, Methods: POST
+(APIServer pid=15555) INFO 12-23 13:45:57 [launcher.py:197] Route: /inference/v1/abort_requests, Methods: POST
+INFO:     Started server process [15555]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:45280 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45294 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45296 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45306 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45316 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45306 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45316 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45296 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45316 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=15555) INFO 12-23 13:46:02 [api_router.py:42] Starting profiler...
+(EngineCore pid=15801) INFO 12-23 13:46:02 [wrapper.py:248] Torch profiling enabled. Traces will be saved to: /tmp/qwen3-phase2.Ig22Ur/profile/traces
+USDT:2026-12-23 13:46:02 15801:15801 SyncActivityProfilerHandler.cpp:39] profiler_start
+(APIServer pid=15555) INFO 12-23 13:46:02 [api_router.py:47] Profiler started.
+INFO:     127.0.0.1:45296 - "POST /start_profile HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45306 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45316 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45296 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33516 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33524 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33536 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33552 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45316 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=15555) INFO 12-23 13:46:07 [loggers.py:335] Engine 000: Avg prompt throughput: 617.8 tokens/s, Avg generation throughput: 65.0 tokens/s, Running: 3 reqs, Waiting: 0 reqs, GPU KV cache usage: 51.7%
+INFO:     127.0.0.1:45296 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=15555) INFO 12-23 13:46:08 [api_router.py:53] Stopping profiler...
+USDT:2026-12-23 13:46:08 15801:15801 SyncActivityProfilerHandler.cpp:46] profiler_stop
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                        _C::marlin_gemm         0.66%      28.641ms         2.11%      91.730ms      63.701us        1.885s        42.57%        1.885s       1.309ms          1440  
+void marlin::Marlin<1125899906910725l, 1125899906843...         0.00%       0.000us         0.00%       0.000us       0.000us        1.854s        41.86%        1.854s       1.287ms          1440  
+void marlin::Marlin<1125899906910725l, 1125899906843...         0.00%       0.000us         0.00%       0.000us       0.000us        1.228s        27.74%        1.228s      65.115us         18864  
+                                               aten::mm         0.24%      10.370ms         0.30%      12.901ms      94.171us     490.067ms        11.07%     490.067ms       3.577ms           137  
+execute_1024_context_1(sq1021sk1021sqsq1042441sqsk10...         0.00%       0.000us         0.00%       0.000us       0.000us     453.016ms        10.23%     453.016ms     453.016ms             1  
+execute_1024_context_1(sq1018sk1018sqsq1036324sqsk10...         0.00%       0.000us         0.00%       0.000us       0.000us     434.903ms         9.82%     434.903ms     434.903ms             1  
+execute_1024_context_1(sq1024sk1024sqsq1048576sqsk10...         0.00%       0.000us         0.00%       0.000us       0.000us     384.213ms         8.68%     384.213ms     384.213ms             1  
+void cutlass::Kernel2<cutlass_80_wmma_tensorop_f16_s...         0.00%       0.000us         0.00%       0.000us       0.000us     358.870ms         8.10%     358.870ms       3.625ms            99  
+void flash::flash_fwd_splitkv_kernel<Flash_fwd_kerne...         0.00%       0.000us         0.00%       0.000us       0.000us     277.670ms         6.27%     277.670ms      77.910us          3564  
+execute_582_context_2(sq579sk1600sqsq269321sqsk79513...         0.00%       0.000us         0.00%       0.000us       0.000us     272.270ms         6.15%     272.270ms     272.270ms             1  
+execute_524_context_1(sq518sk1536sqsq268324sqsk79564...         0.00%       0.000us         0.00%       0.000us       0.000us     243.659ms         5.50%     243.659ms     243.659ms             1  
+execute_512_context_1(sq512sk1536sqsq262144sqsk78643...         0.00%       0.000us         0.00%       0.000us       0.000us     227.471ms         5.14%     227.471ms     227.471ms             1  
+                                _vllm_fa2_C::varlen_fwd         0.16%       6.916ms         0.36%      15.626ms      43.405us     220.342ms         4.98%     220.342ms     612.061us           360  
+void flash::flash_fwd_splitkv_kernel<Flash_fwd_kerne...         0.00%       0.000us         0.00%       0.000us       0.000us     220.342ms         4.98%     220.342ms     612.061us           360  
+void flash::flash_fwd_splitkv_kernel<Flash_fwd_kerne...         0.00%       0.000us         0.00%       0.000us       0.000us     161.133ms         3.64%     161.133ms     159.854us          1008  
+std::enable_if<!(false), void>::type internal::gemvx...         0.00%       0.000us         0.00%       0.000us       0.000us     131.197ms         2.96%     131.197ms       3.453ms            38  
+execute_129_context_2(sq128sk128sqsq8192sqsk8192)_ge...         0.00%       0.000us         0.00%       0.000us       0.000us      66.587ms         1.50%      66.587ms      66.587ms             1  
+execute_68_context_1(sq64sk64sqsq4096sqsk4096)_gener...         0.00%       0.000us         0.00%       0.000us       0.000us      52.101ms         1.18%      52.101ms      52.101ms             1  
+          triton_poi_fused_marlin_gemm_mul_silu_slice_1         0.00%       0.000us         0.00%       0.000us       0.000us      47.114ms         1.06%      47.114ms       9.553us          4932  
+execute_69_context_1(sq64sk64sqsq4096sqsk4096)_gener...         0.00%       0.000us         0.00%       0.000us       0.000us      46.180ms         1.04%      46.180ms      46.180ms             1  
+execute_64_context_1(sq64sk64sqsq4096sqsk4096)_gener...         0.00%       0.000us         0.00%       0.000us       0.000us      43.988ms         0.99%      43.988ms      43.988ms             1  
+          triton_poi_fused_marlin_gemm_mul_silu_slice_1         0.08%       3.546ms         0.15%       6.557ms      18.213us      38.273ms         0.86%      38.273ms     106.313us           360  
+      triton_red_fused_fused_add_rms_norm_marlin_gemm_2         0.00%       0.000us         0.00%       0.000us       0.000us      25.595ms         0.58%      25.595ms       5.338us          4795  
+triton_per_fused_add_cat_index_select_mul_rms_norm_s...         0.00%       0.000us         0.00%       0.000us       0.000us      20.946ms         0.47%      20.946ms       4.368us          4795  
+void at::native::elementwise_kernel<128, 4, at::nati...         0.00%       0.000us         0.00%       0.000us       0.000us      17.737ms         0.40%      17.737ms       2.678us          6624  
+      triton_red_fused_fused_add_rms_norm_marlin_gemm_0         0.00%       0.000us         0.00%       0.000us       0.000us      17.550ms         0.40%      17.550ms       3.558us          4932  
+execute_7_context_0(sq0sk0sqsq0sqsk0)_generation_7(s...         0.00%       0.000us         0.00%       0.000us       0.000us      17.496ms         0.40%      17.496ms      17.496ms             1  
+execute_7_context_0(sq0sk0sqsq0sqsk0)_generation_7(s...         0.00%       0.000us         0.00%       0.000us       0.000us      17.447ms         0.39%      17.447ms      17.447ms             1  
+execute_7_context_0(sq0sk0sqsq0sqsk0)_generation_7(s...         0.00%       0.000us         0.00%       0.000us       0.000us      17.347ms         0.39%      17.347ms      17.347ms             1  
+execute_7_context_0(sq0sk0sqsq0sqsk0)_generation_7(s...         0.00%       0.000us         0.00%       0.000us       0.000us      17.315ms         0.39%      17.315ms      17.315ms             1  
+void vllm::reshape_and_cache_flash_kernel<unsigned s...         0.00%       0.000us         0.00%       0.000us       0.000us      16.995ms         0.38%      16.995ms       3.446us          4932  
+execute_7_context_0(sq0sk0sqsq0sqsk0)_generation_7(s...         0.00%       0.000us         0.00%       0.000us       0.000us      16.868ms         0.38%      16.868ms      16.868ms             1  
+execute_7_context_0(sq0sk0sqsq0sqsk0)_generation_7(s...         0.00%       0.000us         0.00%       0.000us       0.000us      16.834ms         0.38%      16.834ms      16.834ms             1  
+execute_7_context_0(sq0sk0sqsq0sqsk0)_generation_7(s...         0.00%       0.000us         0.00%       0.000us       0.000us      16.681ms         0.38%      16.681ms      16.681ms             1  
+execute_7_context_0(sq0sk0sqsq0sqsk0)_generation_7(s...         0.00%       0.000us         0.00%       0.000us       0.000us      16.532ms         0.37%      16.532ms      16.532ms             1  
+execute_7_context_0(sq0sk0sqsq0sqsk0)_generation_7(s...         0.00%       0.000us         0.00%       0.000us       0.000us      16.453ms         0.37%      16.453ms      16.453ms             1  
+execute_4_context_0(sq0sk0sqsq0sqsk0)_generation_4(s...         0.00%       0.000us         0.00%       0.000us       0.000us      16.375ms         0.37%      16.375ms      16.375ms             1  
+execute_7_context_0(sq0sk0sqsq0sqsk0)_generation_7(s...         0.00%       0.000us         0.00%       0.000us       0.000us      16.370ms         0.37%      16.370ms      16.370ms             1  
+execute_5_context_0(sq0sk0sqsq0sqsk0)_generation_5(s...         0.00%       0.000us         0.00%       0.000us       0.000us      16.224ms         0.37%      16.224ms      16.224ms             1  
+execute_7_context_0(sq0sk0sqsq0sqsk0)_generation_7(s...         0.00%       0.000us         0.00%       0.000us       0.000us      16.167ms         0.37%      16.167ms      16.167ms             1  
+execute_7_context_0(sq0sk0sqsq0sqsk0)_generation_7(s...         0.00%       0.000us         0.00%       0.000us       0.000us      16.163ms         0.36%      16.163ms      16.163ms             1  
+execute_7_context_0(sq0sk0sqsq0sqsk0)_generation_7(s...         0.00%       0.000us         0.00%       0.000us       0.000us      16.096ms         0.36%      16.096ms      16.096ms             1  
+execute_7_context_0(sq0sk0sqsq0sqsk0)_generation_7(s...         0.00%       0.000us         0.00%       0.000us       0.000us      16.015ms         0.36%      16.015ms      16.015ms             1  
+execute_4_context_0(sq0sk0sqsq0sqsk0)_generation_4(s...         0.00%       0.000us         0.00%       0.000us       0.000us      15.990ms         0.36%      15.990ms      15.990ms             1  
+execute_7_context_0(sq0sk0sqsq0sqsk0)_generation_7(s...         0.00%       0.000us         0.00%       0.000us       0.000us      15.957ms         0.36%      15.957ms      15.957ms             1  
+execute_3_context_0(sq0sk0sqsq0sqsk0)_generation_3(s...         0.00%       0.000us         0.00%       0.000us       0.000us      15.946ms         0.36%      15.946ms      15.946ms             1  
+execute_4_context_0(sq0sk0sqsq0sqsk0)_generation_4(s...         0.00%       0.000us         0.00%       0.000us       0.000us      15.887ms         0.36%      15.887ms      15.887ms             1  
+execute_7_context_0(sq0sk0sqsq0sqsk0)_generation_7(s...         0.00%       0.000us         0.00%       0.000us       0.000us      15.836ms         0.36%      15.836ms      15.836ms             1  
+execute_7_context_0(sq0sk0sqsq0sqsk0)_generation_7(s...         0.00%       0.000us         0.00%       0.000us       0.000us      15.817ms         0.36%      15.817ms      15.817ms             1  
+execute_4_context_0(sq0sk0sqsq0sqsk0)_generation_4(s...         0.00%       0.000us         0.00%       0.000us       0.000us      15.812ms         0.36%      15.812ms      15.812ms             1  
+execute_4_context_0(sq0sk0sqsq0sqsk0)_generation_4(s...         0.00%       0.000us         0.00%       0.000us       0.000us      15.803ms         0.36%      15.803ms      15.803ms             1  
+execute_3_context_0(sq0sk0sqsq0sqsk0)_generation_3(s...         0.00%       0.000us         0.00%       0.000us       0.000us      15.747ms         0.36%      15.747ms      15.747ms             1  
+execute_5_context_0(sq0sk0sqsq0sqsk0)_generation_5(s...         0.00%       0.000us         0.00%       0.000us       0.000us      15.737ms         0.36%      15.737ms      15.737ms             1  
+execute_6_context_0(sq0sk0sqsq0sqsk0)_generation_6(s...         0.00%       0.000us         0.00%       0.000us       0.000us      15.696ms         0.35%      15.696ms      15.696ms             1  
+execute_3_context_0(sq0sk0sqsq0sqsk0)_generation_3(s...         0.00%       0.000us         0.00%       0.000us       0.000us      15.689ms         0.35%      15.689ms      15.689ms             1  
+execute_7_context_0(sq0sk0sqsq0sqsk0)_generation_7(s...         0.00%       0.000us         0.00%       0.000us       0.000us      15.658ms         0.35%      15.658ms      15.658ms             1  
+execute_7_context_0(sq0sk0sqsq0sqsk0)_generation_7(s...         0.00%       0.000us         0.00%       0.000us       0.000us      15.621ms         0.35%      15.621ms      15.621ms             1  
+execute_7_context_0(sq0sk0sqsq0sqsk0)_generation_7(s...         0.00%       0.000us         0.00%       0.000us       0.000us      15.611ms         0.35%      15.611ms      15.611ms             1  
+execute_7_context_0(sq0sk0sqsq0sqsk0)_generation_7(s...         0.00%       0.000us         0.00%       0.000us       0.000us      15.605ms         0.35%      15.605ms      15.605ms             1  
+execute_4_context_0(sq0sk0sqsq0sqsk0)_generation_4(s...         0.00%       0.000us         0.00%       0.000us       0.000us      15.584ms         0.35%      15.584ms      15.584ms             1  
+execute_7_context_0(sq0sk0sqsq0sqsk0)_generation_7(s...         0.00%       0.000us         0.00%       0.000us       0.000us      15.574ms         0.35%      15.574ms      15.574ms             1  
+execute_4_context_0(sq0sk0sqsq0sqsk0)_generation_4(s...         0.00%       0.000us         0.00%       0.000us       0.000us      15.538ms         0.35%      15.538ms      15.538ms             1  
+execute_3_context_0(sq0sk0sqsq0sqsk0)_generation_3(s...         0.00%       0.000us         0.00%       0.000us       0.000us      15.534ms         0.35%      15.534ms      15.534ms             1  
+execute_3_context_0(sq0sk0sqsq0sqsk0)_generation_3(s...         0.00%       0.000us         0.00%       0.000us       0.000us      15.494ms         0.35%      15.494ms      15.494ms             1  
+execute_3_context_0(sq0sk0sqsq0sqsk0)_generation_3(s...         0.00%       0.000us         0.00%       0.000us       0.000us      15.426ms         0.35%      15.426ms      15.426ms             1  
+execute_4_context_0(sq0sk0sqsq0sqsk0)_generation_4(s...         0.00%       0.000us         0.00%       0.000us       0.000us      15.398ms         0.35%      15.398ms      15.398ms             1  
+execute_5_context_0(sq0sk0sqsq0sqsk0)_generation_5(s...         0.00%       0.000us         0.00%       0.000us       0.000us      15.382ms         0.35%      15.382ms      15.382ms             1  
+execute_4_context_0(sq0sk0sqsq0sqsk0)_generation_4(s...         0.00%       0.000us         0.00%       0.000us       0.000us      15.349ms         0.35%      15.349ms      15.349ms             1  
+execute_4_context_0(sq0sk0sqsq0sqsk0)_generation_4(s...         0.00%       0.000us         0.00%       0.000us       0.000us      15.309ms         0.35%      15.309ms      15.309ms             1  
+execute_3_context_0(sq0sk0sqsq0sqsk0)_generation_3(s...         0.00%       0.000us         0.00%       0.000us       0.000us      15.262ms         0.34%      15.262ms      15.262ms             1  
+execute_3_context_0(sq0sk0sqsq0sqsk0)_generation_3(s...         0.00%       0.000us         0.00%       0.000us       0.000us      15.261ms         0.34%      15.261ms      15.261ms             1  
+execute_4_context_0(sq0sk0sqsq0sqsk0)_generation_4(s...         0.00%       0.000us         0.00%       0.000us       0.000us      15.258ms         0.34%      15.258ms      15.258ms             1  
+execute_3_context_0(sq0sk0sqsq0sqsk0)_generation_3(s...         0.00%       0.000us         0.00%       0.000us       0.000us      15.171ms         0.34%      15.171ms      15.171ms             1  
+execute_3_context_0(sq0sk0sqsq0sqsk0)_generation_3(s...         0.00%       0.000us         0.00%       0.000us       0.000us      15.135ms         0.34%      15.135ms      15.135ms             1  
+execute_3_context_0(sq0sk0sqsq0sqsk0)_generation_3(s...         0.00%       0.000us         0.00%       0.000us       0.000us      15.127ms         0.34%      15.127ms      15.127ms             1  
+execute_3_context_0(sq0sk0sqsq0sqsk0)_generation_3(s...         0.00%       0.000us         0.00%       0.000us       0.000us      15.114ms         0.34%      15.114ms      15.114ms             1  
+execute_4_context_0(sq0sk0sqsq0sqsk0)_generation_4(s...         0.00%       0.000us         0.00%       0.000us       0.000us      15.103ms         0.34%      15.103ms      15.103ms             1  
+execute_4_context_0(sq0sk0sqsq0sqsk0)_generation_4(s...         0.00%       0.000us         0.00%       0.000us       0.000us      15.101ms         0.34%      15.101ms      15.101ms             1  
+execute_4_context_0(sq0sk0sqsq0sqsk0)_generation_4(s...         0.00%       0.000us         0.00%       0.000us       0.000us      15.057ms         0.34%      15.057ms      15.057ms             1  
+execute_4_context_0(sq0sk0sqsq0sqsk0)_generation_4(s...         0.00%       0.000us         0.00%       0.000us       0.000us      15.054ms         0.34%      15.054ms      15.054ms             1  
+execute_4_context_0(sq0sk0sqsq0sqsk0)_generation_4(s...         0.00%       0.000us         0.00%       0.000us       0.000us      14.974ms         0.34%      14.974ms      14.974ms             1  
+execute_3_context_0(sq0sk0sqsq0sqsk0)_generation_3(s...         0.00%       0.000us         0.00%       0.000us       0.000us      14.949ms         0.34%      14.949ms      14.949ms             1  
+execute_3_context_0(sq0sk0sqsq0sqsk0)_generation_3(s...         0.00%       0.000us         0.00%       0.000us       0.000us      14.875ms         0.34%      14.875ms      14.875ms             1  
+execute_7_context_0(sq0sk0sqsq0sqsk0)_generation_7(s...         0.00%       0.000us         0.00%       0.000us       0.000us      14.853ms         0.34%      14.853ms      14.853ms             1  
+execute_7_context_0(sq0sk0sqsq0sqsk0)_generation_7(s...         0.00%       0.000us         0.00%       0.000us       0.000us      14.838ms         0.34%      14.838ms      14.838ms             1  
+execute_4_context_0(sq0sk0sqsq0sqsk0)_generation_4(s...         0.00%       0.000us         0.00%       0.000us       0.000us      14.810ms         0.33%      14.810ms      14.810ms             1  
+execute_4_context_0(sq0sk0sqsq0sqsk0)_generation_4(s...         0.00%       0.000us         0.00%       0.000us       0.000us      14.801ms         0.33%      14.801ms      14.801ms             1  
+execute_3_context_0(sq0sk0sqsq0sqsk0)_generation_3(s...         0.00%       0.000us         0.00%       0.000us       0.000us      14.790ms         0.33%      14.790ms      14.790ms             1  
+execute_4_context_0(sq0sk0sqsq0sqsk0)_generation_4(s...         0.00%       0.000us         0.00%       0.000us       0.000us      14.788ms         0.33%      14.788ms      14.788ms             1  
+execute_4_context_0(sq0sk0sqsq0sqsk0)_generation_4(s...         0.00%       0.000us         0.00%       0.000us       0.000us      14.773ms         0.33%      14.773ms      14.773ms             1  
+execute_4_context_0(sq0sk0sqsq0sqsk0)_generation_4(s...         0.00%       0.000us         0.00%       0.000us       0.000us      14.733ms         0.33%      14.733ms      14.733ms             1  
+execute_4_context_0(sq0sk0sqsq0sqsk0)_generation_4(s...         0.00%       0.000us         0.00%       0.000us       0.000us      14.723ms         0.33%      14.723ms      14.723ms             1  
+execute_4_context_0(sq0sk0sqsq0sqsk0)_generation_4(s...         0.00%       0.000us         0.00%       0.000us       0.000us      14.610ms         0.33%      14.610ms      14.610ms             1  
+execute_3_context_0(sq0sk0sqsq0sqsk0)_generation_3(s...         0.00%       0.000us         0.00%       0.000us       0.000us      14.606ms         0.33%      14.606ms      14.606ms             1  
+execute_4_context_0(sq0sk0sqsq0sqsk0)_generation_4(s...         0.00%       0.000us         0.00%       0.000us       0.000us      14.584ms         0.33%      14.584ms      14.584ms             1  
+execute_4_context_0(sq0sk0sqsq0sqsk0)_generation_4(s...         0.00%       0.000us         0.00%       0.000us       0.000us      14.516ms         0.33%      14.516ms      14.516ms             1  
+execute_4_context_0(sq0sk0sqsq0sqsk0)_generation_4(s...         0.00%       0.000us         0.00%       0.000us       0.000us      14.513ms         0.33%      14.513ms      14.513ms             1  
+triton_per_fused_add_cat_index_select_mul_rms_norm_s...         0.00%       0.000us         0.00%       0.000us       0.000us      14.439ms         0.33%      14.439ms       3.011us          4795  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      14.384ms         0.32%      14.384ms      14.384ms             1  
+execute_3_context_0(sq0sk0sqsq0sqsk0)_generation_3(s...         0.00%       0.000us         0.00%       0.000us       0.000us      14.363ms         0.32%      14.363ms      14.363ms             1  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 4.350s
+Self CUDA time total: 4.429s
+
+(EngineCore pid=15801) INFO 12-23 13:46:15 [wrapper.py:98] Profiler stopped successfully.
+(APIServer pid=15555) INFO 12-23 13:46:15 [api_router.py:55] Profiler stopped.
+INFO:     127.0.0.1:33524 - "POST /stop_profile HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33524 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33524 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=15555) INFO 12-23 13:46:15 [api_router.py:42] Starting profiler...
+USDT:2026-12-23 13:46:15 15801:15801 SyncActivityProfilerHandler.cpp:39] profiler_start
+(APIServer pid=15555) INFO 12-23 13:46:15 [api_router.py:47] Profiler started.
+INFO:     127.0.0.1:33524 - "POST /start_profile HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33524 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35244 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35254 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35258 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35262 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=15555) INFO 12-23 13:46:17 [loggers.py:335] Engine 000: Avg prompt throughput: 25.6 tokens/s, Avg generation throughput: 16.9 tokens/s, Running: 3 reqs, Waiting: 0 reqs, GPU KV cache usage: 4.0%
+INFO:     127.0.0.1:35244 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35254 - "POST /v1/completions HTTP/1.1" 200 OK
+(EngineCore pid=15801) INFO 12-23 13:46:19 [wrapper.py:161] Max profiling iterations reached. Stopping profiler...
+USDT:2026-12-23 13:46:19 15801:15801 SyncActivityProfilerHandler.cpp:46] profiler_stop
+INFO:     127.0.0.1:35262 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35244 - "POST /v1/completions HTTP/1.1" 200 OK
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+void marlin::Marlin<1125899906910725l, 1125899906843...         0.00%       0.000us         0.00%       0.000us       0.000us        1.470s        58.84%        1.470s      71.410us         20592  
+                                               aten::mm         0.40%       9.504ms         0.48%      11.636ms      80.805us     572.400ms        22.91%     572.400ms       3.975ms           144  
+void cutlass::Kernel2<cutlass_80_wmma_tensorop_f16_s...         0.00%       0.000us         0.00%       0.000us       0.000us     487.128ms        19.49%     487.128ms       3.993ms           122  
+                                        _C::marlin_gemm         0.69%      16.521ms         1.75%      41.970ms      48.577us     246.482ms         9.86%     246.482ms     285.280us           864  
+void marlin::Marlin<1125899906910725l, 1125899906843...         0.00%       0.000us         0.00%       0.000us       0.000us     212.828ms         8.52%     212.828ms     246.329us           864  
+void flash::flash_fwd_splitkv_kernel<Flash_fwd_kerne...         0.00%       0.000us         0.00%       0.000us       0.000us      86.294ms         3.45%      86.294ms      18.298us          4716  
+std::enable_if<!(false), void>::type internal::gemvx...         0.00%       0.000us         0.00%       0.000us       0.000us      85.272ms         3.41%      85.272ms       3.876ms            22  
+execute_131_context_2(sq128sk128sqsq8192sqsk8192)_ge...         0.00%       0.000us         0.00%       0.000us       0.000us      74.784ms         2.99%      74.784ms      74.784ms             1  
+execute_68_context_1(sq64sk64sqsq4096sqsk4096)_gener...         0.00%       0.000us         0.00%       0.000us       0.000us      49.695ms         1.99%      49.695ms      49.695ms             1  
+execute_65_context_1(sq64sk64sqsq4096sqsk4096)_gener...         0.00%       0.000us         0.00%       0.000us       0.000us      44.284ms         1.77%      44.284ms      44.284ms             1  
+execute_66_context_1(sq64sk64sqsq4096sqsk4096)_gener...         0.00%       0.000us         0.00%       0.000us       0.000us      43.773ms         1.75%      43.773ms      43.773ms             1  
+execute_67_context_1(sq64sk64sqsq4096sqsk4096)_gener...         0.00%       0.000us         0.00%       0.000us       0.000us      36.606ms         1.46%      36.606ms      36.606ms             1  
+execute_64_context_1(sq64sk64sqsq4096sqsk4096)_gener...         0.00%       0.000us         0.00%       0.000us       0.000us      32.846ms         1.31%      32.846ms      32.846ms             1  
+execute_5_context_0(sq0sk0sqsq0sqsk0)_generation_5(s...         0.00%       0.000us         0.00%       0.000us       0.000us      24.382ms         0.98%      24.382ms      12.191ms             2  
+void at::native::elementwise_kernel<128, 4, at::nati...         0.00%       0.000us         0.00%       0.000us       0.000us      22.332ms         0.89%      22.332ms       2.651us          8424  
+execute_5_context_0(sq0sk0sqsq0sqsk0)_generation_5(s...         0.00%       0.000us         0.00%       0.000us       0.000us      22.170ms         0.89%      22.170ms      11.085ms             2  
+void flash::flash_fwd_splitkv_combine_kernel<Flash_f...         0.00%       0.000us         0.00%       0.000us       0.000us      19.696ms         0.79%      19.696ms       4.974us          3960  
+triton_per_fused_add_cat_index_select_mul_rms_norm_s...         0.00%       0.000us         0.00%       0.000us       0.000us      16.018ms         0.64%      16.018ms       3.178us          5040  
+execute_4_context_0(sq0sk0sqsq0sqsk0)_generation_4(s...         0.00%       0.000us         0.00%       0.000us       0.000us      15.173ms         0.61%      15.173ms      15.173ms             1  
+      triton_red_fused_fused_add_rms_norm_marlin_gemm_2         0.00%       0.000us         0.00%       0.000us       0.000us      14.620ms         0.59%      14.620ms       2.901us          5040  
+execute_4_context_0(sq0sk0sqsq0sqsk0)_generation_4(s...         0.00%       0.000us         0.00%       0.000us       0.000us      14.532ms         0.58%      14.532ms      14.532ms             1  
+execute_4_context_0(sq0sk0sqsq0sqsk0)_generation_4(s...         0.00%       0.000us         0.00%       0.000us       0.000us      14.325ms         0.57%      14.325ms      14.325ms             1  
+      triton_red_fused_fused_add_rms_norm_marlin_gemm_0         0.00%       0.000us         0.00%       0.000us       0.000us      14.133ms         0.57%      14.133ms       2.726us          5184  
+execute_4_context_0(sq0sk0sqsq0sqsk0)_generation_4(s...         0.00%       0.000us         0.00%       0.000us       0.000us      14.003ms         0.56%      14.003ms      14.003ms             1  
+triton_per_fused_add_cat_index_select_mul_rms_norm_s...         0.00%       0.000us         0.00%       0.000us       0.000us      13.982ms         0.56%      13.982ms       2.774us          5040  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      13.689ms         0.55%      13.689ms      13.689ms             1  
+execute_4_context_0(sq0sk0sqsq0sqsk0)_generation_4(s...         0.00%       0.000us         0.00%       0.000us       0.000us      13.618ms         0.54%      13.618ms      13.618ms             1  
+execute_4_context_0(sq0sk0sqsq0sqsk0)_generation_4(s...         0.00%       0.000us         0.00%       0.000us       0.000us      13.618ms         0.54%      13.618ms      13.618ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      13.437ms         0.54%      13.437ms      13.437ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      13.426ms         0.54%      13.426ms      13.426ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      13.378ms         0.54%      13.378ms      13.378ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      13.371ms         0.54%      13.371ms      13.371ms             1  
+execute_3_context_0(sq0sk0sqsq0sqsk0)_generation_3(s...         0.00%       0.000us         0.00%       0.000us       0.000us      13.303ms         0.53%      13.303ms      13.303ms             1  
+execute_4_context_0(sq0sk0sqsq0sqsk0)_generation_4(s...         0.00%       0.000us         0.00%       0.000us       0.000us      13.262ms         0.53%      13.262ms      13.262ms             1  
+void vllm::reshape_and_cache_flash_kernel<unsigned s...         0.00%       0.000us         0.00%       0.000us       0.000us      13.251ms         0.53%      13.251ms       2.556us          5184  
+execute_1_context_0(sq0sk0sqsq0sqsk0)_generation_1(s...         0.00%       0.000us         0.00%       0.000us       0.000us      13.222ms         0.53%      13.222ms      13.222ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      13.192ms         0.53%      13.192ms      13.192ms             1  
+execute_3_context_0(sq0sk0sqsq0sqsk0)_generation_3(s...         0.00%       0.000us         0.00%       0.000us       0.000us      13.158ms         0.53%      13.158ms      13.158ms             1  
+execute_1_context_0(sq0sk0sqsq0sqsk0)_generation_1(s...         0.00%       0.000us         0.00%       0.000us       0.000us      13.151ms         0.53%      13.151ms      13.151ms             1  
+execute_3_context_0(sq0sk0sqsq0sqsk0)_generation_3(s...         0.00%       0.000us         0.00%       0.000us       0.000us      13.134ms         0.53%      13.134ms      13.134ms             1  
+execute_1_context_0(sq0sk0sqsq0sqsk0)_generation_1(s...         0.00%       0.000us         0.00%       0.000us       0.000us      13.108ms         0.52%      13.108ms      13.108ms             1  
+execute_3_context_0(sq0sk0sqsq0sqsk0)_generation_3(s...         0.00%       0.000us         0.00%       0.000us       0.000us      13.074ms         0.52%      13.074ms      13.074ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      13.051ms         0.52%      13.051ms      13.051ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      13.030ms         0.52%      13.030ms      13.030ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      13.021ms         0.52%      13.021ms      13.021ms             1  
+execute_1_context_0(sq0sk0sqsq0sqsk0)_generation_1(s...         0.00%       0.000us         0.00%       0.000us       0.000us      13.010ms         0.52%      13.010ms      13.010ms             1  
+execute_1_context_0(sq0sk0sqsq0sqsk0)_generation_1(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.953ms         0.52%      12.953ms      12.953ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.913ms         0.52%      12.913ms      12.913ms             1  
+          triton_poi_fused_marlin_gemm_mul_silu_slice_1         0.00%       0.000us         0.00%       0.000us       0.000us      12.912ms         0.52%      12.912ms       2.491us          5184  
+execute_3_context_0(sq0sk0sqsq0sqsk0)_generation_3(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.906ms         0.52%      12.906ms      12.906ms             1  
+execute_3_context_0(sq0sk0sqsq0sqsk0)_generation_3(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.902ms         0.52%      12.902ms      12.902ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.777ms         0.51%      12.777ms      12.777ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.742ms         0.51%      12.742ms      12.742ms             1  
+execute_3_context_0(sq0sk0sqsq0sqsk0)_generation_3(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.683ms         0.51%      12.683ms      12.683ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.677ms         0.51%      12.677ms      12.677ms             1  
+execute_3_context_0(sq0sk0sqsq0sqsk0)_generation_3(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.676ms         0.51%      12.676ms      12.676ms             1  
+execute_3_context_0(sq0sk0sqsq0sqsk0)_generation_3(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.638ms         0.51%      12.638ms      12.638ms             1  
+execute_3_context_0(sq0sk0sqsq0sqsk0)_generation_3(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.606ms         0.50%      12.606ms      12.606ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.598ms         0.50%      12.598ms      12.598ms             1  
+execute_3_context_0(sq0sk0sqsq0sqsk0)_generation_3(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.554ms         0.50%      12.554ms      12.554ms             1  
+execute_1_context_0(sq0sk0sqsq0sqsk0)_generation_1(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.543ms         0.50%      12.543ms      12.543ms             1  
+execute_3_context_0(sq0sk0sqsq0sqsk0)_generation_3(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.535ms         0.50%      12.535ms      12.535ms             1  
+execute_4_context_0(sq0sk0sqsq0sqsk0)_generation_4(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.467ms         0.50%      12.467ms      12.467ms             1  
+execute_4_context_0(sq0sk0sqsq0sqsk0)_generation_4(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.455ms         0.50%      12.455ms      12.455ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.445ms         0.50%      12.445ms      12.445ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.441ms         0.50%      12.441ms      12.441ms             1  
+execute_4_context_0(sq0sk0sqsq0sqsk0)_generation_4(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.428ms         0.50%      12.428ms      12.428ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.428ms         0.50%      12.428ms      12.428ms             1  
+execute_4_context_0(sq0sk0sqsq0sqsk0)_generation_4(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.408ms         0.50%      12.408ms      12.408ms             1  
+execute_4_context_0(sq0sk0sqsq0sqsk0)_generation_4(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.394ms         0.50%      12.394ms      12.394ms             1  
+execute_4_context_0(sq0sk0sqsq0sqsk0)_generation_4(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.394ms         0.50%      12.394ms      12.394ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.392ms         0.50%      12.392ms      12.392ms             1  
+execute_3_context_0(sq0sk0sqsq0sqsk0)_generation_3(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.392ms         0.50%      12.392ms      12.392ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.370ms         0.50%      12.370ms      12.370ms             1  
+                                _vllm_fa2_C::varlen_fwd         0.16%       3.826ms         0.35%       8.472ms      39.223us      12.328ms         0.49%      12.328ms      57.073us           216  
+void flash::flash_fwd_splitkv_kernel<Flash_fwd_kerne...         0.00%       0.000us         0.00%       0.000us       0.000us      12.328ms         0.49%      12.328ms      57.073us           216  
+execute_3_context_0(sq0sk0sqsq0sqsk0)_generation_3(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.322ms         0.49%      12.322ms      12.322ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.312ms         0.49%      12.312ms      12.312ms             1  
+execute_3_context_0(sq0sk0sqsq0sqsk0)_generation_3(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.308ms         0.49%      12.308ms      12.308ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.287ms         0.49%      12.287ms      12.287ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.284ms         0.49%      12.284ms      12.284ms             1  
+execute_4_context_0(sq0sk0sqsq0sqsk0)_generation_4(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.269ms         0.49%      12.269ms      12.269ms             1  
+execute_3_context_0(sq0sk0sqsq0sqsk0)_generation_3(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.246ms         0.49%      12.246ms      12.246ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.230ms         0.49%      12.230ms      12.230ms             1  
+execute_3_context_0(sq0sk0sqsq0sqsk0)_generation_3(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.212ms         0.49%      12.212ms      12.212ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.211ms         0.49%      12.211ms      12.211ms             1  
+execute_4_context_0(sq0sk0sqsq0sqsk0)_generation_4(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.202ms         0.49%      12.202ms      12.202ms             1  
+execute_4_context_0(sq0sk0sqsq0sqsk0)_generation_4(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.199ms         0.49%      12.199ms      12.199ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.191ms         0.49%      12.191ms      12.191ms             1  
+execute_1_context_0(sq0sk0sqsq0sqsk0)_generation_1(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.178ms         0.49%      12.178ms      12.178ms             1  
+execute_3_context_0(sq0sk0sqsq0sqsk0)_generation_3(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.166ms         0.49%      12.166ms      12.166ms             1  
+execute_3_context_0(sq0sk0sqsq0sqsk0)_generation_3(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.163ms         0.49%      12.163ms      12.163ms             1  
+execute_4_context_0(sq0sk0sqsq0sqsk0)_generation_4(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.152ms         0.49%      12.152ms      12.152ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.136ms         0.49%      12.136ms      12.136ms             1  
+execute_3_context_0(sq0sk0sqsq0sqsk0)_generation_3(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.121ms         0.49%      12.121ms      12.121ms             1  
+execute_1_context_0(sq0sk0sqsq0sqsk0)_generation_1(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.118ms         0.48%      12.118ms      12.118ms             1  
+execute_3_context_0(sq0sk0sqsq0sqsk0)_generation_3(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.101ms         0.48%      12.101ms      12.101ms             1  
+execute_3_context_0(sq0sk0sqsq0sqsk0)_generation_3(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.083ms         0.48%      12.083ms      12.083ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.052ms         0.48%      12.052ms      12.052ms             1  
+execute_3_context_0(sq0sk0sqsq0sqsk0)_generation_3(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.046ms         0.48%      12.046ms      12.046ms             1  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 2.404s
+Self CUDA time total: 2.499s
+(APIServer pid=15555) INFO 12-23 13:46:27 [loggers.py:335] Engine 000: Avg prompt throughput: 38.4 tokens/s, Avg generation throughput: 35.6 tokens/s, Running: 3 reqs, Waiting: 0 reqs, GPU KV cache usage: 4.6%
+(APIServer pid=15555) INFO 12-23 13:46:27 [api_router.py:53] Stopping profiler...
+(APIServer pid=15555) INFO 12-23 13:46:27 [api_router.py:55] Profiler stopped.
+INFO:     127.0.0.1:35254 - "POST /stop_profile HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35262 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35244 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=15555) INFO 12-23 13:46:27 [api_router.py:42] Starting profiler...
+USDT:2026-12-23 13:46:27 15801:15801 SyncActivityProfilerHandler.cpp:39] profiler_start
+(APIServer pid=15555) INFO 12-23 13:46:27 [api_router.py:47] Profiler started.
+INFO:     127.0.0.1:35254 - "POST /start_profile HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35262 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35244 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35254 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35244 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35254 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35262 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58516 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58526 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58536 - "POST /v1/completions HTTP/1.1" 200 OK
+USDT:2026-12-23 13:46:30 15801:15801 SyncActivityProfilerHandler.cpp:46] profiler_stop
+(APIServer pid=15555) INFO 12-23 13:46:37 [loggers.py:335] Engine 000: Avg prompt throughput: 44.8 tokens/s, Avg generation throughput: 33.0 tokens/s, Running: 4 reqs, Waiting: 0 reqs, GPU KV cache usage: 6.0%
+
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+void marlin::Marlin<1125899906910725l, 1125899906843...         0.00%       0.000us         0.00%       0.000us       0.000us        1.444s        59.82%        1.444s      70.112us         20592  
+                                               aten::mm         0.44%      10.098ms         0.54%      12.626ms      87.678us     555.013ms        23.00%     555.013ms       3.854ms           144  
+void cutlass::Kernel2<cutlass_80_wmma_tensorop_f16_s...         0.00%       0.000us         0.00%       0.000us       0.000us     462.742ms        19.17%     462.742ms       3.856ms           120  
+                                        _C::marlin_gemm         0.96%      22.184ms         2.40%      55.686ms      55.244us     228.004ms         9.45%     228.004ms     226.194us          1008  
+void marlin::Marlin<1125899906910725l, 1125899906843...         0.00%       0.000us         0.00%       0.000us       0.000us     190.518ms         7.89%     190.518ms     189.006us          1008  
+std::enable_if<!(false), void>::type internal::gemvx...         0.00%       0.000us         0.00%       0.000us       0.000us      92.272ms         3.82%      92.272ms       3.845ms            24  
+void flash::flash_fwd_splitkv_kernel<Flash_fwd_kerne...         0.00%       0.000us         0.00%       0.000us       0.000us      75.275ms         3.12%      75.275ms      15.263us          4932  
+execute_66_context_1(sq64sk64sqsq4096sqsk4096)_gener...         0.00%       0.000us         0.00%       0.000us       0.000us      47.676ms         1.98%      47.676ms      47.676ms             1  
+execute_65_context_1(sq64sk64sqsq4096sqsk4096)_gener...         0.00%       0.000us         0.00%       0.000us       0.000us      45.531ms         1.89%      45.531ms      45.531ms             1  
+execute_67_context_1(sq64sk64sqsq4096sqsk4096)_gener...         0.00%       0.000us         0.00%       0.000us       0.000us      39.186ms         1.62%      39.186ms      39.186ms             1  
+execute_65_context_1(sq64sk64sqsq4096sqsk4096)_gener...         0.00%       0.000us         0.00%       0.000us       0.000us      36.794ms         1.52%      36.794ms      36.794ms             1  
+execute_66_context_1(sq64sk64sqsq4096sqsk4096)_gener...         0.00%       0.000us         0.00%       0.000us       0.000us      34.853ms         1.44%      34.853ms      34.853ms             1  
+execute_65_context_1(sq64sk64sqsq4096sqsk4096)_gener...         0.00%       0.000us         0.00%       0.000us       0.000us      31.652ms         1.31%      31.652ms      31.652ms             1  
+execute_64_context_1(sq64sk64sqsq4096sqsk4096)_gener...         0.00%       0.000us         0.00%       0.000us       0.000us      28.366ms         1.18%      28.366ms      28.366ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      26.316ms         1.09%      26.316ms      13.158ms             2  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      25.777ms         1.07%      25.777ms      12.888ms             2  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      25.555ms         1.06%      25.555ms      12.778ms             2  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      24.998ms         1.04%      24.998ms      12.499ms             2  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      24.495ms         1.01%      24.495ms      12.247ms             2  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      24.269ms         1.01%      24.269ms      12.135ms             2  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      24.180ms         1.00%      24.180ms      12.090ms             2  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      24.044ms         1.00%      24.044ms      12.022ms             2  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      24.020ms         1.00%      24.020ms      12.010ms             2  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      23.764ms         0.98%      23.764ms      11.882ms             2  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      23.199ms         0.96%      23.199ms      11.599ms             2  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      23.014ms         0.95%      23.014ms      11.507ms             2  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      22.376ms         0.93%      22.376ms      11.188ms             2  
+void at::native::elementwise_kernel<128, 4, at::nati...         0.00%       0.000us         0.00%       0.000us       0.000us      21.743ms         0.90%      21.743ms       2.649us          8208  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      21.417ms         0.89%      21.417ms      10.709ms             2  
+void flash::flash_fwd_splitkv_combine_kernel<Flash_f...         0.00%       0.000us         0.00%       0.000us       0.000us      19.948ms         0.83%      19.948ms       4.861us          4104  
+      triton_red_fused_fused_add_rms_norm_marlin_gemm_2         0.00%       0.000us         0.00%       0.000us       0.000us      15.913ms         0.66%      15.913ms       3.157us          5040  
+triton_per_fused_add_cat_index_select_mul_rms_norm_s...         0.00%       0.000us         0.00%       0.000us       0.000us      15.153ms         0.63%      15.153ms       3.006us          5040  
+triton_per_fused_add_cat_index_select_mul_rms_norm_s...         0.00%       0.000us         0.00%       0.000us       0.000us      14.916ms         0.62%      14.916ms       2.959us          5040  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      14.389ms         0.60%      14.389ms      14.389ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      14.272ms         0.59%      14.272ms      14.272ms             1  
+execute_1_context_0(sq0sk0sqsq0sqsk0)_generation_1(s...         0.00%       0.000us         0.00%       0.000us       0.000us      14.054ms         0.58%      14.054ms      14.054ms             1  
+void vllm::reshape_and_cache_flash_kernel<unsigned s...         0.00%       0.000us         0.00%       0.000us       0.000us      14.028ms         0.58%      14.028ms       2.706us          5184  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      13.714ms         0.57%      13.714ms      13.714ms             1  
+      triton_red_fused_fused_add_rms_norm_marlin_gemm_0         0.00%       0.000us         0.00%       0.000us       0.000us      13.700ms         0.57%      13.700ms       2.643us          5184  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      13.204ms         0.55%      13.204ms      13.204ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      13.197ms         0.55%      13.197ms      13.197ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      13.084ms         0.54%      13.084ms      13.084ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      13.044ms         0.54%      13.044ms      13.044ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.910ms         0.53%      12.910ms      12.910ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.862ms         0.53%      12.862ms      12.862ms             1  
+execute_1_context_0(sq0sk0sqsq0sqsk0)_generation_1(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.701ms         0.53%      12.701ms      12.701ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.683ms         0.53%      12.683ms      12.683ms             1  
+execute_1_context_0(sq0sk0sqsq0sqsk0)_generation_1(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.652ms         0.52%      12.652ms      12.652ms             1  
+execute_4_context_0(sq0sk0sqsq0sqsk0)_generation_4(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.624ms         0.52%      12.624ms      12.624ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.566ms         0.52%      12.566ms      12.566ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.560ms         0.52%      12.560ms      12.560ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.526ms         0.52%      12.526ms      12.526ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.509ms         0.52%      12.509ms      12.509ms             1  
+execute_3_context_0(sq0sk0sqsq0sqsk0)_generation_3(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.476ms         0.52%      12.476ms      12.476ms             1  
+execute_4_context_0(sq0sk0sqsq0sqsk0)_generation_4(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.475ms         0.52%      12.475ms      12.475ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.474ms         0.52%      12.474ms      12.474ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.454ms         0.52%      12.454ms      12.454ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.428ms         0.51%      12.428ms      12.428ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.427ms         0.51%      12.427ms      12.427ms             1  
+execute_1_context_0(sq0sk0sqsq0sqsk0)_generation_1(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.427ms         0.51%      12.427ms      12.427ms             1  
+execute_3_context_0(sq0sk0sqsq0sqsk0)_generation_3(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.423ms         0.51%      12.423ms      12.423ms             1  
+execute_1_context_0(sq0sk0sqsq0sqsk0)_generation_1(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.408ms         0.51%      12.408ms      12.408ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.369ms         0.51%      12.369ms      12.369ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.359ms         0.51%      12.359ms      12.359ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.350ms         0.51%      12.350ms      12.350ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.349ms         0.51%      12.349ms      12.349ms             1  
+execute_3_context_0(sq0sk0sqsq0sqsk0)_generation_3(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.306ms         0.51%      12.306ms      12.306ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.287ms         0.51%      12.287ms      12.287ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.256ms         0.51%      12.256ms      12.256ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.238ms         0.51%      12.238ms      12.238ms             1  
+execute_1_context_0(sq0sk0sqsq0sqsk0)_generation_1(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.206ms         0.51%      12.206ms      12.206ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.201ms         0.51%      12.201ms      12.201ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.188ms         0.51%      12.188ms      12.188ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.173ms         0.50%      12.173ms      12.173ms             1  
+execute_3_context_0(sq0sk0sqsq0sqsk0)_generation_3(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.168ms         0.50%      12.168ms      12.168ms             1  
+execute_1_context_0(sq0sk0sqsq0sqsk0)_generation_1(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.082ms         0.50%      12.082ms      12.082ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.076ms         0.50%      12.076ms      12.076ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.044ms         0.50%      12.044ms      12.044ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.043ms         0.50%      12.043ms      12.043ms             1  
+execute_3_context_0(sq0sk0sqsq0sqsk0)_generation_3(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.032ms         0.50%      12.032ms      12.032ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.022ms         0.50%      12.022ms      12.022ms             1  
+execute_1_context_0(sq0sk0sqsq0sqsk0)_generation_1(s...         0.00%       0.000us         0.00%       0.000us       0.000us      12.001ms         0.50%      12.001ms      12.001ms             1  
+execute_3_context_0(sq0sk0sqsq0sqsk0)_generation_3(s...         0.00%       0.000us         0.00%       0.000us       0.000us      11.969ms         0.50%      11.969ms      11.969ms             1  
+execute_1_context_0(sq0sk0sqsq0sqsk0)_generation_1(s...         0.00%       0.000us         0.00%       0.000us       0.000us      11.951ms         0.50%      11.951ms      11.951ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      11.921ms         0.49%      11.921ms      11.921ms             1  
+execute_3_context_0(sq0sk0sqsq0sqsk0)_generation_3(s...         0.00%       0.000us         0.00%       0.000us       0.000us      11.919ms         0.49%      11.919ms      11.919ms             1  
+execute_1_context_0(sq0sk0sqsq0sqsk0)_generation_1(s...         0.00%       0.000us         0.00%       0.000us       0.000us      11.900ms         0.49%      11.900ms      11.900ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      11.895ms         0.49%      11.895ms      11.895ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      11.866ms         0.49%      11.866ms      11.866ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      11.864ms         0.49%      11.864ms      11.864ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      11.864ms         0.49%      11.864ms      11.864ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      11.841ms         0.49%      11.841ms      11.841ms             1  
+execute_1_context_0(sq0sk0sqsq0sqsk0)_generation_1(s...         0.00%       0.000us         0.00%       0.000us       0.000us      11.824ms         0.49%      11.824ms      11.824ms             1  
+execute_1_context_0(sq0sk0sqsq0sqsk0)_generation_1(s...         0.00%       0.000us         0.00%       0.000us       0.000us      11.810ms         0.49%      11.810ms      11.810ms             1  
+execute_1_context_0(sq0sk0sqsq0sqsk0)_generation_1(s...         0.00%       0.000us         0.00%       0.000us       0.000us      11.789ms         0.49%      11.789ms      11.789ms             1  
+execute_1_context_0(sq0sk0sqsq0sqsk0)_generation_1(s...         0.00%       0.000us         0.00%       0.000us       0.000us      11.783ms         0.49%      11.783ms      11.783ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      11.774ms         0.49%      11.774ms      11.774ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      11.760ms         0.49%      11.760ms      11.760ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      11.758ms         0.49%      11.758ms      11.758ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      11.752ms         0.49%      11.752ms      11.752ms             1  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 2.319s
+Self CUDA time total: 2.413s
+(APIServer pid=15555) INFO 12-23 13:46:39 [api_router.py:53] Stopping profiler...
+(APIServer pid=15555) INFO 12-23 13:46:39 [api_router.py:55] Profiler stopped.
+INFO:     127.0.0.1:35244 - "POST /stop_profile HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35254 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35262 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=15555) INFO 12-23 13:46:39 [api_router.py:42] Starting profiler...
+USDT:2026-12-23 13:46:39 15801:15801 SyncActivityProfilerHandler.cpp:39] profiler_start
+(APIServer pid=15555) INFO 12-23 13:46:39 [api_router.py:47] Profiler started.
+INFO:     127.0.0.1:58526 - "POST /start_profile HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58536 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58516 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35244 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35254 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35262 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58526 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58516 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35244 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37618 - "POST /v1/completions HTTP/1.1" 200 OK
+USDT:2026-12-23 13:46:44 15801:15801 SyncActivityProfilerHandler.cpp:46] profiler_stop
+(APIServer pid=15555) INFO 12-23 13:46:47 [loggers.py:335] Engine 000: Avg prompt throughput: 512.0 tokens/s, Avg generation throughput: 66.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 17.2%
+
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                        _C::marlin_gemm         0.67%      29.832ms         1.91%      84.511ms      58.688us        1.873s        41.28%        1.873s       1.301ms          1440  
+void marlin::Marlin<1125899906910725l, 1125899906843...         0.00%       0.000us         0.00%       0.000us       0.000us        1.835s        40.44%        1.835s       1.274ms          1440  
+void marlin::Marlin<1125899906910725l, 1125899906843...         0.00%       0.000us         0.00%       0.000us       0.000us        1.314s        28.96%        1.314s      65.184us         20160  
+                                               aten::mm         0.23%      10.233ms         0.28%      12.588ms      87.420us     507.328ms        11.18%     507.328ms       3.523ms           144  
+execute_1024_context_1(sq1021sk1021sqsq1042441sqsk10...         0.00%       0.000us         0.00%       0.000us       0.000us     465.402ms        10.26%     465.402ms     465.402ms             1  
+execute_1024_context_1(sq1020sk1020sqsq1040400sqsk10...         0.00%       0.000us         0.00%       0.000us       0.000us     419.699ms         9.25%     419.699ms     419.699ms             1  
+void cutlass::Kernel2<cutlass_80_wmma_tensorop_f16_s...         0.00%       0.000us         0.00%       0.000us       0.000us     390.236ms         8.60%     390.236ms       3.548ms           110  
+execute_1024_context_1(sq1024sk1024sqsq1048576sqsk10...         0.00%       0.000us         0.00%       0.000us       0.000us     375.658ms         8.28%     375.658ms     375.658ms             1  
+void flash::flash_fwd_splitkv_kernel<Flash_fwd_kerne...         0.00%       0.000us         0.00%       0.000us       0.000us     272.228ms         6.00%     272.228ms      73.417us          3708  
+execute_518_context_1(sq515sk1536sqsq265225sqsk79104...         0.00%       0.000us         0.00%       0.000us       0.000us     248.534ms         5.48%     248.534ms     248.534ms             1  
+execute_520_context_1(sq516sk1536sqsq266256sqsk79257...         0.00%       0.000us         0.00%       0.000us       0.000us     230.435ms         5.08%     230.435ms     230.435ms             1  
+                                _vllm_fa2_C::varlen_fwd         0.16%       6.948ms         0.35%      15.389ms      42.746us     223.129ms         4.92%     223.129ms     619.802us           360  
+void flash::flash_fwd_splitkv_kernel<Flash_fwd_kerne...         0.00%       0.000us         0.00%       0.000us       0.000us     223.129ms         4.92%     223.129ms     619.802us           360  
+execute_512_context_1(sq512sk1536sqsq262144sqsk78643...         0.00%       0.000us         0.00%       0.000us       0.000us     214.346ms         4.72%     214.346ms     214.346ms             1  
+void flash::flash_fwd_splitkv_kernel<Flash_fwd_kerne...         0.00%       0.000us         0.00%       0.000us       0.000us     179.952ms         3.97%     179.952ms     161.247us          1116  
+std::enable_if<!(false), void>::type internal::gemvx...         0.00%       0.000us         0.00%       0.000us       0.000us     117.091ms         2.58%     117.091ms       3.444ms            34  
+execute_133_context_2(sq128sk128sqsq8192sqsk8192)_ge...         0.00%       0.000us         0.00%       0.000us       0.000us      69.455ms         1.53%      69.455ms      69.455ms             1  
+execute_129_context_2(sq128sk128sqsq8192sqsk8192)_ge...         0.00%       0.000us         0.00%       0.000us       0.000us      63.513ms         1.40%      63.513ms      63.513ms             1  
+execute_66_context_1(sq64sk64sqsq4096sqsk4096)_gener...         0.00%       0.000us         0.00%       0.000us       0.000us      53.285ms         1.17%      53.285ms      53.285ms             1  
+execute_67_context_1(sq64sk64sqsq4096sqsk4096)_gener...         0.00%       0.000us         0.00%       0.000us       0.000us      52.839ms         1.16%      52.839ms      52.839ms             1  
+          triton_poi_fused_marlin_gemm_mul_silu_slice_1         0.00%       0.000us         0.00%       0.000us       0.000us      49.020ms         1.08%      49.020ms       9.456us          5184  
+          triton_poi_fused_marlin_gemm_mul_silu_slice_1         0.08%       3.702ms         0.16%       6.876ms      19.100us      39.851ms         0.88%      39.851ms     110.696us           360  
+      triton_red_fused_fused_add_rms_norm_marlin_gemm_2         0.00%       0.000us         0.00%       0.000us       0.000us      26.895ms         0.59%      26.895ms       5.336us          5040  
+triton_per_fused_add_cat_index_select_mul_rms_norm_s...         0.00%       0.000us         0.00%       0.000us       0.000us      23.258ms         0.51%      23.258ms       4.615us          5040  
+void at::native::elementwise_kernel<128, 4, at::nati...         0.00%       0.000us         0.00%       0.000us       0.000us      19.206ms         0.42%      19.206ms       2.615us          7344  
+      triton_red_fused_fused_add_rms_norm_marlin_gemm_0         0.00%       0.000us         0.00%       0.000us       0.000us      19.020ms         0.42%      19.020ms       3.669us          5184  
+execute_7_context_0(sq0sk0sqsq0sqsk0)_generation_7(s...         0.00%       0.000us         0.00%       0.000us       0.000us      18.045ms         0.40%      18.045ms      18.045ms             1  
+void vllm::reshape_and_cache_flash_kernel<unsigned s...         0.00%       0.000us         0.00%       0.000us       0.000us      17.611ms         0.39%      17.611ms       3.397us          5184  
+execute_6_context_0(sq0sk0sqsq0sqsk0)_generation_6(s...         0.00%       0.000us         0.00%       0.000us       0.000us      17.193ms         0.38%      17.193ms      17.193ms             1  
+execute_6_context_0(sq0sk0sqsq0sqsk0)_generation_6(s...         0.00%       0.000us         0.00%       0.000us       0.000us      17.144ms         0.38%      17.144ms      17.144ms             1  
+execute_6_context_0(sq0sk0sqsq0sqsk0)_generation_6(s...         0.00%       0.000us         0.00%       0.000us       0.000us      17.117ms         0.38%      17.117ms      17.117ms             1  
+execute_7_context_0(sq0sk0sqsq0sqsk0)_generation_7(s...         0.00%       0.000us         0.00%       0.000us       0.000us      17.102ms         0.38%      17.102ms      17.102ms             1  
+execute_6_context_0(sq0sk0sqsq0sqsk0)_generation_6(s...         0.00%       0.000us         0.00%       0.000us       0.000us      16.980ms         0.37%      16.980ms      16.980ms             1  
+execute_6_context_0(sq0sk0sqsq0sqsk0)_generation_6(s...         0.00%       0.000us         0.00%       0.000us       0.000us      16.925ms         0.37%      16.925ms      16.925ms             1  
+execute_6_context_0(sq0sk0sqsq0sqsk0)_generation_6(s...         0.00%       0.000us         0.00%       0.000us       0.000us      16.894ms         0.37%      16.894ms      16.894ms             1  
+execute_7_context_0(sq0sk0sqsq0sqsk0)_generation_7(s...         0.00%       0.000us         0.00%       0.000us       0.000us      16.887ms         0.37%      16.887ms      16.887ms             1  
+execute_6_context_0(sq0sk0sqsq0sqsk0)_generation_6(s...         0.00%       0.000us         0.00%       0.000us       0.000us      16.872ms         0.37%      16.872ms      16.872ms             1  
+execute_6_context_0(sq0sk0sqsq0sqsk0)_generation_6(s...         0.00%       0.000us         0.00%       0.000us       0.000us      16.783ms         0.37%      16.783ms      16.783ms             1  
+execute_6_context_0(sq0sk0sqsq0sqsk0)_generation_6(s...         0.00%       0.000us         0.00%       0.000us       0.000us      16.749ms         0.37%      16.749ms      16.749ms             1  
+execute_5_context_0(sq0sk0sqsq0sqsk0)_generation_5(s...         0.00%       0.000us         0.00%       0.000us       0.000us      16.727ms         0.37%      16.727ms      16.727ms             1  
+execute_6_context_0(sq0sk0sqsq0sqsk0)_generation_6(s...         0.00%       0.000us         0.00%       0.000us       0.000us      16.676ms         0.37%      16.676ms      16.676ms             1  
+execute_6_context_0(sq0sk0sqsq0sqsk0)_generation_6(s...         0.00%       0.000us         0.00%       0.000us       0.000us      16.665ms         0.37%      16.665ms      16.665ms             1  
+execute_4_context_0(sq0sk0sqsq0sqsk0)_generation_4(s...         0.00%       0.000us         0.00%       0.000us       0.000us      16.617ms         0.37%      16.617ms      16.617ms             1  
+execute_7_context_0(sq0sk0sqsq0sqsk0)_generation_7(s...         0.00%       0.000us         0.00%       0.000us       0.000us      16.297ms         0.36%      16.297ms      16.297ms             1  
+execute_6_context_0(sq0sk0sqsq0sqsk0)_generation_6(s...         0.00%       0.000us         0.00%       0.000us       0.000us      16.282ms         0.36%      16.282ms      16.282ms             1  
+execute_6_context_0(sq0sk0sqsq0sqsk0)_generation_6(s...         0.00%       0.000us         0.00%       0.000us       0.000us      16.272ms         0.36%      16.272ms      16.272ms             1  
+execute_7_context_0(sq0sk0sqsq0sqsk0)_generation_7(s...         0.00%       0.000us         0.00%       0.000us       0.000us      16.165ms         0.36%      16.165ms      16.165ms             1  
+execute_6_context_0(sq0sk0sqsq0sqsk0)_generation_6(s...         0.00%       0.000us         0.00%       0.000us       0.000us      16.075ms         0.35%      16.075ms      16.075ms             1  
+execute_5_context_0(sq0sk0sqsq0sqsk0)_generation_5(s...         0.00%       0.000us         0.00%       0.000us       0.000us      15.943ms         0.35%      15.943ms      15.943ms             1  
+execute_3_context_0(sq0sk0sqsq0sqsk0)_generation_3(s...         0.00%       0.000us         0.00%       0.000us       0.000us      15.834ms         0.35%      15.834ms      15.834ms             1  
+execute_6_context_0(sq0sk0sqsq0sqsk0)_generation_6(s...         0.00%       0.000us         0.00%       0.000us       0.000us      15.814ms         0.35%      15.814ms      15.814ms             1  
+execute_3_context_0(sq0sk0sqsq0sqsk0)_generation_3(s...         0.00%       0.000us         0.00%       0.000us       0.000us      15.779ms         0.35%      15.779ms      15.779ms             1  
+execute_3_context_0(sq0sk0sqsq0sqsk0)_generation_3(s...         0.00%       0.000us         0.00%       0.000us       0.000us      15.757ms         0.35%      15.757ms      15.757ms             1  
+execute_6_context_0(sq0sk0sqsq0sqsk0)_generation_6(s...         0.00%       0.000us         0.00%       0.000us       0.000us      15.705ms         0.35%      15.705ms      15.705ms             1  
+triton_per_fused_add_cat_index_select_mul_rms_norm_s...         0.00%       0.000us         0.00%       0.000us       0.000us      15.686ms         0.35%      15.686ms       3.112us          5040  
+execute_3_context_0(sq0sk0sqsq0sqsk0)_generation_3(s...         0.00%       0.000us         0.00%       0.000us       0.000us      15.674ms         0.35%      15.674ms      15.674ms             1  
+execute_4_context_0(sq0sk0sqsq0sqsk0)_generation_4(s...         0.00%       0.000us         0.00%       0.000us       0.000us      15.661ms         0.35%      15.661ms      15.661ms             1  
+execute_6_context_0(sq0sk0sqsq0sqsk0)_generation_6(s...         0.00%       0.000us         0.00%       0.000us       0.000us      15.579ms         0.34%      15.579ms      15.579ms             1  
+execute_6_context_0(sq0sk0sqsq0sqsk0)_generation_6(s...         0.00%       0.000us         0.00%       0.000us       0.000us      15.579ms         0.34%      15.579ms      15.579ms             1  
+execute_7_context_0(sq0sk0sqsq0sqsk0)_generation_7(s...         0.00%       0.000us         0.00%       0.000us       0.000us      15.562ms         0.34%      15.562ms      15.562ms             1  
+execute_5_context_0(sq0sk0sqsq0sqsk0)_generation_5(s...         0.00%       0.000us         0.00%       0.000us       0.000us      15.503ms         0.34%      15.503ms      15.503ms             1  
+execute_6_context_0(sq0sk0sqsq0sqsk0)_generation_6(s...         0.00%       0.000us         0.00%       0.000us       0.000us      15.341ms         0.34%      15.341ms      15.341ms             1  
+execute_4_context_0(sq0sk0sqsq0sqsk0)_generation_4(s...         0.00%       0.000us         0.00%       0.000us       0.000us      15.307ms         0.34%      15.307ms      15.307ms             1  
+execute_4_context_0(sq0sk0sqsq0sqsk0)_generation_4(s...         0.00%       0.000us         0.00%       0.000us       0.000us      15.268ms         0.34%      15.268ms      15.268ms             1  
+execute_7_context_0(sq0sk0sqsq0sqsk0)_generation_7(s...         0.00%       0.000us         0.00%       0.000us       0.000us      15.203ms         0.34%      15.203ms      15.203ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      15.108ms         0.33%      15.108ms      15.108ms             1  
+execute_3_context_0(sq0sk0sqsq0sqsk0)_generation_3(s...         0.00%       0.000us         0.00%       0.000us       0.000us      15.102ms         0.33%      15.102ms      15.102ms             1  
+execute_3_context_0(sq0sk0sqsq0sqsk0)_generation_3(s...         0.00%       0.000us         0.00%       0.000us       0.000us      15.059ms         0.33%      15.059ms      15.059ms             1  
+void flash::flash_fwd_splitkv_combine_kernel<Flash_f...         0.00%       0.000us         0.00%       0.000us       0.000us      15.043ms         0.33%      15.043ms       5.885us          2556  
+execute_5_context_0(sq0sk0sqsq0sqsk0)_generation_5(s...         0.00%       0.000us         0.00%       0.000us       0.000us      15.034ms         0.33%      15.034ms      15.034ms             1  
+execute_4_context_0(sq0sk0sqsq0sqsk0)_generation_4(s...         0.00%       0.000us         0.00%       0.000us       0.000us      14.964ms         0.33%      14.964ms      14.964ms             1  
+execute_3_context_0(sq0sk0sqsq0sqsk0)_generation_3(s...         0.00%       0.000us         0.00%       0.000us       0.000us      14.940ms         0.33%      14.940ms      14.940ms             1  
+execute_7_context_0(sq0sk0sqsq0sqsk0)_generation_7(s...         0.00%       0.000us         0.00%       0.000us       0.000us      14.930ms         0.33%      14.930ms      14.930ms             1  
+execute_4_context_0(sq0sk0sqsq0sqsk0)_generation_4(s...         0.00%       0.000us         0.00%       0.000us       0.000us      14.893ms         0.33%      14.893ms      14.893ms             1  
+execute_4_context_0(sq0sk0sqsq0sqsk0)_generation_4(s...         0.00%       0.000us         0.00%       0.000us       0.000us      14.794ms         0.33%      14.794ms      14.794ms             1  
+execute_3_context_0(sq0sk0sqsq0sqsk0)_generation_3(s...         0.00%       0.000us         0.00%       0.000us       0.000us      14.779ms         0.33%      14.779ms      14.779ms             1  
+execute_4_context_0(sq0sk0sqsq0sqsk0)_generation_4(s...         0.00%       0.000us         0.00%       0.000us       0.000us      14.775ms         0.33%      14.775ms      14.775ms             1  
+execute_4_context_0(sq0sk0sqsq0sqsk0)_generation_4(s...         0.00%       0.000us         0.00%       0.000us       0.000us      14.723ms         0.32%      14.723ms      14.723ms             1  
+execute_3_context_0(sq0sk0sqsq0sqsk0)_generation_3(s...         0.00%       0.000us         0.00%       0.000us       0.000us      14.706ms         0.32%      14.706ms      14.706ms             1  
+execute_4_context_0(sq0sk0sqsq0sqsk0)_generation_4(s...         0.00%       0.000us         0.00%       0.000us       0.000us      14.569ms         0.32%      14.569ms      14.569ms             1  
+execute_4_context_0(sq0sk0sqsq0sqsk0)_generation_4(s...         0.00%       0.000us         0.00%       0.000us       0.000us      14.547ms         0.32%      14.547ms      14.547ms             1  
+execute_3_context_0(sq0sk0sqsq0sqsk0)_generation_3(s...         0.00%       0.000us         0.00%       0.000us       0.000us      14.471ms         0.32%      14.471ms      14.471ms             1  
+execute_3_context_0(sq0sk0sqsq0sqsk0)_generation_3(s...         0.00%       0.000us         0.00%       0.000us       0.000us      14.435ms         0.32%      14.435ms      14.435ms             1  
+execute_4_context_0(sq0sk0sqsq0sqsk0)_generation_4(s...         0.00%       0.000us         0.00%       0.000us       0.000us      14.369ms         0.32%      14.369ms      14.369ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      14.315ms         0.32%      14.315ms      14.315ms             1  
+execute_3_context_0(sq0sk0sqsq0sqsk0)_generation_3(s...         0.00%       0.000us         0.00%       0.000us       0.000us      14.244ms         0.31%      14.244ms      14.244ms             1  
+execute_3_context_0(sq0sk0sqsq0sqsk0)_generation_3(s...         0.00%       0.000us         0.00%       0.000us       0.000us      14.217ms         0.31%      14.217ms      14.217ms             1  
+execute_3_context_0(sq0sk0sqsq0sqsk0)_generation_3(s...         0.00%       0.000us         0.00%       0.000us       0.000us      14.181ms         0.31%      14.181ms      14.181ms             1  
+execute_4_context_0(sq0sk0sqsq0sqsk0)_generation_4(s...         0.00%       0.000us         0.00%       0.000us       0.000us      14.124ms         0.31%      14.124ms      14.124ms             1  
+execute_3_context_0(sq0sk0sqsq0sqsk0)_generation_3(s...         0.00%       0.000us         0.00%       0.000us       0.000us      14.083ms         0.31%      14.083ms      14.083ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      13.914ms         0.31%      13.914ms      13.914ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      13.904ms         0.31%      13.904ms      13.904ms             1  
+execute_3_context_0(sq0sk0sqsq0sqsk0)_generation_3(s...         0.00%       0.000us         0.00%       0.000us       0.000us      13.855ms         0.31%      13.855ms      13.855ms             1  
+execute_4_context_0(sq0sk0sqsq0sqsk0)_generation_4(s...         0.00%       0.000us         0.00%       0.000us       0.000us      13.842ms         0.31%      13.842ms      13.842ms             1  
+execute_3_context_0(sq0sk0sqsq0sqsk0)_generation_3(s...         0.00%       0.000us         0.00%       0.000us       0.000us      13.826ms         0.30%      13.826ms      13.826ms             1  
+execute_4_context_0(sq0sk0sqsq0sqsk0)_generation_4(s...         0.00%       0.000us         0.00%       0.000us       0.000us      13.737ms         0.30%      13.737ms      13.737ms             1  
+execute_3_context_0(sq0sk0sqsq0sqsk0)_generation_3(s...         0.00%       0.000us         0.00%       0.000us       0.000us      13.720ms         0.30%      13.720ms      13.720ms             1  
+execute_3_context_0(sq0sk0sqsq0sqsk0)_generation_3(s...         0.00%       0.000us         0.00%       0.000us       0.000us      13.717ms         0.30%      13.717ms      13.717ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      13.661ms         0.30%      13.661ms      13.661ms             1  
+execute_2_context_0(sq0sk0sqsq0sqsk0)_generation_2(s...         0.00%       0.000us         0.00%       0.000us       0.000us      13.588ms         0.30%      13.588ms      13.588ms             1  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 4.430s
+Self CUDA time total: 4.538s
+(APIServer pid=15555) INFO 12-23 13:46:52 [api_router.py:53] Stopping profiler...
+(APIServer pid=15555) INFO 12-23 13:46:52 [api_router.py:55] Profiler stopped.
+INFO:     127.0.0.1:58516 - "POST /stop_profile HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58516 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38110 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=15555) INFO 12-23 13:46:52 [launcher.py:256] [shutdown] API server: shutdown triggered
+(APIServer pid=15555) INFO 12-23 13:46:52 [launcher.py:269] [shutdown] API server: stopping engine client mode=abort timeout=0s
+(APIServer pid=15555) INFO 12-23 13:46:52 [core_client.py:822] [shutdown] MPClient: start timeout=0s
+(APIServer pid=15555) INFO 12-23 13:46:52 [core_client.py:824] [shutdown] MPClient: stopping engine manager
+(APIServer pid=15555) INFO 12-23 13:46:52 [utils.py:628] [shutdown] Process manager: send sigterm to process EngineCore
+(APIServer pid=15555) WARNING 12-23 13:46:52 [utils.py:648] [shutdown] Process manager: force killing remaining processes count=1
+(APIServer pid=15555) WARNING 12-23 13:46:52 [utils.py:653] [shutdown] Process manager: force killing remaining process EngineCore pid 15801
+
+(EngineCore pid=15801) INFO 12-23 13:46:52 [core.py:1698] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=15801) INFO 12-23 13:46:52 [core.py:1889] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=15801) INFO 12-23 13:46:52 [core.py:1920] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=15801) INFO 12-23 13:46:52 [core.py:1746] [shutdown] EngineCore: exiting busy loop
+(EngineCore pid=15801) INFO 12-23 13:46:52 [wrapper.py:194] Shutting down profiler
+(APIServer pid=15555) INFO 12-23 13:46:52 [core_client.py:826] [shutdown] MPClient: engine manager stopped
+(APIServer pid=15555) INFO 12-23 13:46:52 [core_client.py:827] [shutdown] MPClient: cleaning up background resources
+(APIServer pid=15555) INFO 12-23 13:46:52 [core_client.py:829] [shutdown] MPClient: complete
+(APIServer pid=15555) INFO 12-23 13:46:52 [launcher.py:278] [shutdown] API server: engine client stopped
+(APIServer pid=15555) INFO 12-23 13:46:52 [launcher.py:281] [shutdown] API server: signalling HTTP server shutdown
+(APIServer pid=15555) INFO 12-23 13:46:52 [launcher.py:304] [shutdown] API server: shutting down FastAPI HTTP server
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+/root/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

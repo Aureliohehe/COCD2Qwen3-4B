@@ -1,0 +1,18 @@
+{
+  "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.31",
+  "python": "3.12.14",
+  "vllm_distribution": "0.34.0",
+  "vllm_version": "0.34.0",
+  "vllm_import": "/root/.venvs/vllm/lib/python3.12/site-packages/vllm/__init__.py",
+  "torch": "2.14.0+cu132",
+  "torch_cuda": "13.2",
+  "triton": "3.8.0",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "capability": [
+    8,
+    9
+  ],
+  "total_memory_bytes": 8585216000,
+  "sm_count": 24,
+  "l2_bytes": 33554432
+}
